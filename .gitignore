@@ -38,7 +38,7 @@ research_outputs/
 research/manuscript/*
 !research/manuscript/final_submission/
 research/manuscript/final_submission/*
-!research/manuscript/final_submission/MANUSCRIPT.md
+!research/manuscript/final_submission/MANUSCRIPT_FINAL.md
 !research/manuscript/final_submission/TITLE_PAGE.md
 !research/manuscript/final_submission/DATA_AVAILABILITY.md
 !research/manuscript/final_submission/ETHICS_STATEMENT.md
@@ -54,3 +54,29 @@ research/manuscript/final_submission/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Publish reproducibility script for missing-income sensitivity analysis
+!research/phase3/
+!research/phase3/missing_income_sensitivity.py
+
+# Local recovery and audit artifacts
+recovery/
+AUDIT_FILE_INVENTORY.txt
+*.bak
+
+# Operating system artifacts
+desktop.ini
+Thumbs.db
+
+# TypeScript incremental build artifacts
+*.tsbuildinfo
+
+# Generated Vite configuration output
+/frontend/vite.config.js
+/frontend/vite.config.d.ts
+
+# Publish supplementary materials cited by the manuscript
+!research/manuscript/final_submission/Supplementary_composite_sensitivity.csv
+!research/manuscript/final_submission/Supplementary_leave_one_ZCTA_out.csv
+!research/manuscript/final_submission/Supplementary_missing_income_sensitivity.csv
+!research/manuscript/final_submission/SUPPLEMENTARY_MATERIALS.md

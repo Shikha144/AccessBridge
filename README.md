@@ -1,7 +1,7 @@
 # AccessBridge
 ### Exploring Health-Related and Socioeconomic Variation Across Lucas County, Ohio
 
-**An exploratory, reproducible geospatial research project integrating public health estimates, socioeconomic indicators, and geographic proximity to HRSA-listed health center sites across 2020 Census ZIP Code Tabulation Areas (ZCTAs).**
+**An exploratory, reproducible geospatial research project integrating public health estimates, socioeconomic indicators, and geographic proximity to active, geocoded HRSA-listed records across 2020 Census ZIP Code Tabulation Areas (ZCTAs).**
 
 <p align="center">
   <a href="https://accessbridge-zuns.onrender.com"><strong>Explore the Live Application →</strong></a>
@@ -15,11 +15,11 @@
 
 ## Overview
 
-Where do health-related and socioeconomic disadvantages overlap geographically, and how does proximity to listed health center sites vary across communities?
+Where do health-related and socioeconomic disadvantages overlap geographically, and how does proximity to active, geocoded HRSA-listed records vary across communities?
 
 **AccessBridge** is an exploratory geospatial research project developed to investigate these questions at the ZIP Code Tabulation Area (ZCTA) level.
 
-The initial research pilot focuses on Lucas County, Ohio, integrating health-related prevalence estimates, socioeconomic characteristics, health insurance coverage, household vehicle availability, and geographic proximity to Health Resources and Services Administration (HRSA)-listed health center sites.
+The initial research pilot focuses on Lucas County, Ohio, integrating health-related prevalence estimates, socioeconomic characteristics, health insurance coverage, household vehicle availability, and geographic proximity to Health Resources and Services Administration (HRSA)-listed records with active status and valid geographic coordinates.
 
 The project brings together publicly available and documented geographic data sources to construct a transparent analytical framework for examining variation across communities.
 
@@ -52,7 +52,7 @@ The research outputs examine:
 
 - Geographic variation in selected health-related indicators.
 - Socioeconomic differences across ZCTAs.
-- Household vehicle availability and geographic proximity to listed health center sites.
+- Household vehicle availability and geographic proximity to active, geocoded HRSA-listed records.
 - Associations between selected health and socioeconomic indicators.
 - An exploratory composite index and alternative weighting scenarios.
 
@@ -66,7 +66,7 @@ The pilot addresses five research objectives:
 
 1. **Characterize geographic variation:** Examine the distribution of selected health-related and socioeconomic indicators across Lucas County-assigned ZCTAs.
 2. **Investigate indicator associations:** Explore relationships between food insecurity, poverty, income, chronic disease prevalence, and transportation-related characteristics.
-3. **Examine geographic proximity:** Calculate straight-line distances from ZCTA internal points to the nearest eligible HRSA-listed health center site.
+3. **Examine geographic proximity:** Calculate straight-line distances from ZCTA internal points to the nearest active, geocoded HRSA-listed record.
 4. **Develop an exploratory composite:** Integrate health, socioeconomic, and geographic proximity domains into a descriptive comparative index.
 5. **Evaluate methodological sensitivity:** Assess how alternative domain weightings and missing-data handling affect composite rankings.
 
@@ -149,9 +149,9 @@ The analysis does not distinguish private from public insurance coverage in its 
 
 The HRSA combined Health Center Service Delivery and Look-Alike Sites dataset provides the geographic locations used for the proximity analysis.
 
-Eligible records are selected using active site status and valid geographic coordinates.
+Records are retained when they have active status and valid geographic coordinates. The analysis does not apply additional filtering by HRSA record type or service-delivery-site classification.
 
-For each ZCTA, the analysis calculates the distance between its Census Gazetteer internal point and the nearest eligible HRSA-listed site.
+For each ZCTA, the analysis calculates the distance between its Census Gazetteer internal point and the nearest active, geocoded HRSA-listed record.
 
 Distance is calculated using the Haversine formula:
 
@@ -203,7 +203,7 @@ It combines three domains:
 |---|---|---:|
 | Health | Diabetes, high blood pressure, depression | 1/3 |
 | Socioeconomic | Poverty, no-vehicle households, reverse-ranked median income | 1/3 |
-| Geographic proximity | Distance to nearest eligible HRSA-listed site | 1/3 |
+| Geographic proximity | Distance to nearest active, geocoded HRSA-listed record | 1/3 |
 
 Each component is converted to an empirical midrank percentile:
 
@@ -304,7 +304,7 @@ The rank-shift values are measured on the 0–100 percentile-rank scale.
 
 The results demonstrate that the published equal-domain specification is not interchangeable with all alternative weighting schemes. In particular, increasing the geographic-proximity weight produces substantially greater ranking variation.
 
-For the complete-case missingness sensitivity analysis, excluding ZCTA `43547` produced a Spearman correlation of 0.998846 with the published composite ranks among the same 25 ZCTAs. This result does not establish that missingness is ignorable.
+For the complete-case missingness sensitivity analysis, excluding ZCTA `43547` and recalculating component percentiles and domain scores across the remaining 25 ZCTAs produced a Spearman rank correlation of 0.999038 with the published composite ordering. The mean absolute ordinal rank shift was 0.12 ranks (maximum 1 rank); the mean absolute percentile-rank shift was 0.48 points (maximum 4 points). This analysis does not establish that missingness is ignorable. Per-ZCTA results are provided in `Supplementary_missing_income_sensitivity.csv`.
 
 ---
 
@@ -348,7 +348,7 @@ CDC PLACES estimates are model-based small-area estimates. Their point estimates
 
 **4. Proximity is not access**
 
-Straight-line distance to the nearest HRSA-listed site does not establish whether a person can obtain care. The measure does not capture travel time, transportation availability, facility capacity, affordability, appointment availability, service eligibility, or acceptance of particular insurance plans.
+Straight-line distance to the nearest active, geocoded HRSA-listed record does not establish whether a person can obtain care. The measure does not capture travel time, transportation availability, facility capacity, affordability, appointment availability, service eligibility, or acceptance of particular insurance plans.
 
 **5. Data-vintage differences**
 
@@ -407,6 +407,7 @@ The analytical release includes the following supplementary outputs:
 | `SOURCE_AND_OUTPUT_MANIFEST.json` | Source provenance and output checksums |
 | `Supplementary_composite_sensitivity.csv` | Alternative composite weighting and missingness sensitivity results |
 | `Supplementary_leave_one_ZCTA_out.csv` | Leave-one-ZCTA-out sensitivity results |
+| `Supplementary_missing_income_sensitivity.csv` | Complete-case missing-income sensitivity results, including recomputed composite scores and per-ZCTA ordinal and percentile rank shifts |
 | `Figure_1_Indicator_maps.png` | Geographic indicator visualizations |
 | `Figure_2_Associations.png` | Selected indicator association visualization |
 

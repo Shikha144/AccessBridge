@@ -1,0 +1,467 @@
+{
+  "default": {
+    "health_need": 35,
+    "social_vulnerability": 30,
+    "care_access": 35
+  },
+  "anchors": {
+    "preventable_hosp": {
+      "label": "Preventable hospitalizations (ACSC)",
+      "scope": "county",
+      "caveat": "Medicare 65+ FFS; the textbook ambulatory-access outcome",
+      "weights": {
+        "health_need": 38.6,
+        "social_vulnerability": 32.1,
+        "care_access": 29.3
+      },
+      "weights_popw": {
+        "health_need": 38.5,
+        "social_vulnerability": 31.5,
+        "care_access": 30.0
+      },
+      "regression_weights": {
+        "health_need": 85.1,
+        "social_vulnerability": 5.0,
+        "care_access": 9.9
+      },
+      "fit": {
+        "r2": 0.18,
+        "n": 3051
+      },
+      "cv": {
+        "cv_r2": 0.169,
+        "n_folds": 51,
+        "n": 3051,
+        "weight_mean": {
+          "health_need": 85.1,
+          "social_vulnerability": 5.1,
+          "care_access": 9.8
+        },
+        "weight_sd": {
+          "health_need": 1.3,
+          "social_vulnerability": 0.4,
+          "care_access": 1.4
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.424,
+        "social_vulnerability": 0.342,
+        "care_access": 0.306
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.451,
+        "social_vulnerability": 0.357,
+        "care_access": 0.336
+      }
+    },
+    "amenable_mortality": {
+      "label": "Amenable mortality",
+      "scope": "county",
+      "caveat": "deaths avoidable with timely care (IHME HAQ gold standard)",
+      "weights": {
+        "health_need": 36.4,
+        "social_vulnerability": 31.8,
+        "care_access": 31.7
+      },
+      "weights_popw": {
+        "health_need": 37.8,
+        "social_vulnerability": 30.3,
+        "care_access": 31.9
+      },
+      "regression_weights": {
+        "health_need": 66.2,
+        "social_vulnerability": 5.0,
+        "care_access": 28.7
+      },
+      "fit": {
+        "r2": 0.603,
+        "n": 3066
+      },
+      "cv": {
+        "cv_r2": 0.593,
+        "n_folds": 51,
+        "n": 3066,
+        "weight_mean": {
+          "health_need": 66.1,
+          "social_vulnerability": 5.3,
+          "care_access": 28.6
+        },
+        "weight_sd": {
+          "health_need": 0.6,
+          "social_vulnerability": 0.5,
+          "care_access": 0.6
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.758,
+        "social_vulnerability": 0.648,
+        "care_access": 0.645
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.834,
+        "social_vulnerability": 0.643,
+        "care_access": 0.684
+      }
+    },
+    "premature_death": {
+      "label": "Premature death (YPLL)",
+      "scope": "county",
+      "caveat": "broad mortality burden; partly need-driven",
+      "weights": {
+        "health_need": 35.2,
+        "social_vulnerability": 33.0,
+        "care_access": 31.8
+      },
+      "weights_popw": {
+        "health_need": 37.4,
+        "social_vulnerability": 29.2,
+        "care_access": 33.4
+      },
+      "regression_weights": {
+        "health_need": 51.1,
+        "social_vulnerability": 20.2,
+        "care_access": 28.8
+      },
+      "fit": {
+        "r2": 0.508,
+        "n": 3069
+      },
+      "cv": {
+        "cv_r2": 0.498,
+        "n_folds": 51,
+        "n": 3069,
+        "weight_mean": {
+          "health_need": 51.1,
+          "social_vulnerability": 20.2,
+          "care_access": 28.8
+        },
+        "weight_sd": {
+          "health_need": 1.0,
+          "social_vulnerability": 1.0,
+          "care_access": 0.6
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.685,
+        "social_vulnerability": 0.634,
+        "care_access": 0.607
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.807,
+        "social_vulnerability": 0.602,
+        "care_access": 0.709
+      }
+    },
+    "infant_mortality": {
+      "label": "Infant mortality",
+      "scope": "county",
+      "caveat": "natural validator for maternity (OB-GYN) supply; sparse at county",
+      "weights": {
+        "health_need": 34.6,
+        "social_vulnerability": 32.3,
+        "care_access": 33.1
+      },
+      "weights_popw": {
+        "health_need": 37.3,
+        "social_vulnerability": 25.5,
+        "care_access": 37.2
+      },
+      "regression_weights": {
+        "health_need": 47.8,
+        "social_vulnerability": 14.7,
+        "care_access": 37.5
+      },
+      "fit": {
+        "r2": 0.451,
+        "n": 1177
+      },
+      "cv": {
+        "cv_r2": 0.419,
+        "n_folds": 51,
+        "n": 1177,
+        "weight_mean": {
+          "health_need": 47.9,
+          "social_vulnerability": 14.7,
+          "care_access": 37.5
+        },
+        "weight_sd": {
+          "health_need": 1.9,
+          "social_vulnerability": 1.7,
+          "care_access": 1.5
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.634,
+        "social_vulnerability": 0.586,
+        "care_access": 0.604
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.641,
+        "social_vulnerability": 0.406,
+        "care_access": 0.637
+      }
+    },
+    "flu_vaccination": {
+      "label": "Flu vaccination (Medicare)",
+      "scope": "county",
+      "caveat": "proximal: did people actually receive care? Closer to access than mortality",
+      "weights": {
+        "health_need": 30.8,
+        "social_vulnerability": 29.5,
+        "care_access": 39.7
+      },
+      "weights_popw": {
+        "health_need": 31.4,
+        "social_vulnerability": 37.3,
+        "care_access": 31.3
+      },
+      "regression_weights": {
+        "health_need": 14.5,
+        "social_vulnerability": 5.0,
+        "care_access": 80.5
+      },
+      "fit": {
+        "r2": 0.197,
+        "n": 3107
+      },
+      "cv": {
+        "cv_r2": 0.176,
+        "n_folds": 51,
+        "n": 3107,
+        "weight_mean": {
+          "health_need": 14.5,
+          "social_vulnerability": 5.0,
+          "care_access": 80.5
+        },
+        "weight_sd": {
+          "health_need": 1.8,
+          "social_vulnerability": 0.1,
+          "care_access": 1.8
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.329,
+        "social_vulnerability": 0.311,
+        "care_access": 0.442
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.46,
+        "social_vulnerability": 0.565,
+        "care_access": 0.459
+      }
+    },
+    "mammography": {
+      "label": "Mammography screening (Medicare)",
+      "scope": "county",
+      "caveat": "proximal access/utilization; claims-based, independent of the PLACES model",
+      "weights": {
+        "health_need": 29.6,
+        "social_vulnerability": 33.4,
+        "care_access": 37.0
+      },
+      "weights_popw": {
+        "health_need": 22.6,
+        "social_vulnerability": 54.4,
+        "care_access": 23.1
+      },
+      "regression_weights": {
+        "health_need": 5.0,
+        "social_vulnerability": 33.3,
+        "care_access": 61.7
+      },
+      "fit": {
+        "r2": 0.24,
+        "n": 3103
+      },
+      "cv": {
+        "cv_r2": 0.203,
+        "n_folds": 51,
+        "n": 3103,
+        "weight_mean": {
+          "health_need": 5.0,
+          "social_vulnerability": 33.3,
+          "care_access": 61.7
+        },
+        "weight_sd": {
+          "health_need": 0.3,
+          "social_vulnerability": 1.8,
+          "care_access": 2.0
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.363,
+        "social_vulnerability": 0.42,
+        "care_access": 0.473
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.167,
+        "social_vulnerability": 0.468,
+        "care_access": 0.171
+      }
+    },
+    "life_expectancy": {
+      "label": "Life expectancy",
+      "scope": "zcta",
+      "caveat": "all-cause -> a NEED outcome; starves care-access by construction. Validity check only, not a recommended weighting.",
+      "weights": {
+        "health_need": 37.4,
+        "social_vulnerability": 32.8,
+        "care_access": 29.8
+      },
+      "weights_popw": {
+        "health_need": 37.4,
+        "social_vulnerability": 32.8,
+        "care_access": 29.8
+      },
+      "regression_weights": {
+        "health_need": 60.2,
+        "social_vulnerability": 23.5,
+        "care_access": 16.4
+      },
+      "fit": {
+        "r2": 0.385,
+        "n": 31467
+      },
+      "cv": {
+        "cv_r2": 0.376,
+        "n_folds": 51,
+        "n": 31467,
+        "weight_mean": {
+          "health_need": 60.2,
+          "social_vulnerability": 23.5,
+          "care_access": 16.4
+        },
+        "weight_sd": {
+          "health_need": 0.8,
+          "social_vulnerability": 0.8,
+          "care_access": 0.7
+        }
+      },
+      "dimension_corr": {
+        "health_need": 0.606,
+        "social_vulnerability": 0.52,
+        "care_access": 0.465
+      },
+      "dimension_corr_popw": {
+        "health_need": 0.606,
+        "social_vulnerability": 0.52,
+        "care_access": 0.465
+      }
+    }
+  },
+  "subscore_correlations": {
+    "preventable_hosp": {
+      "chronic_disease": 0.318,
+      "behavioral_risk": 0.457,
+      "mental_social_health": 0.328,
+      "disability": 0.324,
+      "socioeconomic": 0.352,
+      "housing_transport": 0.168,
+      "social_needs": 0.365,
+      "digital_access": 0.277,
+      "provider_supply": 0.111,
+      "shortage_designation": 0.23,
+      "safetynet_access": 0.05,
+      "insurance": 0.164,
+      "medical_debt": 0.347,
+      "preventive_use": 0.129
+    },
+    "amenable_mortality": {
+      "chronic_disease": 0.634,
+      "behavioral_risk": 0.658,
+      "mental_social_health": 0.581,
+      "disability": 0.717,
+      "socioeconomic": 0.654,
+      "housing_transport": 0.315,
+      "social_needs": 0.671,
+      "digital_access": 0.564,
+      "provider_supply": 0.313,
+      "shortage_designation": 0.501,
+      "safetynet_access": 0.246,
+      "insurance": 0.419,
+      "medical_debt": 0.581,
+      "preventive_use": 0.368
+    },
+    "premature_death": {
+      "chronic_disease": 0.608,
+      "behavioral_risk": 0.538,
+      "mental_social_health": 0.505,
+      "disability": 0.7,
+      "socioeconomic": 0.627,
+      "housing_transport": 0.334,
+      "social_needs": 0.681,
+      "digital_access": 0.547,
+      "provider_supply": 0.271,
+      "shortage_designation": 0.506,
+      "safetynet_access": 0.259,
+      "insurance": 0.44,
+      "medical_debt": 0.506,
+      "preventive_use": 0.295
+    },
+    "infant_mortality": {
+      "chronic_disease": 0.637,
+      "behavioral_risk": 0.506,
+      "mental_social_health": 0.434,
+      "disability": 0.653,
+      "socioeconomic": 0.579,
+      "housing_transport": 0.24,
+      "social_needs": 0.606,
+      "digital_access": 0.625,
+      "provider_supply": 0.39,
+      "shortage_designation": 0.505,
+      "safetynet_access": 0.39,
+      "insurance": 0.398,
+      "medical_debt": 0.483,
+      "preventive_use": 0.111
+    },
+    "flu_vaccination": {
+      "chronic_disease": 0.37,
+      "behavioral_risk": 0.237,
+      "mental_social_health": 0.055,
+      "disability": 0.476,
+      "socioeconomic": 0.282,
+      "housing_transport": 0.097,
+      "social_needs": 0.276,
+      "digital_access": 0.414,
+      "provider_supply": 0.448,
+      "shortage_designation": 0.309,
+      "safetynet_access": 0.421,
+      "insurance": 0.369,
+      "medical_debt": 0.147,
+      "preventive_use": 0.358
+    },
+    "mammography": {
+      "chronic_disease": 0.223,
+      "behavioral_risk": 0.262,
+      "mental_social_health": 0.297,
+      "disability": 0.442,
+      "socioeconomic": 0.411,
+      "housing_transport": 0.28,
+      "social_needs": 0.446,
+      "digital_access": 0.257,
+      "provider_supply": 0.254,
+      "shortage_designation": 0.29,
+      "safetynet_access": 0.245,
+      "insurance": 0.489,
+      "medical_debt": 0.323,
+      "preventive_use": 0.585
+    },
+    "life_expectancy": {
+      "chronic_disease": 0.454,
+      "behavioral_risk": 0.535,
+      "mental_social_health": 0.515,
+      "disability": 0.549,
+      "socioeconomic": 0.538,
+      "housing_transport": 0.271,
+      "social_needs": 0.567,
+      "digital_access": 0.317,
+      "provider_supply": 0.157,
+      "shortage_designation": 0.311,
+      "safetynet_access": 0.14,
+      "insurance": 0.39,
+      "medical_debt": 0.443,
+      "preventive_use": 0.329
+    }
+  },
+  "note": "default = conceptual value judgment (theory weights); care access counts fully by design. Each anchor's `weights` are proportional to the UNWEIGHTED correlation of each dimension with that independent outcome (5% floor); `weights_popw` is the pop-weighted sensitivity variant. `regression_weights` (NNLS) is a diagnostic: it collapses care access because area outcomes are need-dominated and the dimensions are collinear, not because access doesn't matter."
+}
