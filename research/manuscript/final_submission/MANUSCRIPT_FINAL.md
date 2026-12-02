@@ -172,7 +172,7 @@ Composite sensitivity scenarios are summarized in Table 5.
 | Health + social only | 0.50 / 0.50 / 0 | 25 | 0.832 | 13.76 | 32 | 3/5 |
 | Equal across seven component indicators | Indicator-level equal weights | 25 | 0.866 | 12.48 | 28 | 3/5 |
 
-The proximity-led scheme changes ordering the most among these alternatives. Its ρ = 0.628 indicates sensitivity to weighting, not validation or predictive accuracy.
+The proximity-led scheme changes ordering the most among these alternatives. Its ρ = 0.628 indicates sensitivity to weighting, not validation or predictive accuracy. The underlying weighting-scenario estimates and rank-shift summaries are provided in Additional file 1.
 
 Median household income is missing for ZCTA 43547, so the published composite is available for 25 areas. In a separate complete-case sensitivity calculation, ranks recomputed after excluding that ZCTA had ρ = 0.999038 versus published ranks on the same 25 areas, mean absolute ordinal-rank shift 0.12 (maximum 1), and mean absolute percentile-rank shift 0.48 points (maximum 4). This does not establish that the missing value is ignorable. The complete-case missing-income sensitivity output is provided in Additional file 3.
 
