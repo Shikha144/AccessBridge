@@ -6,4 +6,4 @@ The `SOURCE_AND_OUTPUT_MANIFEST.json` file documents data provenance and output 
 
 The original Health Resources and Services Administration (HRSA) source file and facility-level records are not included in the public release. Aggregate ZCTA-level results are presented separately from the underlying source records. Publicly available source data remain attributable to their respective providers and are subject to applicable data-use and redistribution terms.
 
-A persistent archived release identifier or DOI has not yet been assigned. A DOI will be added following archival deposit and verification of the archived release.
+The AccessBridge research snapshot has been archived through Zenodo as version `v1.0.0` and assigned the version-specific digital object identifier (DOI) [10.5281/zenodo.24760559](https://doi.org/10.5281/zenodo.24760559). The archived release corresponds to the [AccessBridge Research Snapshot v1.0.0 GitHub release](https://github.com/Shikha144/AccessBridge/releases/tag/v1.0.0).
