@@ -15,17 +15,21 @@ export default function ResearchDashboard({
   section,
   data,
   onExplore,
+  onNetworkAccessibility,
+  onResearchMethods,
 }: {
   section: Exclude<ResearchSection, 'explore'>;
   data: ResearchLoadedData;
   onExplore: () => void;
+  onNetworkAccessibility?: () => void;
+  onResearchMethods?: () => void;
 }) {
   const areas = [...data.areas.values()];
   return (
     <div className="absolute inset-x-0 top-[112px] bottom-0 overflow-y-auto bg-[#F7F8FA] sm:top-[68px]">
       {section === 'overview'
         ? <ResearchOverview data={data} areas={areas} onExplore={onExplore} />
-        : <ResearchInsights areas={areas} onExplore={onExplore} />}
+        : <ResearchInsights areas={areas} onExplore={onExplore} onNetworkAccessibility={onNetworkAccessibility} onResearchMethods={onResearchMethods} />}
     </div>
   );
 }
@@ -162,9 +166,13 @@ function ResearchOverview({
 function ResearchInsights({
   areas,
   onExplore,
+  onNetworkAccessibility,
+  onResearchMethods,
 }: {
   areas: ResearchArea[];
   onExplore: () => void;
+  onNetworkAccessibility?: () => void;
+  onResearchMethods?: () => void;
 }) {
   const foodSummary = summarizeResearchIndicator(areas, 'foodinsecu_pct');
   const incomeSummary = summarizeResearchIndicator(areas, 'median_household_income_usd');
@@ -191,9 +199,21 @@ function ResearchInsights({
             not inferential or causal results.
           </p>
         </div>
-        <button onClick={onExplore} className="min-h-10 rounded-md border border-[#14545A] bg-white px-4 text-sm font-semibold text-[#14545A] hover:bg-[#EEF6F5]">
-          Explore on map
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={onExplore} className="min-h-10 rounded-md border border-[#14545A] bg-white px-4 text-sm font-semibold text-[#14545A] hover:bg-[#EEF6F5]">
+            Explore on map
+          </button>
+          {onNetworkAccessibility && (
+            <button onClick={onNetworkAccessibility} className="min-h-10 rounded-md bg-[#14545A] px-4 text-sm font-semibold text-white hover:bg-[#103F44]">
+              Network accessibility · Engine v2
+            </button>
+          )}
+          {onResearchMethods && (
+            <button onClick={onResearchMethods} className="min-h-10 rounded-md border border-[#14545A] bg-white px-4 text-sm font-semibold text-[#14545A] hover:bg-[#EEF6F5]">
+              Spatial statistics &amp; Health equity
+            </button>
+          )}
+        </div>
       </header>
 
       <section aria-label="Key findings" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

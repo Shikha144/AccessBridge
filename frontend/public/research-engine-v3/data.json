@@ -1,0 +1,1772 @@
+{
+  "schema_version": 1,
+  "engine_version": "3.0.0",
+  "run_id": "lucas-engine-v3.0.0-8442eab708d441ebbc11",
+  "generated_utc": "2026-12-15T19:34:50.357332Z",
+  "study_area": {
+    "name": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "zcta_count": 26,
+    "population_estimate_sum_complete_zctas": 424963,
+    "population_description": "Sum of complete-ZCTA ACS B01003 population estimates, not the population residing within Lucas County."
+  },
+  "method_settings": {
+    "engine_version": "3.0.0",
+    "mode": "driving",
+    "network_cost": "directed OSM edge length in meters",
+    "origin_snap_limit_m": 1000,
+    "facility_snap_limit_m": 500,
+    "network_cost_cutoff_m": 100000,
+    "opportunity_cutoffs_m": [
+      2500,
+      5000,
+      10000
+    ],
+    "hansen_exponential_decay_scales_m": [
+      2500,
+      5000,
+      10000
+    ],
+    "facility_opportunity_weight": "one per eligible HRSA record; not capacity",
+    "population_weight": "2023 ACS 5-year B01003 estimate for each complete ZCTA"
+  },
+  "measure_support": {
+    "network_distance": {
+      "status": "supported",
+      "modes": [
+        "driving"
+      ],
+      "graph_id_required": "archived Lucas County directed OSM drive graph",
+      "cost_attribute": "OSM edge length in meters"
+    },
+    "walking_network": {
+      "status": "unsupported",
+      "reason": "No walking-specific graph is archived; the motor-vehicle graph omits pedestrian paths."
+    },
+    "cycling_network": {
+      "status": "unsupported",
+      "reason": "No cycling-specific graph is archived; the motor-vehicle graph does not encode bicycle access rules."
+    },
+    "travel_time": {
+      "status": "unsupported",
+      "reason": "The archived graph contains only partial maxspeed tags and no validated edge travel-time profile; posted limits are not treated as actual travel speeds.",
+      "maxspeed_tagged_edge_count": 21746,
+      "directed_edge_count": 51577,
+      "travel_time_edge_count": 0
+    },
+    "facility_capacity_adjusted_models": {
+      "status": "unsupported_for_lucas_run",
+      "reason": "HRSA service-site records have no validated service-specific capacity field. A site count is not capacity; generic 2SFCA/E2SFCA kernels require explicit capacity inputs.",
+      "available_facility_record_count": "facility records only; capacity unavailable"
+    },
+    "service_specific_population_demand": {
+      "status": "unsupported_for_lucas_run",
+      "reason": "The validated demand input is complete-ZCTA total population (ACS B01003), not service-specific demand or population allocated to within-ZCTA locations."
+    },
+    "cumulative_opportunities": {
+      "status": "supported",
+      "supply_definition": "One opportunity per active HRSA FQHC Service Site record; not provider capacity."
+    },
+    "hansen_potential_access": {
+      "status": "supported_as_count_based_geographic_potential",
+      "supply_definition": "One opportunity per active HRSA FQHC Service Site record; not provider capacity.",
+      "decay_function": "exp(-network_path_distance_m / decay_scale_m)"
+    },
+    "network_distance_isochrones": {
+      "status": "supported_as_distance_catchments",
+      "reason": "Can be generated from directed graph lengths and explicit distance cutoffs; not travel-time isochrones."
+    },
+    "cdc_places_as_demand": {
+      "status": "not_used",
+      "reason": "CDC PLACES supplies modeled area-level prevalence estimates, not population counts or patient demand; existing Phase 2 values are preserved as separate context."
+    },
+    "osm_live_requests_during_analysis": false,
+    "graph_edge_attributes": [
+      "access",
+      "bridge",
+      "geometry",
+      "highway",
+      "junction",
+      "lanes",
+      "length",
+      "maxspeed",
+      "name",
+      "oneway",
+      "osmid",
+      "ref",
+      "reversed",
+      "tunnel",
+      "width"
+    ]
+  },
+  "facility_scenarios": {
+    "all_classes": {
+      "label": "Permanent + Seasonal + Mobile",
+      "eligible_facility_count": 41,
+      "eligible_facility_counts_by_type": {
+        "Permanent": 17,
+        "Mobile": 14,
+        "Seasonal": 10
+      },
+      "summary": {
+        "origin_count": 26,
+        "population_estimate_sum_complete_zctas": 424963,
+        "population_is_complete_zcta_acs_total_not_county_population": true,
+        "cumulative_opportunity_cutoffs_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "hansen_exponential_decay_scales_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "population_weighted_hansen_count_potential": {
+          "2500": 2.39509390538674,
+          "5000": 6.672306490875318,
+          "10000": 14.413765422516846
+        },
+        "population_weighted_facility_opportunities_within_m": {
+          "2500": 2.2805750147659913,
+          "5000": 4.404503450888666,
+          "10000": 16.35078818626563
+        },
+        "population_with_zero_facility_opportunities_within_m": {
+          "2500": {
+            "population_estimate": 275664,
+            "population_pct": 64.86776495836108,
+            "zcta_count": 18,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "5000": {
+            "population_estimate": 164607,
+            "population_pct": 38.73443099752214,
+            "zcta_count": 13,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "10000": {
+            "population_estimate": 54277,
+            "population_pct": 12.772170753689144,
+            "zcta_count": 6,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          }
+        }
+      },
+      "routing_diagnostics": {
+        "origin_snap_failures": 0,
+        "origin_snapped_but_unreachable": 0,
+        "origin_reachable": 26,
+        "facility_snap_failures": 0,
+        "failed_facility_ids": []
+      },
+      "origin_results": [
+        {
+          "zcta5": "43412",
+          "population_estimate_complete_zcta": 4109,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-014239",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16733.101460649974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.007356874430685486,
+            "5000": 0.40431746307003485,
+            "10000": 3.578766612009509
+          }
+        },
+        {
+          "zcta5": "43434",
+          "population_estimate_complete_zcta": 106,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-033148",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 9608.178314628325,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 3
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.19705047967726017,
+            "5000": 2.1363759041737005,
+            "10000": 8.231317302043593
+          }
+        },
+        {
+          "zcta5": "43504",
+          "population_estimate_complete_zcta": 1086,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 11188.939798850974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.021937673017790097,
+            "5000": 0.6117276210514947,
+            "10000": 4.411968939271749
+          }
+        },
+        {
+          "zcta5": "43528",
+          "population_estimate_complete_zcta": 16702,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3852.872066861991,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.8711505227396974,
+            "5000": 3.9555605741498625,
+            "10000": 10.733382352471857
+          }
+        },
+        {
+          "zcta5": "43537",
+          "population_estimate_complete_zcta": 29639,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-040909",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 5971.413155105469,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 14
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.45857634068125036,
+            "5000": 3.2884759769288543,
+            "10000": 10.562354244404327
+          }
+        },
+        {
+          "zcta5": "43542",
+          "population_estimate_complete_zcta": 4485,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9094.234759022147,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.07416392993097569,
+            "5000": 1.1207109132065611,
+            "10000": 5.855007729293488
+          }
+        },
+        {
+          "zcta5": "43547",
+          "population_estimate_complete_zcta": 616,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 23110.44866521388,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.00018680547273350974,
+            "5000": 0.05577604501233097,
+            "10000": 1.3485785684877123
+          }
+        },
+        {
+          "zcta5": "43560",
+          "population_estimate_complete_zcta": 32950,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-041703",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 10584.532568975776,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.20987330583645294,
+            "5000": 2.3869117073393653,
+            "10000": 9.174530681221238
+          }
+        },
+        {
+          "zcta5": "43566",
+          "population_estimate_complete_zcta": 8350,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 18039.5784234122,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.004052878066610681,
+            "5000": 0.3236954884516257,
+            "10000": 3.396903873955266
+          }
+        },
+        {
+          "zcta5": "43571",
+          "population_estimate_complete_zcta": 7166,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16206.581656745759,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0029115023449170995,
+            "5000": 0.2142907497149803,
+            "10000": 2.6114548869409577
+          }
+        },
+        {
+          "zcta5": "43604",
+          "population_estimate_complete_zcta": 9708,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034785",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 640.0648341409657,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 9,
+            "5000": 21,
+            "10000": 24
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 8.217777642270677,
+            "5000": 14.540847781289177,
+            "10000": 22.190477276494367
+          }
+        },
+        {
+          "zcta5": "43605",
+          "population_estimate_complete_zcta": 24432,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 757.7849373975434,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 5,
+            "5000": 13,
+            "10000": 22
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 5.159144763498999,
+            "5000": 10.754031992169812,
+            "10000": 18.40329357286537
+          }
+        },
+        {
+          "zcta5": "43606",
+          "population_estimate_complete_zcta": 24630,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 4066.4653452447765,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 2,
+            "10000": 37
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.0899864626370612,
+            "5000": 8.716763278680437,
+            "10000": 18.584365110185292
+          }
+        },
+        {
+          "zcta5": "43607",
+          "population_estimate_complete_zcta": 19969,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-042474",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3395.440981476823,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 4,
+            "10000": 38
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.6596362037114565,
+            "5000": 9.623491931204263,
+            "10000": 19.42566481061963
+          }
+        },
+        {
+          "zcta5": "43608",
+          "population_estimate_complete_zcta": 14158,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-033149",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 309.2699963628407,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 3,
+            "5000": 12,
+            "10000": 25
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 5.728506588612418,
+            "5000": 11.336332213444344,
+            "10000": 19.17525459530983
+          }
+        },
+        {
+          "zcta5": "43609",
+          "population_estimate_complete_zcta": 20495,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034904",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1970.747402264249,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 3,
+            "5000": 8,
+            "10000": 23
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 3.551775486240339,
+            "5000": 9.939725251227692,
+            "10000": 19.1062198534689
+          }
+        },
+        {
+          "zcta5": "43610",
+          "population_estimate_complete_zcta": 4057,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027135",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1530.3044819511715,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 2,
+            "5000": 14,
+            "10000": 26
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 4.68131298168251,
+            "5000": 11.443136206984388,
+            "10000": 20.179278759597477
+          }
+        },
+        {
+          "zcta5": "43611",
+          "population_estimate_complete_zcta": 18863,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-040160",
+          "nearest_facility_class": "Mobile",
+          "nearest_network_path_distance_m": 5981.462198788391,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 14
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.6611371744044006,
+            "5000": 3.9598961324928474,
+            "10000": 11.320157527302575
+          }
+        },
+        {
+          "zcta5": "43612",
+          "population_estimate_complete_zcta": 28231,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-036881",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 5718.026091442077,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 19
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.0996239387429378,
+            "5000": 5.419411620397877,
+            "10000": 13.697795166998132
+          }
+        },
+        {
+          "zcta5": "43613",
+          "population_estimate_complete_zcta": 30597,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 438.96915231706635,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 3,
+            "5000": 4,
+            "10000": 17
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.8981503180375885,
+            "5000": 7.543451483230174,
+            "10000": 16.143270976196796
+          }
+        },
+        {
+          "zcta5": "43614",
+          "population_estimate_complete_zcta": 29396,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034904",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 4413.138065545728,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 21
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.9650687775585257,
+            "5000": 5.677053853869313,
+            "10000": 14.85879041886799
+          }
+        },
+        {
+          "zcta5": "43615",
+          "population_estimate_complete_zcta": 40813,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027136",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1837.394748671933,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 13,
+            "5000": 13,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 6.543747806920872,
+            "5000": 11.66949542405743,
+            "10000": 19.280046521607456
+          }
+        },
+        {
+          "zcta5": "43616",
+          "population_estimate_complete_zcta": 20420,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9591.514722445254,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.17674297914214587,
+            "5000": 2.013117830323216,
+            "10000": 7.974625849199256
+          }
+        },
+        {
+          "zcta5": "43617",
+          "population_estimate_complete_zcta": 8586,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027136",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 6687.227927690788,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.0300544499031676,
+            "5000": 4.753362309267915,
+            "10000": 12.364708916056076
+          }
+        },
+        {
+          "zcta5": "43620",
+          "population_estimate_complete_zcta": 5039,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-030418",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 0,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 5,
+            "5000": 18,
+            "10000": 25
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 7.01937727986174,
+            "5000": 13.433585915184667,
+            "10000": 21.483805242274208
+          }
+        },
+        {
+          "zcta5": "43623",
+          "population_estimate_complete_zcta": 20360,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-041703",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 3045.201699943447,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 2,
+            "10000": 4
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.1567663900283207,
+            "5000": 5.342872849558909,
+            "10000": 14.018829431743775
+          }
+        }
+      ]
+    },
+    "without_mobile": {
+      "label": "Permanent + Seasonal",
+      "eligible_facility_count": 27,
+      "eligible_facility_counts_by_type": {
+        "Permanent": 17,
+        "Seasonal": 10
+      },
+      "summary": {
+        "origin_count": 26,
+        "population_estimate_sum_complete_zctas": 424963,
+        "population_is_complete_zcta_acs_total_not_county_population": true,
+        "cumulative_opportunity_cutoffs_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "hansen_exponential_decay_scales_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "population_weighted_hansen_count_potential": {
+          "2500": 1.5511490631195999,
+          "5000": 4.419212074395101,
+          "10000": 9.523205003223055
+        },
+        "population_weighted_facility_opportunities_within_m": {
+          "2500": 1.0614759402583285,
+          "5000": 3.039415196146488,
+          "10000": 10.615752430211572
+        },
+        "population_with_zero_facility_opportunities_within_m": {
+          "2500": {
+            "population_estimate": 275664,
+            "population_pct": 64.86776495836108,
+            "zcta_count": 18,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "5000": {
+            "population_estimate": 164607,
+            "population_pct": 38.73443099752214,
+            "zcta_count": 13,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "10000": {
+            "population_estimate": 54277,
+            "population_pct": 12.772170753689144,
+            "zcta_count": 6,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          }
+        }
+      },
+      "routing_diagnostics": {
+        "origin_snap_failures": 0,
+        "origin_snapped_but_unreachable": 0,
+        "origin_reachable": 26,
+        "facility_snap_failures": 0,
+        "failed_facility_ids": []
+      },
+      "origin_results": [
+        {
+          "zcta5": "43412",
+          "population_estimate_complete_zcta": 4109,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-014239",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16733.101460649974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.007010447809624488,
+            "5000": 0.3601926221076584,
+            "10000": 2.8771011853807464
+          }
+        },
+        {
+          "zcta5": "43434",
+          "population_estimate_complete_zcta": 106,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-033148",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 9608.178314628325,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 3
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.18004096202223865,
+            "5000": 1.8631300734155773,
+            "10000": 6.574598484486061
+          }
+        },
+        {
+          "zcta5": "43504",
+          "population_estimate_complete_zcta": 1086,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 11188.939798850974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.013867857079510026,
+            "5000": 0.29327356450597264,
+            "10000": 2.3560103336523786
+          }
+        },
+        {
+          "zcta5": "43528",
+          "population_estimate_complete_zcta": 16702,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3852.872066861991,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 3
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.37833199686117625,
+            "5000": 1.5035903350964783,
+            "10000": 5.128670473758508
+          }
+        },
+        {
+          "zcta5": "43537",
+          "population_estimate_complete_zcta": 29639,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-040909",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 5971.413155105469,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 2
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.16064973198863006,
+            "5000": 1.3680309905191863,
+            "10000": 5.551205128885129
+          }
+        },
+        {
+          "zcta5": "43542",
+          "population_estimate_complete_zcta": 4485,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9094.234759022147,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.04622576764826431,
+            "5000": 0.5346322616645861,
+            "10000": 3.0985279557683305
+          }
+        },
+        {
+          "zcta5": "43547",
+          "population_estimate_complete_zcta": 616,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 23110.44866521388,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0001385394952303483,
+            "5000": 0.031204969269732093,
+            "10000": 0.7786914569955012
+          }
+        },
+        {
+          "zcta5": "43560",
+          "population_estimate_complete_zcta": 32950,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-041703",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 10584.532568975776,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.07330229152419292,
+            "5000": 1.0685233556430216,
+            "10000": 4.970240904874213
+          }
+        },
+        {
+          "zcta5": "43566",
+          "population_estimate_complete_zcta": 8350,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 18039.5784234122,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0022395955398047105,
+            "5000": 0.1724719562053378,
+            "10000": 1.9779968758956703
+          }
+        },
+        {
+          "zcta5": "43571",
+          "population_estimate_complete_zcta": 7166,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16206.581656745759,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0021482936260604733,
+            "5000": 0.11682886700442249,
+            "10000": 1.4792586452892322
+          }
+        },
+        {
+          "zcta5": "43604",
+          "population_estimate_complete_zcta": 9708,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034785",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 640.0648341409657,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 9,
+            "5000": 19,
+            "10000": 22
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 7.8035701911563615,
+            "5000": 12.750303701061975,
+            "10000": 17.49609408947396
+          }
+        },
+        {
+          "zcta5": "43605",
+          "population_estimate_complete_zcta": 24432,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 757.7849373975434,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 5,
+            "5000": 12,
+            "10000": 20
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 4.87997457555489,
+            "5000": 9.575441477067866,
+            "10000": 14.862293308880517
+          }
+        },
+        {
+          "zcta5": "43606",
+          "population_estimate_complete_zcta": 24630,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 4066.4653452447765,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 2,
+            "10000": 23
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.5400956804484944,
+            "5000": 5.9425359801795015,
+            "10000": 12.352466362750754
+          }
+        },
+        {
+          "zcta5": "43607",
+          "population_estimate_complete_zcta": 19969,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-042474",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3395.440981476823,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 4,
+            "10000": 24
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.201122281003859,
+            "5000": 7.091597089425267,
+            "10000": 13.473024625058228
+          }
+        },
+        {
+          "zcta5": "43608",
+          "population_estimate_complete_zcta": 14158,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-033149",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 309.2699963628407,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 1,
+            "5000": 10,
+            "10000": 23
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 4.039066387601336,
+            "5000": 8.934229769181078,
+            "10000": 14.628021094356649
+          }
+        },
+        {
+          "zcta5": "43609",
+          "population_estimate_complete_zcta": 20495,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034904",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1970.747402264249,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 3,
+            "5000": 8,
+            "10000": 21
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 3.3165122750764326,
+            "5000": 8.135483693472304,
+            "10000": 14.087034162939338
+          }
+        },
+        {
+          "zcta5": "43610",
+          "population_estimate_complete_zcta": 4057,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027135",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1530.3044819511715,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 2,
+            "5000": 12,
+            "10000": 24
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 4.035253318776963,
+            "5000": 9.38587150757013,
+            "10000": 15.265029535472442
+          }
+        },
+        {
+          "zcta5": "43611",
+          "population_estimate_complete_zcta": 18863,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-033149",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 6271.20080398661,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 12
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.48608566412427684,
+            "5000": 3.2073710831591926,
+            "10000": 8.829418191305262
+          }
+        },
+        {
+          "zcta5": "43612",
+          "population_estimate_complete_zcta": 28231,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-036881",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 5718.026091442077,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 17
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.961651761251306,
+            "5000": 4.534892805992666,
+            "10000": 10.551600189194764
+          }
+        },
+        {
+          "zcta5": "43613",
+          "population_estimate_complete_zcta": 30597,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 438.96915231706635,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 3,
+            "5000": 4,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.7351050417079215,
+            "5000": 6.13317888220891,
+            "10000": 11.761529053763516
+          }
+        },
+        {
+          "zcta5": "43614",
+          "population_estimate_complete_zcta": 29396,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034904",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 4413.138065545728,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 9
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.6180154497963473,
+            "5000": 3.5400835498469645,
+            "10000": 9.452429345038803
+          }
+        },
+        {
+          "zcta5": "43615",
+          "population_estimate_complete_zcta": 40813,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027136",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 1837.394748671933,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 1,
+            "5000": 1,
+            "10000": 3
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.783555809960549,
+            "5000": 3.25133315487639,
+            "10000": 8.828598134827114
+          }
+        },
+        {
+          "zcta5": "43616",
+          "population_estimate_complete_zcta": 20420,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9591.514722445254,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.1623527207594618,
+            "5000": 1.7617892714928851,
+            "10000": 6.38573906212994
+          }
+        },
+        {
+          "zcta5": "43617",
+          "population_estimate_complete_zcta": 8586,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027136",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 6687.227927690788,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 3
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.20189085905543172,
+            "5000": 1.5543833094568358,
+            "10000": 5.904006064252308
+          }
+        },
+        {
+          "zcta5": "43620",
+          "population_estimate_complete_zcta": 5039,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-030418",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 0,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 5,
+            "5000": 16,
+            "10000": 23
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 6.496771015448754,
+            "5000": 11.50263334665656,
+            "10000": 16.66254536959863
+          }
+        },
+        {
+          "zcta5": "43623",
+          "population_estimate_complete_zcta": 20360,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-041703",
+          "nearest_facility_class": "Seasonal",
+          "nearest_network_path_distance_m": 3045.201699943447,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 2,
+            "10000": 4
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.9354421049400068,
+            "5000": 3.5956249361629404,
+            "10000": 9.083680921446092
+          }
+        }
+      ]
+    },
+    "permanent_only": {
+      "label": "Permanent only",
+      "eligible_facility_count": 17,
+      "eligible_facility_counts_by_type": {
+        "Permanent": 17
+      },
+      "summary": {
+        "origin_count": 26,
+        "population_estimate_sum_complete_zctas": 424963,
+        "population_is_complete_zcta_acs_total_not_county_population": true,
+        "cumulative_opportunity_cutoffs_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "hansen_exponential_decay_scales_m": [
+          2500,
+          5000,
+          10000
+        ],
+        "population_weighted_hansen_count_potential": {
+          "2500": 0.9816458521849238,
+          "5000": 2.79453042504394,
+          "10000": 6.010616842976661
+        },
+        "population_weighted_facility_opportunities_within_m": {
+          "2500": 0.6381543804990082,
+          "5000": 1.9699762096935498,
+          "10000": 6.710299484896332
+        },
+        "population_with_zero_facility_opportunities_within_m": {
+          "2500": {
+            "population_estimate": 330635,
+            "population_pct": 77.80324404712881,
+            "zcta_count": 20,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "5000": {
+            "population_estimate": 234816,
+            "population_pct": 55.25563401990291,
+            "zcta_count": 15,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          },
+          "10000": {
+            "population_estimate": 83916,
+            "population_pct": 19.746660297484723,
+            "zcta_count": 7,
+            "interpretation": "Distance-based opportunity gap under this exploratory network cutoff; not a validated underserved-area classification."
+          }
+        }
+      },
+      "routing_diagnostics": {
+        "origin_snap_failures": 0,
+        "origin_snapped_but_unreachable": 0,
+        "origin_reachable": 26,
+        "facility_snap_failures": 0,
+        "failed_facility_ids": []
+      },
+      "origin_results": [
+        {
+          "zcta5": "43412",
+          "population_estimate_complete_zcta": 4109,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-014239",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16733.101460649974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0058820923387575535,
+            "5000": 0.28140928656783076,
+            "10000": 2.082260983286014
+          }
+        },
+        {
+          "zcta5": "43434",
+          "population_estimate_complete_zcta": 106,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-005400",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9755.99529788076,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 2
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.14043549130794525,
+            "5000": 1.4067554733328902,
+            "10000": 4.678879884877635
+          }
+        },
+        {
+          "zcta5": "43504",
+          "population_estimate_complete_zcta": 1086,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 11188.939798850974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.01181466381339221,
+            "5000": 0.17660029023048057,
+            "10000": 1.3490080801681275
+          }
+        },
+        {
+          "zcta5": "43528",
+          "population_estimate_complete_zcta": 16702,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3852.872066861991,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.22175730967949311,
+            "5000": 0.7952194384368826,
+            "10000": 2.95714758356431
+          }
+        },
+        {
+          "zcta5": "43537",
+          "population_estimate_complete_zcta": 29639,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 13674.112799070974,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.02770343264415988,
+            "5000": 0.6381265631288834,
+            "10000": 3.2331829764079507
+          }
+        },
+        {
+          "zcta5": "43542",
+          "population_estimate_complete_zcta": 4485,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9094.234759022147,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.027620596912611626,
+            "5000": 0.2977336027017772,
+            "10000": 1.8519696295610022
+          }
+        },
+        {
+          "zcta5": "43547",
+          "population_estimate_complete_zcta": 616,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 23110.44866521388,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0001037303239487567,
+            "5000": 0.019753140114144307,
+            "10000": 0.4905771628728989
+          }
+        },
+        {
+          "zcta5": "43560",
+          "population_estimate_complete_zcta": 32950,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 11009.501756317939,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.026022483482924314,
+            "5000": 0.49352626691410006,
+            "10000": 2.7130122284016402
+          }
+        },
+        {
+          "zcta5": "43566",
+          "population_estimate_complete_zcta": 8350,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 18039.5784234122,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.0011293518945802682,
+            "5000": 0.10128060975719913,
+            "10000": 1.2349019346510666
+          }
+        },
+        {
+          "zcta5": "43571",
+          "population_estimate_complete_zcta": 7166,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 16206.581656745759,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 0
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.001613935876163215,
+            "5000": 0.07336895305260102,
+            "10000": 0.9252253335270348
+          }
+        },
+        {
+          "zcta5": "43604",
+          "population_estimate_complete_zcta": 9708,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034785",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 640.0648341409657,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 8,
+            "5000": 15,
+            "10000": 16
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 6.38146292030798,
+            "5000": 9.699090568742246,
+            "10000": 12.389050949220001
+          }
+        },
+        {
+          "zcta5": "43605",
+          "population_estimate_complete_zcta": 24432,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 757.7849373975434,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 4,
+            "5000": 10,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 3.8793001193641343,
+            "5000": 7.3160993224516595,
+            "10000": 10.647831023030749
+          }
+        },
+        {
+          "zcta5": "43606",
+          "population_estimate_complete_zcta": 24630,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 4066.4653452447765,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 14
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.8668684333576433,
+            "5000": 3.511509669675527,
+            "10000": 7.517319161884727
+          }
+        },
+        {
+          "zcta5": "43607",
+          "population_estimate_complete_zcta": 19969,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-042474",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3395.440981476823,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 2,
+            "10000": 16
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.5231332646900273,
+            "5000": 4.765502677149196,
+            "10000": 8.789802291755683
+          }
+        },
+        {
+          "zcta5": "43608",
+          "population_estimate_complete_zcta": 14158,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027944",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 2757.524113988344,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 7,
+            "10000": 16
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.466015506389955,
+            "5000": 5.987282868210435,
+            "10000": 9.739645675964919
+          }
+        },
+        {
+          "zcta5": "43609",
+          "population_estimate_complete_zcta": 20495,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-000596",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 2020.3842033622586,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 2,
+            "5000": 6,
+            "10000": 15
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.4708510369845182,
+            "5000": 5.850528815080738,
+            "10000": 9.611583691569493
+          }
+        },
+        {
+          "zcta5": "43610",
+          "population_estimate_complete_zcta": 4057,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-030418",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 2105.460926889455,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 1,
+            "5000": 8,
+            "10000": 16
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 2.6082549004675957,
+            "5000": 6.206759854648216,
+            "10000": 9.96268557749459
+          }
+        },
+        {
+          "zcta5": "43611",
+          "population_estimate_complete_zcta": 18863,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-006865",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 7707.45525120049,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 9
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.3144654487598193,
+            "5000": 2.1641244405139917,
+            "10000": 5.870680982799257
+          }
+        },
+        {
+          "zcta5": "43612",
+          "population_estimate_complete_zcta": 28231,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 5748.57458181764,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 10
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.5108460635695891,
+            "5000": 2.703274921923001,
+            "10000": 6.547201405836391
+          }
+        },
+        {
+          "zcta5": "43613",
+          "population_estimate_complete_zcta": 30597,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 438.96915231706635,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 1,
+            "5000": 1,
+            "10000": 9
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 1.190827489142497,
+            "5000": 3.143807876335153,
+            "10000": 6.7811796305939325
+          }
+        },
+        {
+          "zcta5": "43614",
+          "population_estimate_complete_zcta": 29396,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-000596",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 7173.700227555988,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 5
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.3283945825102563,
+            "5000": 2.182673117929749,
+            "10000": 5.964339266430614
+          }
+        },
+        {
+          "zcta5": "43615",
+          "population_estimate_complete_zcta": 40813,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-042474",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 8968.788353074986,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.1506344067367367,
+            "5000": 1.5318384416045074,
+            "10000": 5.046381439577652
+          }
+        },
+        {
+          "zcta5": "43616",
+          "population_estimate_complete_zcta": 20420,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-027945",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 9591.514722445254,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.12869734693110557,
+            "5000": 1.3398674723853734,
+            "10000": 4.560713787776306
+          }
+        },
+        {
+          "zcta5": "43617",
+          "population_estimate_complete_zcta": 8586,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-017798",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 7560.46564308833,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 0,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.06803534819065242,
+            "5000": 0.7520552366733089,
+            "10000": 3.349651739617501
+          }
+        },
+        {
+          "zcta5": "43620",
+          "population_estimate_complete_zcta": 5039,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-030418",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 0,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 4,
+            "5000": 12,
+            "10000": 16
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 4.822225603851367,
+            "5000": 8.24464650559583,
+            "10000": 11.394197365230088
+          }
+        },
+        {
+          "zcta5": "43623",
+          "population_estimate_complete_zcta": 20360,
+          "network_status": "reachable_to_at_least_one_facility",
+          "origin_snap_status": "snapped",
+          "nearest_facility_id": "BPS-H80-034782",
+          "nearest_facility_class": "Permanent",
+          "nearest_network_path_distance_m": 3697.9907723559404,
+          "cumulative_facility_opportunities_within_m": {
+            "2500": 0,
+            "5000": 1,
+            "10000": 1
+          },
+          "hansen_count_potential_by_decay_scale_m": {
+            "2500": 0.3364330893385934,
+            "5000": 1.7247143114504149,
+            "10000": 5.086709227975762
+          }
+        }
+      ]
+    }
+  }
+}

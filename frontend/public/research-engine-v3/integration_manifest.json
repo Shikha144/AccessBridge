@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_run_id": "lucas-engine-v3.0.0-8442eab708d441ebbc11",
+  "source_files": {
+    "advanced_results_json_sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe",
+    "provenance_manifest_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e",
+    "advanced_report_sha256": "a221181e481ee06bb451fffd720ec24cbe3158a3f83f77a0b3c71ddf2ffde1eb"
+  },
+  "derived_data_sha256": "82ec2de7a10ba4987cda6edeb721c2bc95314b285326f1862fd8e474d3e7d614",
+  "derivation_script": "frontend/scripts/prepare-engine-v3-research.mjs",
+  "omitted_source_artifacts": [
+    "pairwise network-cost matrices",
+    "network edges and graph files"
+  ],
+  "public_artifacts": {
+    "data_json_sha256": "82ec2de7a10ba4987cda6edeb721c2bc95314b285326f1862fd8e474d3e7d614",
+    "report_sha256": "a221181e481ee06bb451fffd720ec24cbe3158a3f83f77a0b3c71ddf2ffde1eb",
+    "provenance_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e"
+  }
+}

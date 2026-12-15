@@ -1,0 +1,45 @@
+{
+  "status": "not_estimable_for_current_study_bundle",
+  "study_observations": 26,
+  "observation_unit": "26 assigned complete ZCTAs (ecological area-level estimates)",
+  "available_outcomes": [
+    "CDC PLACES modeled area-level prevalence indicators",
+    "ACS area-level socioeconomic estimates",
+    "Engine v3 network-distance opportunity measures"
+  ],
+  "protected_or_valid_subgroup_attributes_available": false,
+  "reason": "The validated study bundle has only 26 area-level observations, no validated individual-level labels, and no protected-class or clinically appropriate subgroup labels. Fitting or scoring a predictive/fairness model from these aggregated indicators would not support reliable deployment or subgroup conclusions.",
+  "methods_implemented": [
+    "Dummy and regularized linear/logistic and random-forest baseline comparisons with leakage-safe cross-validation",
+    "Regression MAE/RMSE/R\u00b2 and binary balanced accuracy, precision, recall, F1, ROC-AUC, and Brier score",
+    "Cross-validated permutation feature importance and model-agnostic SHAP attributions",
+    "Subgroup selection, TPR, FPR, balanced-accuracy, demographic-parity and equal-opportunity differences",
+    "Explicit group-and-label reweighing mitigation (Kamiran-Calders) when group labels are supplied"
+  ],
+  "data_attributes": [
+    "depression_pct",
+    "diabetes_pct",
+    "foodinsecu_pct",
+    "high_blood_pressure_pct",
+    "median_household_income_usd",
+    "network_facility_opportunities_5km",
+    "network_hansen_count_potential_5km",
+    "no_vehicle_household_rate_pct",
+    "population_estimate_complete_zcta",
+    "poverty_rate_pct",
+    "zcta5"
+  ],
+  "source_checksums": {
+    "phase2_study_geometry_and_indicators_sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+    "phase2_manifest_sha256": "f552972aa370039a43e23ebbf221b4b65b0f7f4e31c6e9e8eecdd2bd7dad450f",
+    "engine_v3_results_sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe",
+    "engine_v3_provenance_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e",
+    "method_code_sha256": "c2e84c291689b45d985a3354dfb50fa07492d45f62998d6bc48173336eb7e50a",
+    "dependency_lock_sha256": "70f0a1bd8d2909dd307d29d8dbf1cec078bd329d26e0859a9df83273ddf81466"
+  },
+  "mitigation_warning": "No mitigation is applied to current AccessBridge data. Reweighing can change error tradeoffs and does not resolve biased labels, missing groups, or structural inequity.",
+  "schema_version": 1,
+  "module_version": "1.0.0",
+  "run_id": "lucas-fairml-assessment-v1.0.0-5b9c6a9bc02c0d7a1b78",
+  "generated_utc": "2026-12-15T19:54:00.792738Z"
+}

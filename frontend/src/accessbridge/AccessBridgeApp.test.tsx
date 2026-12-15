@@ -1,10 +1,48 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
 import AccessBridgeApp from './AccessBridgeApp';
+import { parseResearchBundle, type ResearchLoadedData } from '../lib/researchData';
 import * as research from '../lib/researchData';
 
 vi.mock('./AccessBridgeMap', () => ({ default: () => <div aria-label="map mock" /> }));
-vi.mock('../components/ResearchDashboard', () => ({ default: () => <div>Research overview</div> }));
+vi.mock('../components/ResearchDashboard', () => ({
+  default: ({ section, onNetworkAccessibility, onResearchMethods }: { section: string; onNetworkAccessibility?: () => void; onResearchMethods?: () => void }) => (
+    <div>
+      <h2>{section === 'insights' ? 'Research insights · Phase 2 analysis' : 'Research overview'}</h2>
+      {section === 'insights' && onNetworkAccessibility && (
+        <button onClick={onNetworkAccessibility}>Network accessibility · Engine v2</button>
+      )}
+      {section === 'insights' && onResearchMethods && (
+        <button onClick={onResearchMethods}>Spatial statistics &amp; Health equity</button>
+      )}
+    </div>
+  ),
+}));
+vi.mock('../components/EngineV2ResearchView', () => ({
+  default: ({ onBack, backLabel }: { onBack: () => void; backLabel?: string }) => (
+    <main>
+      <h2>Engine v2 network accessibility view</h2>
+      <button onClick={onBack}>{backLabel}</button>
+    </main>
+  ),
+}));
+vi.mock('../components/ResearchMethodsView', () => ({
+  default: ({ onBack }: { onBack: () => void }) => (
+    <main>
+      <h2>Spatial statistics and health equity</h2>
+      <button onClick={onBack}>Back to Research insights</button>
+    </main>
+  ),
+}));
+
+const readJson = (relativePath: string): unknown =>
+  JSON.parse(readFileSync(new URL(relativePath, import.meta.url), 'utf8')) as unknown;
+const publishedResearchData = parseResearchBundle(
+  readJson('../../public/ohio-research/metrics.json'),
+  readJson('../../public/ohio-research/study_areas.geojson'),
+  readJson('../../public/ohio-research/manifest.json'),
+);
 
 describe('independent Ohio application entry', () => {
   it('loads only the published Lucas County bundle and renders indicator controls', async () => {
@@ -23,5 +61,33 @@ describe('independent Ohio application entry', () => {
     const detailRows = screen.getByLabelText('Ohio research controls').querySelectorAll('.area-details dd');
     expect(detailRows[4]?.textContent).toBe('Not available');
     expect(screen.getByText('1.59 mi')).toBeTruthy();
+  });
+
+  it('opens Engine v2 from Research insights and returns to Phase 2 insights without adding a nav tab', async () => {
+    vi.spyOn(research, 'loadResearchData').mockResolvedValue(publishedResearchData as ResearchLoadedData);
+    render(<AccessBridgeApp />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Research sections' });
+    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Network accessibility · Engine v2' }));
+
+    expect(await screen.findByRole('heading', { name: 'Engine v2 network accessibility view' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Research insights' }));
+    expect(await screen.findByRole('heading', { name: 'Research insights · Phase 2 analysis' })).toBeTruthy();
+  });
+
+  it('opens research methods from Research insights without adding a top-level navigation item', async () => {
+    vi.spyOn(research, 'loadResearchData').mockResolvedValue(publishedResearchData as ResearchLoadedData);
+    render(<AccessBridgeApp />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Research sections' });
+    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Spatial statistics & Health equity' }));
+
+    expect(await screen.findByRole('heading', { name: 'Spatial statistics and health equity' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Research insights' }));
+    expect(await screen.findByRole('heading', { name: 'Research insights · Phase 2 analysis' })).toBeTruthy();
   });
 });
