@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import AccessBridgeMap from './AccessBridgeMap';
 import ResearchDashboard from '../components/ResearchDashboard';
 import { formatResearchValue, indicatorMetadata, loadResearchData, RESEARCH_INDICATORS, researchValue, type ResearchIndicatorKey, type ResearchLoadedData } from '../lib/researchData';
 import { RISK_LEVELS } from '../lib/researchRisk';
 
-type Section = 'overview' | 'explore' | 'insights';
+type Section = 'overview' | 'explore' | 'insights' | 'network_accessibility' | 'research_methods';
+const EngineV2ResearchView = lazy(() => import('../components/EngineV2ResearchView'));
+const ResearchMethodsView = lazy(() => import('../components/ResearchMethodsView'));
+
 export default function AccessBridgeApp() {
   const [data, setData] = useState<ResearchLoadedData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +27,17 @@ export default function AccessBridgeApp() {
   if (!data) return <main className="load-screen"><section><h1>AccessBridge</h1>{error ? <><p role="alert">Ohio research data could not be loaded: {error}</p><button onClick={load}>Retry</button></> : <p role="status">Loading the published Lucas County research bundle…</p>}</section></main>;
   return <div className="app-shell">
     <header className="topbar"><div><p className="eyebrow">Ohio research prototype</p><h1>AccessBridge</h1></div><nav aria-label="Research sections">{(['overview','explore','insights'] as const).map((name) => <button key={name} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}>{name === 'overview' ? 'Overview' : name === 'explore' ? 'Explore map' : 'Research insights'}</button>)}</nav></header>
-    {section !== 'explore' ? <ResearchDashboard section={section} data={data} onExplore={() => setSection('explore')} /> : <main className="workspace">
+    {section === 'network_accessibility'
+      ? <Suspense fallback={<main className="load-screen"><p role="status">Loading Engine v2 research view…</p></main>}>
+          <EngineV2ResearchView onBack={() => setSection('insights')} backLabel="Back to Research insights" />
+        </Suspense>
+      : section === 'research_methods'
+        ? <Suspense fallback={<main className="load-screen"><p role="status">Loading spatial statistics and health equity…</p></main>}>
+            <ResearchMethodsView onBack={() => setSection('insights')} />
+          </Suspense>
+      : section !== 'explore'
+        ? <ResearchDashboard section={section} data={data} onExplore={() => setSection('explore')} onNetworkAccessibility={() => setSection('network_accessibility')} onResearchMethods={() => setSection('research_methods')} />
+        : <main className="workspace">
       <aside className="research-sidebar" aria-label="Ohio research controls">
         <h2>Lucas County, Ohio</h2><p>26 study areas · 2020 Census ZIP Code Tabulation Areas (ZCTAs)</p>
         <p className="census-notice">This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>

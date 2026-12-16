@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { parseResearchBundle } from '../lib/researchData';
@@ -39,5 +39,35 @@ describe('ResearchDashboard', () => {
     const associationTable = screen.getByText('Indicator pair').closest('table');
     expect(associationTable).not.toBeNull();
     expect(within(associationTable as HTMLElement).getAllByText('26').length).toBeGreaterThan(0);
+  });
+
+  it('offers the opt-in Engine v2 view from Research insights when a handler is supplied', () => {
+    const onNetworkAccessibility = vi.fn();
+    render(
+      <ResearchDashboard
+        section="insights"
+        data={data}
+        onExplore={() => {}}
+        onNetworkAccessibility={onNetworkAccessibility}
+      />,
+    );
+
+    screen.getByRole('button', { name: 'Network accessibility · Engine v2' }).click();
+    expect(onNetworkAccessibility).toHaveBeenCalledOnce();
+  });
+
+  it('offers the spatial statistics and equity modules from Research insights', () => {
+    const onResearchMethods = vi.fn();
+    render(
+      <ResearchDashboard
+        section="insights"
+        data={data}
+        onExplore={() => {}}
+        onResearchMethods={onResearchMethods}
+      />,
+    );
+
+    screen.getByRole('button', { name: 'Spatial statistics & Health equity' }).click();
+    expect(onResearchMethods).toHaveBeenCalledOnce();
   });
 });

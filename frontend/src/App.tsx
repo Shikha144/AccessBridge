@@ -26,6 +26,7 @@ const DetailPanel = lazy(() => import("./components/DetailPanel"));
 const WeightSliders = lazy(() => import("./components/WeightSliders"));
 const MethodologyPanel = lazy(() => import("./components/MethodologyPanel"));
 const CompareTray = lazy(() => import("./components/CompareTray"));
+const EngineV2ResearchView = lazy(() => import("./components/EngineV2ResearchView"));
 
 function Loading() {
   return (
@@ -148,7 +149,7 @@ function AppInner() {
         ? "highest first"
         : "lowest first";
   const [railOpen, setRailOpen] = useState(false);
-  const [researchSection, setResearchSection] = useState<"overview" | "explore" | "insights">(
+  const [researchSection, setResearchSection] = useState<"overview" | "explore" | "insights" | "network_accessibility">(
     () => useStore.getState().dataMode === "ohio_research" ? "overview" : "explore",
   );
 
@@ -323,8 +324,18 @@ function AppInner() {
 
       {status === "ready" && dataMode === "demo" && <SiteCredits />}
       {status === "ready" && dataMode === "ohio_research" && researchSection === "explore" && <ResearchModePanel />}
-      {status === "ready" && dataMode === "ohio_research" && researchSection !== "explore" && researchData && (
-        <ResearchDashboard section={researchSection} data={researchData} onExplore={() => setResearchSection("explore")} />
+      {status === "ready" && dataMode === "ohio_research" && researchSection === "network_accessibility" && (
+        <Suspense fallback={<Loading />}>
+          <EngineV2ResearchView onBack={() => setResearchSection("insights")} backLabel="Back to Research insights" />
+        </Suspense>
+      )}
+      {status === "ready" && dataMode === "ohio_research" && (researchSection === "overview" || researchSection === "insights") && researchData && (
+        <ResearchDashboard
+          section={researchSection}
+          data={researchData}
+          onExplore={() => setResearchSection("explore")}
+          onNetworkAccessibility={() => setResearchSection("network_accessibility")}
+        />
       )}
       <Toast />
       </div>

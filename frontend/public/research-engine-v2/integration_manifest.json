@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_run_id": "lucas-engine-v2.0.0-e02baa2c0932b3123236",
+  "source_files": {
+    "engine_results_json_sha256": "3603b45afe6741925093cc9aeb3ed4f53c993a404c3b056af55af29552975c55",
+    "engine_provenance_manifest_sha256": "6caf13ff7a4b82357f178fb328c4cb46b00f9a609a96e29e13442b1650bd2b83",
+    "engine_report_sha256": "18071f0d0f6aaef4df2919320bbd68a0f685553876af08a64e93424d122fcd6d",
+    "existing_study_areas_geojson_sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50"
+  },
+  "derived_data_sha256": "568db6b7f91ca415a4bda63593b9af040c0d7412c03200da926c2e585167ca8f",
+  "derivation_script": "frontend/scripts/prepare-engine-v2-research.mjs",
+  "geometry_source": "/ohio-research/study_areas.geojson (reused; not copied)",
+  "omitted_source_artifacts": [
+    "network_edges.geojson",
+    "diagnostic route and connector GeoJSON",
+    "figures and nonessential baseline result fields"
+  ],
+  "public_artifacts": {
+    "data_json_sha256": "568db6b7f91ca415a4bda63593b9af040c0d7412c03200da926c2e585167ca8f",
+    "engine_report_sha256": "18071f0d0f6aaef4df2919320bbd68a0f685553876af08a64e93424d122fcd6d",
+    "engine_provenance_sha256": "6caf13ff7a4b82357f178fb328c4cb46b00f9a609a96e29e13442b1650bd2b83"
+  }
+}
