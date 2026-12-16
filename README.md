@@ -1,555 +1,219 @@
-# AccessBridge
-### Exploring Health-Related and Socioeconomic Variation Across Lucas County, Ohio
+# AccessBridge: Health Access Map
 
-**An exploratory, reproducible geospatial research project integrating public health estimates, socioeconomic indicators, and geographic proximity to active, geocoded HRSA-listed records across 2020 Census ZIP Code Tabulation Areas (ZCTAs).**
+**An independent, reproducible geospatial and computational research project examining health-related and socioeconomic variation across Lucas County, Ohio.**
 
-<p align="center">
-  <a href="https://accessbridge-zuns.onrender.com"><strong>Explore the Live Application →</strong></a>
-  &nbsp; | &nbsp;
-  <a href="https://github.com/Shikha144/AccessBridge">Source Code</a>
-  &nbsp; | &nbsp;
-  <a href="https://orcid.org/0009-0007-7255-3578">ORCID</a>
-</p>
+**Research areas:** Geospatial Computing · Graph Algorithms · Spatial Statistics · Data Science · Health Informatics
+
+[Live Application](https://accessbridge-zuns.onrender.com) | [GitHub Repository](https://github.com/Shikha144/AccessBridge) | [Zenodo Research Snapshot](https://doi.org/10.5281/zenodo.24760559) | [ORCID](https://orcid.org/0009-0007-7255-3578)
 
 ---
 
 ## Overview
 
-Where do health-related and socioeconomic disadvantages overlap geographically, and how does proximity to active, geocoded HRSA-listed records vary across communities?
+How do health-related and socioeconomic disadvantages vary geographically, and how can computational methods help characterize differences in geographic proximity to healthcare-related facilities?
 
-**AccessBridge** is an exploratory geospatial research project developed to investigate these questions at the ZIP Code Tabulation Area (ZCTA) level.
+AccessBridge explores these questions through a geospatial research framework integrating public health estimates, socioeconomic indicators, Census geography, and healthcare facility records.
 
-The initial research pilot focuses on Lucas County, Ohio, integrating health-related prevalence estimates, socioeconomic characteristics, health insurance coverage, household vehicle availability, and geographic proximity to Health Resources and Services Administration (HRSA)-listed records with active status and valid geographic coordinates.
+The project began as an exploratory Lucas County, Ohio, research pilot using 2020 Census ZIP Code Tabulation Areas (ZCTAs). Subsequent development extended the framework with road-network graph analysis, spatial statistics, and additional computational validation.
 
-The project brings together publicly available and documented geographic data sources to construct a transparent analytical framework for examining variation across communities.
+The project combines:
 
-AccessBridge is designed around three principles:
+- Public health and socioeconomic data integration.
+- Geographic data processing and reproducible analytical pipelines.
+- Haversine and road-network shortest-path distance calculations.
+- Spatial autocorrelation and inequality analysis.
+- Statistical modeling and interactive geographic visualization.
 
-- **Geographic specificity:** Examine variation below the county level using standardized Census ZCTA geography.
-- **Analytical transparency:** Document indicator definitions, denominators, data provenance, geographic processing, and composite construction.
-- **Reproducibility:** Preserve a frozen analytical snapshot, source documentation, output checksums, and supplementary sensitivity analyses.
+AccessBridge is an independent research project, not an official government health-equity ranking or a validated measure of individual healthcare access.
 
-The project is an independent research initiative. It is not an official government health-equity ranking or a validated measure of healthcare access.
+## Research Architecture
 
-## Explore AccessBridge
+The system combines a research-processing pipeline with a web-based visualization interface.
 
-**Live application:** [https://accessbridge-zuns.onrender.com](https://accessbridge-zuns.onrender.com)
-
-The application provides an interactive presentation of the project's geographic analysis and analytical outputs.
-
-<details>
-<summary><strong>Application preview</strong></summary>
-
-Add a screenshot of the deployed application here after saving it in the repository as `docs/accessbridge_preview.png`.
-
-```markdown
-![AccessBridge application preview](./docs/accessbridge_preview.png)
-```
-
-</details>
-
-The research outputs examine:
-
-- Geographic variation in selected health-related indicators.
-- Socioeconomic differences across ZCTAs.
-- Household vehicle availability and geographic proximity to active, geocoded HRSA-listed records.
-- Associations between selected health and socioeconomic indicators.
-- An exploratory composite index and alternative weighting scenarios.
-
-The application is the interactive presentation layer; the GitHub repository is the primary location for source code, research documentation, and reproducibility materials.
-
----
-
-## Research Objectives
-
-The pilot addresses five research objectives:
-
-1. **Characterize geographic variation:** Examine the distribution of selected health-related and socioeconomic indicators across Lucas County-assigned ZCTAs.
-2. **Investigate indicator associations:** Explore relationships between food insecurity, poverty, income, chronic disease prevalence, and transportation-related characteristics.
-3. **Examine geographic proximity:** Calculate straight-line distances from ZCTA internal points to the nearest active, geocoded HRSA-listed record.
-4. **Develop an exploratory composite:** Integrate health, socioeconomic, and geographic proximity domains into a descriptive comparative index.
-5. **Evaluate methodological sensitivity:** Assess how alternative domain weightings and missing-data handling affect composite rankings.
-
-## Study Area and Geographic Framework
-
-| Characteristic | Specification |
+| Component | Purpose |
 |---|---|
-| Study area | Lucas County, Ohio, USA |
-| County FIPS | `39095` |
-| Geographic unit | 2020 Census ZCTA |
-| Selected geographic units | 26 |
-| Geographic assignment | National largest-land-area-overlap county assignment |
-| Analysis type | Exploratory ecological analysis |
-| Snapshot ID | `20261111T233311Z` |
-| Snapshot generation date | November 11, 2026 |
+| Data integration | Processes public health, ACS, HRSA, and Census geographic data |
+| Geospatial processing | Handles ZCTA assignment, geographic identifiers, and spatial relationships |
+| Network analysis | Represents road infrastructure as a graph and calculates shortest-path distances |
+| Statistical analysis | Performs correlation, spatial autocorrelation, inequality, and regression analysis |
+| Visualization | Presents geographic and analytical outputs through an interactive application |
+| Reproducibility | Maintains research documentation, provenance information, and validation evidence |
 
-### ZCTA selection methodology
+The Python research workflows and application components are documented in the repository.
 
-ZCTA selection uses the U.S. Census Bureau's 2020 Census ZCTA–County Relationship File.
+## Original Research Snapshot — November 2026
 
-Each ZCTA was assigned to the county with which it shared the greatest `AREALAND_PART` (land-area intersection) across the national relationship file. The 26 ZCTAs assigned to Lucas County (FIPS 39095) were retained.
+**Snapshot ID:** `20261111T233311Z`  
+**Study area:** Lucas County, Ohio (FIPS 39095)  
+**Geographic units:** 26 2020 Census ZCTAs
 
-The selection procedure was independently reproduced against the archived source file. All 26 selected ZCTA identifiers matched the snapshot manifest, with no tied maximum-area county assignments.
+### Research question
 
-The selected geographic identifiers are:
+How do selected health-related indicators, socioeconomic conditions, and geographic proximity to active, geocoded HRSA-listed records vary across ZCTAs assigned to Lucas County?
 
-```text
-43412  43434  43504  43528  43537  43542  43547
-43560  43566  43571  43604  43605  43606  43607
-43608  43609  43610  43611  43612  43613  43614
-43615  43616  43617  43620  43623
-```
+### Data sources
 
-**Important geographic consideration:** ZCTAs do not necessarily follow county boundaries. Some selected ZCTAs extend beyond Lucas County. Therefore, the analysis uses whole-ZCTA estimates rather than estimates clipped to the county boundary.
+- CDC PLACES 2025 release.
+- 2023 American Community Survey (ACS) 5-year estimates.
+- 2020 Census ZCTA–County Relationship File and Census Gazetteer.
+- HRSA Health Center Service Delivery and Look-Alike Sites records retrieved November 11, 2026.
 
-The results should be interpreted as describing ZCTAs assigned to Lucas County under the specified national assignment procedure, not exclusively the population physically located within the county boundary.
+ZCTAs were assigned to Lucas County using the national largest-land-area-overlap procedure. The analysis uses full ZCTA estimates rather than county-clipped estimates.
 
----
+### Methods
 
-## Data Sources and Analytical Indicators
+- Construction of health-related and socioeconomic indicators using documented denominators.
+- Haversine distance from ZCTA internal points to the nearest active, geocoded HRSA-listed record.
+- Empirical midrank percentile normalization.
+- Exploratory composite construction using health, socioeconomic, and geographic-proximity domains.
+- Spearman rank correlations and leave-one-ZCTA-out sensitivity analysis.
+- Alternative composite weighting and missing-income sensitivity analyses.
 
-The project integrates four principal source categories.
+### Selected findings
 
-| Data source | Dataset / measure | Vintage |
-|---|---|---|
-| CDC PLACES | Model-based health-related prevalence estimates | 2025 release |
-| U.S. Census Bureau ACS | Poverty, household vehicle availability, health insurance, and median household income | 2023 ACS 5-year estimates |
-| U.S. Census Bureau | ZCTA–County Relationship File and Census Gazetteer geography | 2020 Census |
-| HRSA | Health Center Service Delivery and Look-Alike Sites | Retrieved November 11, 2026 |
+| Indicator or association | Result |
+|---|---:|
+| Food insecurity range | 6.9–48.0% |
+| Poverty and food insecurity | Spearman ρ = 0.953 |
+| Income and food insecurity | Spearman ρ = −0.960 |
+| Diabetes and food insecurity | Spearman ρ = 0.893 |
+| Diabetes and high blood pressure | Spearman ρ = 0.957 |
+| Proximity-led composite vs. published composite | Spearman ρ = 0.628 |
 
-### 1. Health-related indicators
+The original composite contains 25 ZCTAs because median household income is unavailable for ZCTA 43547.
 
-The selected health indicators include:
+These findings are exploratory ecological associations. They do not establish individual-level relationships or causal mechanisms.
 
-- Diabetes prevalence.
-- High blood pressure prevalence.
-- Depression prevalence.
-- Food insecurity prevalence.
+## Subsequent Research Development — December 2026
 
-PLACES estimates are model-based small-area estimates derived using the CDC's small-area estimation methodology.
+Following the original research snapshot, I extended the computational framework through two separate research prototypes.
 
-Food insecurity is treated as an estimated adult prevalence indicator. It is not interpreted as a direct measure of food availability, food retail access, or physical access to food.
+### 1. Engine v2: Road-network analysis
 
-### 2. Socioeconomic indicators
+The Engine v2 prototype introduced road-network graph calculations to examine differences between straight-line and network-based geographic distances.
 
-The ACS provides the socioeconomic measures:
+The December 15, 2026 prototype included:
 
-| Indicator | ACS source | Analytical definition |
-|---|---|---|
-| Poverty rate | `B17001` | Population below poverty level divided by total population |
-| No-vehicle household rate | `B25044` | Households without a vehicle divided by total households |
-| Health insurance coverage | `B27001` | Civilian noninstitutionalized population with and without coverage |
-| Median household income | `B19013` | Median household income in 2023 inflation-adjusted USD |
+- Road-network shortest-path calculations.
+- Origin and facility snapping to the network.
+- Connector-distance calculations.
+- Network distances with connector adjustments.
+- Facility-record classification and population-weighted summaries.
 
-The uninsured population is calculated by summing the applicable no-coverage cells in ACS table `B27001`. The insured population is calculated as the total civilian noninstitutionalized population minus the uninsured population.
+The prototype processed 41 facility records: 17 Permanent, 10 Seasonal, and 14 Mobile.
 
-The analysis does not distinguish private from public insurance coverage in its primary insurance indicator.
+For ZCTA 43547, an example calculation produced a 17.67 km straight-line distance and a 23.11 km network distance to the selected facility, before connector adjustments.
 
-### 3. Geographic proximity to HRSA-listed sites
+The network prototype is a subsequent research development, not part of the November 2026 Zenodo snapshot.
 
-The HRSA combined Health Center Service Delivery and Look-Alike Sites dataset provides the geographic locations used for the proximity analysis.
+### 2. Spatial-statistics prototype
 
-Records are retained when they have active status and valid geographic coordinates. The analysis does not apply additional filtering by HRSA record type or service-delivery-site classification.
+The subsequent spatial-statistics work explored geographic clustering, inequality, and associations between health, socioeconomic, and facility-related indicators.
 
-For each ZCTA, the analysis calculates the distance between its Census Gazetteer internal point and the nearest active, geocoded HRSA-listed record.
+Selected results:
 
-Distance is calculated using the Haversine formula:
+| Analysis | Result |
+|---|---:|
+| Global Moran's I | 0.618 |
+| Moran's I permutation p-value | 0.001 |
+| Diabetes and poverty | Spearman ρ = 0.872 |
+| Population-weighted facility-record opportunity Gini | 0.655 |
+| Exploratory OLS R² | 0.889 |
 
-- Earth radius: 6,371.0088 km.
-- Distance unit: kilometers.
-- Reported precision: 0.001 km.
+Global Moran's I used Queen-contiguity spatial weights with row standardization and 26 geographic units.
 
-This is a straight-line geographic proximity measure. It does not measure road-network distance, travel time, appointment availability, service capacity, affordability, eligibility, or realized healthcare utilization.
+The OLS and spatial regression analyses are exploratory area-level models, not causal estimates. Local spatial p-values are unadjusted for multiple comparisons.
 
----
+These December results belong to separate prototype runs and are not included in the original November Zenodo deposit or submitted manuscript.
 
-## Analytical Methodology
+## Validation and Reproducibility
 
-AccessBridge uses a multi-stage analytical workflow.
+I independently checked important computational components of the subsequent research workflows.
 
-### Stage 1. Geographic identification and data integration
+Validation included:
 
-- Load 2020 Census ZCTA geographic identifiers.
-- Apply the national largest-land-area-overlap county assignment.
-- Retain the 26 ZCTAs assigned to Lucas County.
-- Normalize geographic identifiers as five-character strings.
-- Integrate health, socioeconomic, and geographic datasets using standardized ZCTA identifiers.
+- Network-distance calculations, connector arithmetic, and disconnected-origin behavior.
+- Population-weighted network-distance summaries against saved analytical outputs.
+- Global Moran's I against independent calculations and PySAL using a synthetic Queen-contiguity fixture.
+- Weighted Gini calculations using hand-checkable test cases.
+- OLS coefficients, R², and residual spatial autocorrelation against independent NumPy calculations.
 
-### Stage 2. Indicator construction
+**All 12 targeted Engine v2 and spatial-statistics validation tests passed.**
 
-Source-specific estimates are transformed into comparable percentages or continuous measures using their appropriate denominators.
+The validation work supports the checked calculations; it does not establish that all data assumptions, network connections, or statistical modeling choices have been fully validated.
 
-The analytical dataset retains the original indicator meaning and distinguishes between modeled health prevalence, ACS population estimates, and geographic distance measures.
+## Limitations
 
-### Stage 3. Exploratory statistical analysis
+AccessBridge is an exploratory ecological research project. Important limitations include:
 
-The analysis uses:
+1. **Geographic aggregation:** The analysis uses only 26 ZCTAs. Some selected ZCTAs extend beyond Lucas County.
+2. **Facility records:** Facility counts do not establish service capacity, availability, affordability, eligibility, appointment availability, or actual utilization.
+3. **Network validation:** Real-world road-network connector traversability and the archived raw OSM extract remain incompletely verified.
+4. **Spatial statistics:** Local spatial p-values are unadjusted for multiple comparisons. Alternative spatial-weight sensitivity analyses remain incomplete.
+5. **Regression:** The models use a small geographic sample and require further diagnostics and sensitivity analysis.
+6. **Data uncertainty:** Modeled health estimates, differing data vintages, and geographic aggregation introduce uncertainty.
+7. **Composite assumptions:** The original index is researcher-created and is not a validated health-equity or resource-allocation measure.
 
-- Unweighted descriptive statistics across ZCTAs.
-- Pairwise-complete Spearman rank correlations.
-- Average ranks for tied values.
-- Reported sample sizes for each correlation.
-- Leave-one-ZCTA-out sensitivity analysis for selected associations.
+The results should not be interpreted as individual healthcare access measurements, clinical predictions, or causal evidence.
 
-The correlation analysis is descriptive. No p-values are reported, and the analysis does not adjust for spatial dependence, confounding, multiple comparisons, or uncertainty propagation.
+## Research Documentation
 
-### Stage 4. Composite index construction
+Detailed technical documentation is available in the repository:
 
-The AccessBridge composite is a researcher-created exploratory descriptive index.
+- [Technical Architecture](docs/research-portfolio/TECHNICAL_ARCHITECTURE.md) — system structure and research workflow.
+- [Algorithms and Methods](docs/research-portfolio/ALGORITHMS_AND_METHODS.md) — computational methods and analytical assumptions.
+- [Validation and Reproducibility](docs/research-portfolio/VALIDATION_AND_REPRODUCIBILITY.md) — independent checks, tests, provenance, and remaining limitations.
+- [MSCS Research Summary](docs/research-portfolio/MSCS_RESEARCH_SUMMARY.md) — concise research and technical overview.
 
-It combines three domains:
+## Reproducibility and Data Availability
 
-| Domain | Indicators | Weight |
-|---|---|---:|
-| Health | Diabetes, high blood pressure, depression | 1/3 |
-| Socioeconomic | Poverty, no-vehicle households, reverse-ranked median income | 1/3 |
-| Geographic proximity | Distance to nearest active, geocoded HRSA-listed record | 1/3 |
+The original November 2026 research snapshot is archived on Zenodo:
 
-Each component is converted to an empirical midrank percentile:
+**DOI:** https://doi.org/10.5281/zenodo.24760559
 
-\[
-P_i = 100 \times
-\frac{N_{\text{below}} + 0.5N_{\text{tied}}}
-{N_{\text{nonmissing}}}
-\]
+The record preserves the original research snapshot, code, documentation, figures, and supplementary outputs.
 
-The resulting percentile ranges from 0 to 100.
+The original HRSA source file and facility-level records are not redistributed. Researchers seeking to reproduce the analysis may need to obtain the source data independently and comply with applicable data terms.
 
-Higher percentiles represent relatively greater disadvantage under the defined indicator direction.
-
-The health and socioeconomic domains are calculated as equal-weighted means of their component percentiles. Median household income is reverse-ranked so that lower income corresponds to greater relative disadvantage.
-
-The final composite is the equal-weighted mean of the three domain scores. All required components must be available; missing values are not imputed.
-
-**Missing-data consideration:** Median household income is unavailable for ZCTA `43547`. Consequently, the socioeconomic domain and published composite are missing for this ZCTA. The published composite contains 25 ZCTAs rather than 26.
-
-### Stage 5. Sensitivity analysis
-
-The project evaluates alternative composite specifications to examine the influence of domain weighting and missingness.
-
-Sensitivity scenarios include:
-
-- Equal weighting of the three domains.
-- Health-led weighting.
-- Socioeconomic-led weighting.
-- Geographic-proximity-led weighting.
-- Health and socioeconomic weighting without the proximity domain.
-- Equal weighting of the seven individual component indicators.
-- Complete-case comparison excluding the ZCTA with missing median income.
-
-The seven-indicator scenario is an alternative component-level weighting specification, not an equal-domain weighting specification.
-
-Sensitivity statistics include Spearman rank correlation with the published composite, mean absolute percentile-rank shift, maximum percentile-rank shift, and top-five overlap.
-
----
-
-## Key Analytical Findings
-
-The following findings are from the frozen analytical snapshot `20261111T233311Z`.
-
-### Indicator distributions
-
-| Indicator | ZCTAs | Mean | Median | Range |
-|---|---:|---:|---:|---:|
-| Food insecurity (%) | 26 | 19.24 | 14.50 | 6.9–48.0 |
-| Poverty (%) | 26 | 18.17 | 14.90 | 0.83–55.97 |
-| Diabetes (%) | 26 | 14.45 | 12.90 | 10.5–23.9 |
-| High blood pressure (%) | 26 | 37.52 | 36.40 | 30.7–48.8 |
-| Depression (%) | 26 | 26.37 | 26.00 | 23.7–30.0 |
-| Median household income (USD) | 25 | $70,903 | $63,425 | $18,980–$167,321 |
-| No-vehicle households (%) | 26 | 9.36 | 6.81 | 0–42.12 |
-| Uninsured population (%) | 26 | 4.96 | 4.69 | 0–11.12 |
-| Nearest HRSA-listed site (km) | 26 | 4.929 | 3.024 | 0.015–17.660 |
-| Published composite percentile | 25 | 49.667 | 49.453 | 22.889–65.009 |
-
-All indicator summaries are unweighted across ZCTAs. They are not population-weighted county estimates.
-
-### Selected associations
-
-Pairwise-complete Spearman rank correlations indicate several strong associations:
-
-| Indicator pair | Spearman's ρ | n |
-|---|---:|---:|
-| Food insecurity and poverty | 0.953 | 26 |
-| Food insecurity and median household income | -0.960 | 25 |
-| Food insecurity and diabetes | 0.893 | 26 |
-| No-vehicle households and HRSA-site distance | -0.727 | 26 |
-| Diabetes and high blood pressure | 0.957 | 26 |
-
-These are exploratory ecological associations. They do not establish individual-level relationships or causal mechanisms.
-
-### Leave-one-ZCTA-out sensitivity
-
-Two selected associations were examined using leave-one-ZCTA-out analysis:
-
-| Association | Full-sample ρ | Leave-one-out range |
-|---|---:|---:|
-| Food insecurity and poverty | 0.953 | 0.948–0.964 |
-| Food insecurity and median household income | -0.960 | -0.967 to -0.955 |
-
-The associations remained directionally consistent across these deletion checks.
-
-### Composite weighting sensitivity
-
-| Scenario | Spearman's ρ | Mean absolute rank shift | Maximum rank shift | Top-five overlap |
-|---|---:|---:|---:|---:|
-| Equal domains | 1.000 | 0.00 | 0 | 5/5 |
-| Health-led | 0.967 | 6.08 | 16 | 4/5 |
-| Socioeconomic-led | 0.932 | 8.96 | 24 | 3/5 |
-| Proximity-led | 0.628 | 20.48 | 48 | 2/5 |
-| Health + socioeconomic | 0.832 | 13.76 | 32 | 3/5 |
-| Equal seven components | 0.866 | 12.48 | 28 | 3/5 |
-
-The rank-shift values are measured on the 0–100 percentile-rank scale.
-
-The results demonstrate that the published equal-domain specification is not interchangeable with all alternative weighting schemes. In particular, increasing the geographic-proximity weight produces substantially greater ranking variation.
-
-For the complete-case missingness sensitivity analysis, excluding ZCTA `43547` and recalculating component percentiles and domain scores across the remaining 25 ZCTAs produced a Spearman rank correlation of 0.999038 with the published composite ordering. The mean absolute ordinal rank shift was 0.12 ranks (maximum 1 rank); the mean absolute percentile-rank shift was 0.48 points (maximum 4 points). This analysis does not establish that missingness is ignorable. Per-ZCTA results are provided in `Supplementary_missing_income_sensitivity.csv`.
-
----
-
-## Research Visualizations
-
-The project includes two principal analytical figures.
-
-### Figure 1. Geographic distribution of selected indicators
-
-![AccessBridge geographic indicator maps](./Figure_1_Indicator_maps.png)
-
-The figure presents the geographic distribution of selected health-related and socioeconomic indicators across the study ZCTAs.
-
-### Figure 2. Associations among selected indicators
-
-![AccessBridge indicator associations](./Figure_2_Associations.png)
-
-The figure presents selected relationships among health, socioeconomic, and geographic indicators.
-
-The figures are descriptive analytical outputs and should be interpreted in conjunction with the documented indicator definitions and study limitations.
-
----
-
-## Interpretation and Limitations
-
-AccessBridge is an exploratory ecological analysis, not a causal or predictive model.
-
-Several limitations are central to interpreting its findings.
-
-**1. Geographic aggregation**
-
-The unit of analysis is the ZCTA. ZCTA-level patterns cannot be assumed to represent individual-level health or socioeconomic circumstances.
-
-**2. Geographic assignment**
-
-The 26 selected ZCTAs are assigned to Lucas County using a national largest-land-area-overlap rule. Some ZCTAs extend beyond the county boundary, and estimates are not clipped to county geography.
-
-**3. Modeled health estimates**
-
-CDC PLACES estimates are model-based small-area estimates. Their point estimates are used in the analysis, but their uncertainty intervals are not propagated into the composite.
-
-**4. Proximity is not access**
-
-Straight-line distance to the nearest active, geocoded HRSA-listed record does not establish whether a person can obtain care. The measure does not capture travel time, transportation availability, facility capacity, affordability, appointment availability, service eligibility, or acceptance of particular insurance plans.
-
-**5. Data-vintage differences**
-
-The analysis integrates datasets from different reference periods and population universes. The HRSA source file is mutable and is not represented as a historically pinned vintage.
-
-**6. Composite-index assumptions**
-
-The composite depends on selected indicators, percentile normalization, domain definitions, equal weighting, and complete-component requirements. It is not a validated health-equity index or official resource-allocation ranking.
-
-**7. Statistical limitations**
-
-The sample contains only 26 ZCTAs. Correlations are exploratory and are not adjusted for spatial dependence, confounding, multiple comparisons, or model uncertainty.
-
-**8. Missingness**
-
-Median household income is unavailable for one ZCTA, resulting in 25 complete published composite observations. Sensitivity analysis assesses the effect of excluding this ZCTA but does not establish that missingness is ignorable.
-
-### Intended use
-
-The project is intended to support:
-
-- Exploratory geographic research.
-- Identification of overlapping health-related and socioeconomic patterns.
-- Methodological experimentation.
-- Research transparency and reproducibility.
-- Hypothesis generation for future multi-county investigations.
-
-It should not be used as a clinical decision-support tool, individual risk assessment, definitive measure of healthcare access, or validated resource-allocation instrument.
-
----
-
-## Reproducibility and Data Provenance
-
-**Frozen snapshot:** `20261111T233311Z`
-
-The project uses a frozen analytical snapshot to preserve the relationship between source data, processing procedures, and reported outputs.
-
-The file `SOURCE_AND_OUTPUT_MANIFEST.json` documents source provenance and output checksums.
-
-The manifest records, among other details:
-
-- Study geography and county FIPS.
-- Geographic reference vintage.
-- Source dataset identifiers and retrieval information.
-- Source-file checksums and byte counts where recorded.
-- Output provenance information.
-
-The 2020 Census ZCTA–County Relationship File used for geographic selection was verified against its recorded byte count and SHA256 checksum. Reproduction of the national largest-overlap assignment yielded the same 26 ZCTAs as the snapshot manifest.
-
-### Supplementary materials
-
-The analytical release includes the following supplementary outputs:
-
-| File | Description |
-|---|---|
-| `SOURCE_AND_OUTPUT_MANIFEST.json` | Source provenance and output checksums |
-| `Supplementary_composite_sensitivity.csv` | Alternative composite weighting and missingness sensitivity results |
-| `Supplementary_leave_one_ZCTA_out.csv` | Leave-one-ZCTA-out sensitivity results |
-| `Supplementary_missing_income_sensitivity.csv` | Complete-case missing-income sensitivity results, including recomputed composite scores and per-ZCTA ordinal and percentile rank shifts |
-| `Figure_1_Indicator_maps.png` | Geographic indicator visualizations |
-| `Figure_2_Associations.png` | Selected indicator association visualization |
-
-For historical reproduction, use the documented snapshot and corresponding source versions. Current downloads may differ from the versions used in the original analysis.
-
-The original HRSA source file and facility-level records are not redistributed in the repository. Researchers seeking to reproduce the analysis may need to obtain source data independently from the relevant providers and comply with their applicable terms.
-
----
-
-## Repository Structure
-
-The repository organizes the project around data processing, analysis, and research outputs.
-
-```text
-AccessBridge/
-│
-├── LICENSE
-├── README.md
-├── SOURCE_AND_OUTPUT_MANIFEST.json
-│
-├── pipeline/
-│   └── Data processing and analytical workflows
-│
-├── data/
-│   └── Source and processed data, subject to access restrictions
-│
-├── outputs/
-│   └── Analytical outputs and visualizations
-│
-├── Figure_1_Indicator_maps.png
-├── Figure_2_Associations.png
-│
-├── Supplementary_composite_sensitivity.csv
-└── Supplementary_leave_one_ZCTA_out.csv
-```
-
-Refer to the actual repository files for the current implementation and directory organization.
-
----
+The December 2026 prototype development is separate from this archived snapshot. Its documentation and validation evidence are maintained in the GitHub repository.
 
 ## Technology and Methods
 
-AccessBridge brings together geospatial processing, statistical analysis, and interactive web-based visualization.
+The project involves:
 
-The analytical workflow involves:
-
-- Census geographic identifiers and ZCTA assignment.
-- Public health and socioeconomic data integration.
-- ACS estimate transformation and denominator construction.
+- Python-based research and analytical workflows.
+- Geospatial data processing.
+- Census and public health data integration.
+- Graph-based shortest-path calculations.
 - Haversine distance calculations.
-- Empirical percentile ranking.
-- Composite-index construction.
-- Spearman rank correlation analysis.
-- Leave-one-ZCTA-out sensitivity analysis.
-- Alternative composite-weighting evaluation.
-- Provenance tracking and checksum verification.
+- Spatial autocorrelation and spatial weights.
+- Weighted inequality measures.
+- Spearman correlation and regression analysis.
+- Reproducibility documentation and validation testing.
+- Interactive web-based geographic visualization.
 
-The repository contains the implementation and supporting research documentation.
+Refer to the repository's source files and technical documentation for implementation details.
 
----
+## Publication Status
 
-## Installation and Execution
+Associated manuscript:
 
-The repository is the authoritative source for the project's implementation.
+*Mapping health-related and socioeconomic variation across Lucas County, Ohio: an exploratory, reproducible ZCTA pilot.*
 
-For the most accurate reproduction, first inspect the project configuration, dependency files, and pipeline documentation. Execution may require obtaining the underlying source datasets separately.
+**Status:** Submitted to the *Ohio Journal of Public Health* (submission ID 7983). The manuscript has not yet been accepted or published.
 
-The frozen analytical snapshot is identified by:
-
-```text
-20261111T233311Z
-```
-
-The source manifest documents the corresponding data provenance and checksums.
-
-No installation or execution command is specified here until it has been verified against the released repository and its actual dependencies.
-
----
-
-## Data Availability and Licensing
-
-The AccessBridge source code is distributed under the **MIT License**. See the [`LICENSE`](./LICENSE) file.
-
-The MIT License applies to original project code and does not extend to third-party datasets, source materials, or software libraries, which remain subject to their respective licenses and terms of use.
-
-Project documentation, permitted aggregate ZCTA-level analytical outputs, and reproducibility materials are made available through this repository.
-
-The original HRSA source file and facility-level records are not included in the public release.
-
-The `SOURCE_AND_OUTPUT_MANIFEST.json` file documents data provenance and output checksums.
-
-A persistent archived release DOI has not yet been assigned. An archival identifier will be added following archival deposit.
-
----
-
-## Future Research Directions
-
-The initial Lucas County pilot provides a foundation for further methodological and geographic investigation.
-
-Potential extensions include:
-
-- Expanding the analytical framework to additional Ohio counties.
-- Examining cross-county and regional geographic patterns.
-- Incorporating road-network travel times and transportation accessibility.
-- Evaluating spatial autocorrelation and spatial dependence.
-- Propagating uncertainty from modeled health estimates.
-- Testing alternative normalization and composite-index specifications.
-- Examining sensitivity to geographic aggregation and boundary definitions.
-- Incorporating additional measures of healthcare availability and service capacity where suitable data are available.
-
-These extensions require additional source validation and methodological evaluation.
-
----
+The manuscript concerns the original research pilot; subsequent December prototype findings are separate research development.
 
 ## Author
 
 **Shikha Sharma**  
 Independent Researcher  
-Columbus, Ohio, USA
+Ohio, USA
 
-**ORCID:** [0009-0007-7255-3578](https://orcid.org/0009-0007-7255-3578)
+ORCID: [0009-0007-7255-3578](https://orcid.org/0009-0007-7255-3578)
 
-**Research focus:** Health geography, socioeconomic disparities, geospatial data analysis, public health data integration, and reproducible research.
+Research interests: Geospatial computing, graph algorithms, spatial statistics, data science, health informatics, and reproducible computational research.
 
-## Citation
+## License and Disclaimer
 
-I will cite the associated research manuscript when publication details become available.
-
-**Manuscript title:**
-
-*Mapping health-related and socioeconomic variation across Lucas County, Ohio: an exploratory, reproducible ZCTA pilot.*
-
-## Acknowledgement and Disclaimer
-
-AccessBridge is an independent research project. It is not affiliated with, endorsed by, or representative of the U.S. Census Bureau, Centers for Disease Control and Prevention, Health Resources and Services Administration, or any other government agency.
-
-All interpretations and conclusions are the responsibility of the author.
-
----
-
-**Project:** AccessBridge  
-**Study geography:** Lucas County, Ohio  
-**Geographic unit:** 2020 Census ZCTAs  
-**Snapshot:** `20261111T233311Z`  
-**License:** MIT 
+AccessBridge was independently designed and developed by the author. Original project code is distributed under the MIT License. Publicly available datasets from the CDC, U.S. Census Bureau, HRSA, and other sources retain their respective ownership, licensing, and usage terms.
