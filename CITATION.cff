@@ -1,0 +1,30 @@
+﻿cff-version: 1.2.0
+message: "If you use AccessBridge, please cite the project and its archived research snapshot."
+title: "AccessBridge: Health Access Map"
+type: software
+authors:
+  - family-names: Sharma
+    given-names: Shikha
+repository-code: "https://github.com/Shikha144/AccessBridge"
+url: "https://accessbridge-zuns.onrender.com"
+license: MIT
+abstract: >-
+  AccessBridge is an independently developed research prototype for
+  exploring geographic variation in health-related and socioeconomic
+  indicators and healthcare facility proximity.
+keywords:
+  - health access
+  - public health
+  - geospatial analysis
+  - health equity
+  - socioeconomic disparities
+  - reproducible research
+preferred-citation:
+  type: software
+  title: "AccessBridge Research Snapshot v1.0.0"
+  authors:
+    - family-names: Sharma
+      given-names: Shikha
+  doi: "10.5281/zenodo.24760559"
+  year: 2026
+  month: 12

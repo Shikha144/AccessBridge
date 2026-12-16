@@ -1,0 +1,18 @@
+{
+  "run_id": "lucas-spatial-statistics-v1.0.0-fdca137c2a6f2a8f20fc",
+  "input_checksums": {
+    "phase2_study_geometry_and_indicators_sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+    "phase2_manifest_sha256": "f552972aa370039a43e23ebbf221b4b65b0f7f4e31c6e9e8eecdd2bd7dad450f",
+    "engine_v3_results_sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe",
+    "engine_v3_provenance_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e",
+    "method_code_sha256": "cd7f5df800cd16bf6371701a05b4a7b97612b567f25b0510fdba2e3c0fed5c45",
+    "dependency_lock_sha256": "70f0a1bd8d2909dd307d29d8dbf1cec078bd329d26e0859a9df83273ddf81466"
+  },
+  "output_checksums": {
+    "spatial_statistics.json": "bab82fdec71876ebe3f131f342705bc55307bc7a19446d041d4292f766e45852",
+    "spatial_statistics_report.md": "af51b71c5621418a67b7e0e4fb9b1ae7d1c9cb465f139974697fcbc962b2fe2e"
+  },
+  "engine_v2_outputs_modified": false,
+  "engine_v3_outputs_modified": false,
+  "phase2_outputs_modified": false
+}

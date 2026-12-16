@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accessbridge-network-accessibility-prototype"
+version = "0.1.0"
+description = "Reproducible Lucas County network-distance prototype for AccessBridge research"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "accessx @ git+https://github.com/TransformTransport/accessX.git@c971f081bef01d7e0d329860df6c0fd5bb1bdfc7",
+  "esda>=2.7,<3",
+  "geopandas>=1.0,<2",
+  "libpysal>=4.13,<5",
+  "matplotlib>=3.8,<4",
+  "networkx>=3.3,<4",
+  "numpy>=2,<3",
+  "osmnx>=2.0,<3",
+  "pandas>=2.2,<4",
+  "pyproj>=3.6,<4",
+  "shapely>=2.0,<3",
+  "spreg>=1.8,<2",
+  "scikit-learn>=1.6,<2",
+  "scipy>=1.13,<2",
+  "shap>=0.47,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9"]
+
+[project.scripts]
+accessbridge-network-prototype = "accessbridge_network_prototype.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

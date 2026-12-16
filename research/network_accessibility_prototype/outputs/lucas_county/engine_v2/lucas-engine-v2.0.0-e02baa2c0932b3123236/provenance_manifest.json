@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "lucas-engine-v2.0.0-e02baa2c0932b3123236",
+  "generated_utc": "2026-12-15T18:38:39.771581Z",
+  "input_checksums": {
+    "hrsa_source": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+    "acs_source": "24ae3f523b4c54332ce0a71ba534569685a8a729056f975915d860d1eb943565",
+    "demand_locations": "5d0f89bc9fb1cd0550c070389d297a59371773dd0dd83c2707b2e6d77b31da23",
+    "local_study_geometry": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+    "network_manifest": "9e8bd825f8a7ffe334388129d4db1ff5bf8be5e2f206412c0b495fd635385053",
+    "network_graph:lucas_county_drive_nodes_OSM.gpkg": "ba2567e1a478e3a41c9397c39eee0ff16f1571f72711bb32ac592b7bf8b8ba3c",
+    "network_graph:lucas_county_drive_edges_OSM.gpkg": "5ed37f93788fbf52a02907bf00c125b43ac4c3d33275a31a9365421ad3dc432e",
+    "geography:gazetteer": "335402fb16b41303a3760f8956d2af005bbd6919b8dc6f4a96048af0005957a6",
+    "geography:county_relationship": "3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf",
+    "geography:zcta_boundaries": "fb91d692a3140a366aa0c188f081f44cc860cccd693859858f997cf14afead9b",
+    "geography:county_boundaries": "a490d33145b8cd308b0b53113d4bb31575b84a2b4cf6ec28fa5855be37559d8d",
+    "analysis_code": "801f9bd22eb21b1490f74d236ae465f5ed3981043228f3b50cfc6fc91cdb6572",
+    "engine_code": "552a9c2191407fe872aeae6c2faa7e6420eb1fd93603e2807c9351b79445ba31",
+    "dependency_lock": "3975f1940461d399b8a980eb4bd0acd163109a0d0c002d21b5cd5177eef6fa32"
+  },
+  "output_checksums": {
+    "distance_comparison.png": {
+      "bytes": 86603,
+      "sha256": "8434a7c556a83b15ccc15c0fd433f5e1397d2efa4058b2a31f8003f292bd2051"
+    },
+    "engine_report.md": {
+      "bytes": 5817,
+      "sha256": "18071f0d0f6aaef4df2919320bbd68a0f685553876af08a64e93424d122fcd6d"
+    },
+    "engine_results.json": {
+      "bytes": 244750,
+      "sha256": "3603b45afe6741925093cc9aeb3ed4f53c993a404c3b056af55af29552975c55"
+    },
+    "facility_scenario_comparison.csv": {
+      "bytes": 939,
+      "sha256": "5d21b5b5abdfee5d494a621c9744b1b01914bf41e7b54c8458d89d372f6a6e5e"
+    },
+    "geography_boundary_comparison.png": {
+      "bytes": 296945,
+      "sha256": "0761eb135bdd326695aeb5fbae1757c45638e8edabfead2875ca805d3dd6bd3d"
+    },
+    "geography_comparison.geojson": {
+      "bytes": 299926,
+      "sha256": "6a20e0e7926044770332515aa4b35cc0607b293842384ccd48a65207004ee4f1"
+    },
+    "geography_validation.csv": {
+      "bytes": 6388,
+      "sha256": "4276a1861372af0f627d875fc9269d66ba688439e59b78480fe9af08195fdd6a"
+    },
+    "graph_coverage.geojson": {
+      "bytes": 48576,
+      "sha256": "6f52084f1a5ce0ac8f9453d66567c91ee4f78d0a859344adf9ad622859c1390b"
+    },
+    "network_edges.geojson": {
+      "bytes": 22793130,
+      "sha256": "8224d742c14bc3465f784b0253a511f2dcb92b25376578019601f42f576d93f6"
+    },
+    "network_origins_facilities.png": {
+      "bytes": 479432,
+      "sha256": "f95f18908ae8534a0ca38fee4e6439f7a93602c80fd5f7c5de0f8c22b1e92791"
+    },
+    "snap_threshold_comparison.csv": {
+      "bytes": 1398,
+      "sha256": "b7f272b5a180fc76f6ff50cd526f02d669236a9a14a9a332e4005ec10e15a5bd"
+    },
+    "snaps_connectors_and_routes.geojson": {
+      "bytes": 175010,
+      "sha256": "df1e150562a7bf94dc8f17f51504691c68fc20a87b916f6b19388e4915d089da"
+    },
+    "zcta_distance_results.csv": {
+      "bytes": 135417,
+      "sha256": "ec8880787d6ed3ed42ff9366bbc1237fdd8876b69f90157664a612c76eb5e263"
+    }
+  },
+  "accessx_license": "MIT; dependency pinned to reviewed upstream commit",
+  "osm_license": "Open Database License (ODbL) 1.0; © OpenStreetMap contributors"
+}

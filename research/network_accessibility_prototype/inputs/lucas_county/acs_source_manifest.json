@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset": "American Community Survey 2023 5-year Detailed Table B01003",
+  "publisher": "U.S. Census Bureau",
+  "source": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat",
+    "original_filename": "acsdt5y2023-b01003.dat",
+    "retrieved_started_utc": "2026-12-15T16:55:48.7122609+00:00",
+    "retrieved_completed_utc": "2026-12-15T16:55:49.5991434+00:00",
+    "bytes": 18311997,
+    "sha256": "24ae3f523b4c54332ce0a71ba534569685a8a729056f975915d860d1eb943565",
+    "record_count_excluding_header": 616634,
+    "zcta_record_count": 33772,
+    "columns": [
+      "GEO_ID",
+      "B01003_E001",
+      "B01003_M001"
+    ],
+    "encoding": "ASCII-compatible UTF-8",
+    "record_delimiter": "LF",
+    "table_definition": "B01003 total population; E001 is the estimate and M001 is its margin of error."
+  },
+  "study_area": {
+    "name": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "zcta_count": 26,
+    "selection": "The 26 features with county_fips 39095 in frontend/public/ohio-research/study_areas.geojson; each ACS ZCTA GEO_ID is matched to its five-digit ZCTA code.",
+    "coordinate_source": {
+      "path": "frontend/public/ohio-research/study_areas.geojson",
+      "sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+      "fields": [
+        "centroid_lat",
+        "centroid_lon"
+      ]
+    },
+    "matched_records": 26,
+    "missing_records": 0,
+    "sum_of_zcta_population_estimates": 424963,
+    "population_universe": "Total resident population for each complete ZCTA, not a population count clipped to Lucas County boundaries."
+  },
+  "derived_input": {
+    "path": "demand_locations_acs_2023.json",
+    "bytes": 7361,
+    "sha256": "5d0f89bc9fb1cd0550c070389d297a59371773dd0dd83c2707b2e6d77b31da23",
+    "record_count": 26,
+    "coordinate_convention": "Latitude and longitude copied from the existing ZCTA centroid fields; no geometry or centroid recalculation was performed."
+  },
+  "limitations": [
+    "ZCTA estimates describe the full ZCTA and may include residents outside Lucas County where a ZCTA crosses the county boundary.",
+    "The source Census API rejected a keyless request during preparation; the archived official bulk table was used instead. No API key or paid service was used."
+  ]
+}

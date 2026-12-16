@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "graph_version": "lucas-county-osm-drive-20261215",
+  "graph_id": "6fad8c9905b71244a7171ceaef761a0bcf2cd2550de6a330d9bd84e01871bdc7",
+  "source": {
+    "dataset": "OpenStreetMap",
+    "retrieval_method": "AccessX build_network via OSMnx and the configured Overpass endpoint",
+    "overpass_endpoint": "https://overpass-api.de/api",
+    "retrieved_started_utc": "2026-12-15T17:09:23.260179Z",
+    "retrieved_completed_utc": "2026-12-15T17:13:06.456203Z",
+    "raw_osm_extract_archived": false,
+    "reproduction_note": "The checksummed local AccessX GeoPackage graph is the analysis input; analysis does not issue a live OSM request.",
+    "attribution": "© OpenStreetMap contributors; Open Database License (ODbL) 1.0"
+  },
+  "study_area": {
+    "name": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "zcta_count": 26,
+    "geometry_source": {
+      "path": "frontend/public/ohio-research/study_areas.geojson",
+      "sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+      "fields": [
+        "centroid_lat",
+        "centroid_lon"
+      ]
+    }
+  },
+  "build_settings": {
+    "buffer_m": 3000,
+    "network_type": "drive",
+    "simplify": true,
+    "retain_all": true,
+    "remove_isolates": true,
+    "undirected": false,
+    "city_epsg": 26917,
+    "routing_assumption": "Directed motor-vehicle road graph; shortest path by OSMnx edge length in meters."
+  },
+  "software": {
+    "accessx_upstream_commit": "c971f081bef01d7e0d329860df6c0fd5bb1bdfc7",
+    "networkx_graph_type": "MultiDiGraph",
+    "graph_crs": "EPSG:26917",
+    "nodes": 19357,
+    "directed_edges": 51577
+  },
+  "files": {
+    "lucas_county_drive_nodes_OSM.gpkg": {
+      "bytes": 2465792,
+      "sha256": "ba2567e1a478e3a41c9397c39eee0ff16f1571f72711bb32ac592b7bf8b8ba3c"
+    },
+    "lucas_county_drive_edges_OSM.gpkg": {
+      "bytes": 15441920,
+      "sha256": "5ed37f93788fbf52a02907bf00c125b43ac4c3d33275a31a9365421ad3dc432e"
+    }
+  }
+}

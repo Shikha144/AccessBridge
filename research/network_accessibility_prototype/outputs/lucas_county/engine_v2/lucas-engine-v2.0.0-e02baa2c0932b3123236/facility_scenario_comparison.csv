@@ -1,0 +1,4 @@
+scenario,label,eligible_facilities,permanent_facilities,seasonal_facilities,mobile_facilities,snapped_facilities,excluded_facilities,reachable_origins,reachable_population_estimate,population_weighted_network_path_distance_m,population_weighted_network_including_connectors_m,population_weighted_straight_line_m,change_vs_all_class_baseline_network_path_m,change_vs_all_class_baseline_network_including_connectors_m,change_vs_all_class_baseline_straight_line_m
+all_classes,Permanent + Seasonal + Mobile,41,17,10,14,41,0,26,424963,4812.55818927872,4982.084312130421,3915.1813402680264,0.0,0.0,0.0
+without_mobile,Permanent + Seasonal,27,17,10,0,27,0,26,424963,4825.418930825288,4998.237832243877,3930.6528250780025,12.860741546567624,16.15352011345658,15.471484809976118
+permanent_only,Permanent only,17,17,0,0,17,0,26,424963,6475.627901730679,6611.375796967473,5413.808949568854,1663.0697124519584,1629.2914848370528,1498.6276093008273

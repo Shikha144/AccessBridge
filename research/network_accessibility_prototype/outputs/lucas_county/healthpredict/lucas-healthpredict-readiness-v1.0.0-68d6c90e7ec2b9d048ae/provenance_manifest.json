@@ -1,0 +1,13 @@
+{
+  "run_id": "lucas-healthpredict-readiness-v1.0.0-68d6c90e7ec2b9d048ae",
+  "source_checksums": {
+    "phase2_study_geometry_and_indicators_sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+    "phase2_manifest_sha256": "f552972aa370039a43e23ebbf221b4b65b0f7f4e31c6e9e8eecdd2bd7dad450f",
+    "engine_v3_results_sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe",
+    "engine_v3_provenance_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e",
+    "method_code_sha256": "c2e84c291689b45d985a3354dfb50fa07492d45f62998d6bc48173336eb7e50a",
+    "dependency_lock_sha256": "70f0a1bd8d2909dd307d29d8dbf1cec078bd329d26e0859a9df83273ddf81466"
+  },
+  "result_sha256": "699c7e1c3a5e180fc2518094ecf186ba0a773e907c8eb90f01a1fda5c957bc18",
+  "report_sha256": "4f6f2063230d56b4898fd8970765aaf0d121c1ccc7b2b551d400438c0fc20fb8"
+}
