@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "dataset": "HRSA Health Center Service Delivery and Look-Alike Sites",
+  "publisher": "U.S. Health Resources and Services Administration, Bureau of Primary Health Care",
+  "vintage_label": "New prototype-only HRSA source downloaded 2026-12-15; not the 2026-11-11 source snapshot",
+  "source": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "original_filename": "Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "retrieved_started_utc": "2026-12-15T16:47:31.9612256Z",
+    "retrieved_completed_utc": "2026-12-15T16:47:33.0087208Z",
+    "local_path": "Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "bytes": 13187708,
+    "sha256": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+    "record_count": 18434,
+    "header_column_count": 56,
+    "named_header_column_count": 55,
+    "blank_header_columns": [
+      {
+        "index_zero_based": 55,
+        "note": "The CSV header ends with a comma; data records contain 55 fields and no value for this unnamed final column."
+      }
+    ],
+    "record_field_widths": [
+      55
+    ],
+    "encoding": "UTF-8 without BOM",
+    "line_ending": "CRLF",
+    "column_names": [
+      "Health Center Type",
+      "Health Center Number",
+      "BHCMIS Organization Identification Number",
+      "BPHC Assigned Number",
+      "Site Name",
+      "Site Address",
+      "Site City",
+      "Site State Abbreviation",
+      "Site Postal Code",
+      "Site Telephone Number",
+      "Site Web Address",
+      "Operating Hours per Week",
+      "Health Center Location Setting Identification Number",
+      "Health Center Service Delivery Site Location Setting Description",
+      "Health Center Status Identification Number",
+      "Site Status Description",
+      "FQHC Site Medicare Billing Number",
+      "FQHC Site NPI Number",
+      "Health Center Location Identification Number",
+      "Health Center Location Type Description",
+      "Health Center Type Identification Number",
+      "Health Center Type Description",
+      "Health Center Operator Identification Number",
+      "Health Center Operator Description",
+      "Health Center Operating Schedule Identification Number",
+      "Health Center Operational Schedule Description",
+      "Health Center Operating Calendar Surrogate Key",
+      "Health Center Operating Calendar",
+      "Site Added to Scope this Date",
+      "Health Center Name",
+      "Health Center Organization Street Address",
+      "Health Center Organization City",
+      "Health Center Organization State",
+      "Health Center Organization ZIP Code",
+      "Grantee Organization Type Description",
+      "Geocoding Artifact Address Primary X Coordinate",
+      "Geocoding Artifact Address Primary Y Coordinate",
+      "U.S. - Mexico Border 100 Kilometer Indicator",
+      "U.S. - Mexico Border County Indicator",
+      "State and County Federal Information Processing Standard Code",
+      "Complete County Name",
+      "County Equivalent Name",
+      "County Description",
+      "HHS Region Code",
+      "HHS Region Name",
+      "State FIPS Code",
+      "State Name",
+      "State FIPS and Congressional District Number Code",
+      "Congressional District Number",
+      "Congressional District Name",
+      "Congressional District Code",
+      "U.S. Congressional Representative Name",
+      "Name of U.S. Senator Number One",
+      "Name of U.S. Senator Number Two",
+      "Data Warehouse Record Create Date",
+      ""
+    ]
+  },
+  "selection": {
+    "study_area": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "criteria": [
+      {
+        "field": "Site State Abbreviation",
+        "operator": "equals",
+        "value": "OH"
+      },
+      {
+        "field": "State and County Federal Information Processing Standard Code",
+        "operator": "equals",
+        "value": "39095"
+      },
+      {
+        "field": "Site Status Description",
+        "operator": "equals",
+        "value": "Active"
+      },
+      {
+        "field": "Health Center Type",
+        "operator": "equals",
+        "value": "Federally Qualified Health Center (FQHC)",
+        "exclusion": "Federally Qualified Health Center (FQHC) Look-Alike records are not included in this initial facility definition."
+      },
+      {
+        "field": "Health Center Type Description",
+        "operator": "equals",
+        "value": "Service Site"
+      },
+      {
+        "fields": [
+          "Geocoding Artifact Address Primary X Coordinate",
+          "Geocoding Artifact Address Primary Y Coordinate"
+        ],
+        "operator": "finite geographic coordinates in valid longitude/latitude ranges",
+        "longitude_range": [
+          -180,
+          180
+        ],
+        "latitude_range": [
+          -90,
+          90
+        ]
+      }
+    ],
+    "counts": {
+      "source_records": 18434,
+      "ohio_records": 652,
+      "ohio_active_records": 652,
+      "ohio_active_fqhc_service_sites": 610,
+      "ohio_active_fqhc_records_with_valid_coordinates": 610,
+      "ohio_active_fqhc_look_alikes_excluded": 42,
+      "lucas_county_records_all_types": 46,
+      "lucas_county_fqhc_service_sites_with_valid_coordinates": 41,
+      "lucas_county_look_alikes_excluded": 5,
+      "lucas_county_selected_unique_bphc_identifiers": 41,
+      "lucas_county_selected_unique_coordinate_pairs": 28,
+      "lucas_county_duplicate_coordinate_groups": 2,
+      "lucas_county_excess_records_at_duplicate_coordinates": 13
+    },
+    "lucas_county_selected_location_type_counts": {
+      "Permanent": 17,
+      "Seasonal": 10,
+      "Mobile": 14
+    },
+    "lucas_county_selected_location_setting_counts": {
+      "Freestanding": 17,
+      "Co-located with School": 10,
+      "Unknown": 14
+    },
+    "deduplication": {
+      "facility_identifiers": "BPHC Assigned Number",
+      "duplicate_identifier_policy": "No selected Lucas County identifier duplicates were observed.",
+      "coordinate_policy": "Do not deduplicate records by coordinates. Preserve all facility records and BPHC identifiers; 13 records are additional records within two shared-coordinate groups."
+    }
+  },
+  "comparison_with_november_11_snapshot": {
+    "original_manifest_path": "research/data/frozen_snapshot/20261111T233311Z/manifest.json",
+    "original_source_name": "hrsa_health_center_sites.csv",
+    "original_retrieved_utc": "2026-11-11T23:33:37.567223+00:00",
+    "original_bytes": 14230453,
+    "original_sha256": "142e198931ff3f23802ddba071eda45abb10778af115d0c7c6841210d9f99f37",
+    "original_record_count": 19594,
+    "original_active_geocoded_site_rows": 19169,
+    "original_selection_label": "Health Center Type Description = Service Delivery Site",
+    "original_expected_ohio_fqhc_selected_records": 560,
+    "original_location_type_counts": {
+      "Permanent": 369,
+      "Seasonal": 135,
+      "Mobile Van": 56
+    },
+    "differences_observed": [
+      "The current download is a new HRSA vintage and has a different SHA-256, byte size, and source row count.",
+      "The current Health Center Type Description value is Service Site for all 18434 source rows; the November 11 exporter expected Service Delivery Site for its selected records.",
+      "The current location type label Mobile replaces the prior snapshot's Mobile Van label.",
+      "The current header says State and County Federal Information Processing Standard Code; the November 11 manifest records State and County Federal Information Processing System Code.",
+      "The current source contains 610 Ohio active FQHC Service Site records with valid coordinates, compared with 560 records accepted under the November 11 selection criteria. This is a new-vintage result, not a correction to the original snapshot."
+    ],
+    "preservation": "The November 11 source checksum, manifest, frozen snapshot, manuscript, Zenodo artifacts, and production data were not modified."
+  },
+  "classification_notes": [
+    "The current file labels every row Service Site in Health Center Type Description; that field does not distinguish an additional administrative category in this downloaded file.",
+    "Health Center Type distinguishes FQHCs from FQHC Look-Alikes. The initial prototype subset keeps FQHC records and excludes Look-Alikes.",
+    "Health Center Service Delivery Site Location Setting Description describes the setting (including Freestanding, Co-located with School, and Unknown); it is not the Service Site versus Service Delivery Site classification.",
+    "The user-approved initial network subset includes active FQHC Service Site records of all three current location types: Permanent, Seasonal, and Mobile. The analysis retains and reports these types separately; this does not establish that their schedules, duration, or service availability are equivalent.",
+    "The source does not establish service capacity, hours of public availability, appointment availability, eligibility, or whether the recorded location provides a particular service."
+  ],
+  "attribution": "Source: U.S. Health Resources and Services Administration (HRSA), Bureau of Primary Health Care (BPHC), Health Center Service Delivery and Look-Alike Sites. New prototype-only source retrieved 2026-12-15. Preserve the source attribution and do not represent this file as the 2026-11-11 vintage."
+}

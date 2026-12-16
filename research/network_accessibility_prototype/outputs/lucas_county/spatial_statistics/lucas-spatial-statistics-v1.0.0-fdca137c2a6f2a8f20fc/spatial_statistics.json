@@ -1,0 +1,4700 @@
+{
+  "n_zctas": 26,
+  "permutations": 999,
+  "random_seed": 20261215,
+  "spatial_weights": {
+    "definition": "Queen polygon contiguity; row-standardized.",
+    "island_repair": "An isolated polygon, if present, is symmetrically linked to its nearest centroid neighbor.",
+    "repaired_islands": [],
+    "island_count": 0,
+    "connected_component_count": 1
+  },
+  "indicator_associations": {
+    "diabetes_pct": {
+      "global_moran_i": 0.6183224676116202,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 4.631286181360589,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.16931601925444953,
+          "local_moran_z_score": 0.4135724067051595,
+          "permutation_p": 0.4490000009536743,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.605682569545556,
+          "gi_star_permutation_p": 0.4490000009536743,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.39507071159371576,
+          "local_moran_z_score": 0.44262891382895087,
+          "permutation_p": 0.4819999933242798,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.009470949242594,
+          "gi_star_permutation_p": 0.40700000524520874,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5772914412229311,
+          "local_moran_z_score": 0.9776229429978736,
+          "permutation_p": 0.03799999877810478,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.1563030873142435,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.2533987586601488,
+          "local_moran_z_score": 1.6905268834141767,
+          "permutation_p": 0.023000000044703484,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.7992554613226077,
+          "gi_star_permutation_p": 0.02199999988079071,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.31981914748062745,
+          "local_moran_z_score": 1.1771377068556,
+          "permutation_p": 0.11699999868869781,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.404580069806681,
+          "gi_star_permutation_p": 0.11900000274181366,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6061326915183401,
+          "local_moran_z_score": 1.5459291001086621,
+          "permutation_p": 0.03200000151991844,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.8304131417765634,
+          "gi_star_permutation_p": 0.032999999821186066,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.6146062664029752,
+          "local_moran_z_score": 0.8422604491354133,
+          "permutation_p": 0.21799999475479126,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1563030873142435,
+          "gi_star_permutation_p": 0.21799999475479126,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.4298978817617571,
+          "local_moran_z_score": 1.1478076925903329,
+          "permutation_p": 0.12600000202655792,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4742286683094918,
+          "gi_star_permutation_p": 0.125,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.7424095426446259,
+          "local_moran_z_score": 1.475686007914064,
+          "permutation_p": 0.024000000208616257,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.8028602331925334,
+          "gi_star_permutation_p": 0.02199999988079071,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7048874128802484,
+          "local_moran_z_score": 1.5508134835756882,
+          "permutation_p": 0.01600000075995922,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.829970913390917,
+          "gi_star_permutation_p": 0.014999999664723873,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 2.154464718832792,
+          "local_moran_z_score": 3.538107191261523,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.8977623124543617,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.46666853240792566,
+          "local_moran_z_score": 1.2074257667739936,
+          "permutation_p": 0.12300000339746475,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.5077640455989998,
+          "gi_star_permutation_p": 0.12300000339746475,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.3709493424594734,
+          "local_moran_z_score": -1.4617545488677606,
+          "permutation_p": 0.07400000095367432,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.2504102230099927,
+          "gi_star_permutation_p": 0.0729999989271164,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.7585793002226453,
+          "local_moran_z_score": 1.8329199024095233,
+          "permutation_p": 0.03799999877810478,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.1591065535871303,
+          "gi_star_permutation_p": 0.03799999877810478,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 2.5447777902160533,
+          "local_moran_z_score": 3.163621085724376,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.6101190223956854,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.40439941788872724,
+          "local_moran_z_score": 1.7640497989850668,
+          "permutation_p": 0.0430000014603138,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 1.9385526583282273,
+          "gi_star_permutation_p": 0.0430000014603138,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.3386693533340805,
+          "local_moran_z_score": 2.0273377895935005,
+          "permutation_p": 0.032999999821186066,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.5005304953761183,
+          "gi_star_permutation_p": 0.03400000184774399,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.2011113598766124,
+          "local_moran_z_score": 2.5659155509088425,
+          "permutation_p": 0.010999999940395355,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.550168817864975,
+          "gi_star_permutation_p": 0.010999999940395355,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.06520765700212687,
+          "local_moran_z_score": -1.3579185494018218,
+          "permutation_p": 0.0949999988079071,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.3001071720524657,
+          "gi_star_permutation_p": 0.0949999988079071,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.15781061482393616,
+          "local_moran_z_score": 0.6632188575331525,
+          "permutation_p": 0.3109999895095825,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8268757460507121,
+          "gi_star_permutation_p": 0.3050000071525574,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.006167311383923935,
+          "local_moran_z_score": 0.12924574784975715,
+          "permutation_p": 0.492000013589859,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.16266408119030307,
+          "gi_star_permutation_p": 0.49000000953674316,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.022855330422776935,
+          "local_moran_z_score": 0.9380750821452574,
+          "permutation_p": 0.17299999296665192,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9851851088098094,
+          "gi_star_permutation_p": 0.1720000058412552,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.07012077565083263,
+          "local_moran_z_score": 0.3273587753701925,
+          "permutation_p": 0.42899999022483826,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.5015475836701045,
+          "gi_star_permutation_p": 0.42100000381469727,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.4231604827709158,
+          "local_moran_z_score": 0.9104734637930414,
+          "permutation_p": 0.20600000023841858,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2606466292248542,
+          "gi_star_permutation_p": 0.20399999618530273,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.387309227956268,
+          "local_moran_z_score": 3.341980746945004,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.749416219401305,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.1452946005447963,
+          "local_moran_z_score": 1.164799610340687,
+          "permutation_p": 0.1340000033378601,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2347532719102927,
+          "gi_star_permutation_p": 0.13099999725818634,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "CDC PLACES modeled crude adult diabetes prevalence (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "high_blood_pressure_pct": {
+      "global_moran_i": 0.5165329340335515,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 3.9381465340232102,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": -0.015179799652556024,
+          "local_moran_z_score": -0.25240600776156924,
+          "permutation_p": 0.4819999933242798,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.15275834912377753,
+          "gi_star_permutation_p": 0.3919999897480011,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.36349466195039454,
+          "local_moran_z_score": 0.3224654814492888,
+          "permutation_p": 0.3499999940395355,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2049669777897962,
+          "gi_star_permutation_p": 0.3499999940395355,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.26215924264819634,
+          "local_moran_z_score": 0.963705434363878,
+          "permutation_p": 0.1379999965429306,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9233900208228325,
+          "gi_star_permutation_p": 0.10100000351667404,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.13567242841669955,
+          "local_moran_z_score": 1.5842918454726826,
+          "permutation_p": 0.035999998450279236,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.6395347043915638,
+          "gi_star_permutation_p": 0.035999998450279236,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.21636648714820064,
+          "local_moran_z_score": 0.960902703544961,
+          "permutation_p": 0.17800000309944153,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1521444404651355,
+          "gi_star_permutation_p": 0.17399999499320984,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.521938469292706,
+          "local_moran_z_score": 1.3045521459366256,
+          "permutation_p": 0.09200000017881393,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.6109142125264655,
+          "gi_star_permutation_p": 0.08900000154972076,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.698534697082502,
+          "local_moran_z_score": 0.7887752877485873,
+          "permutation_p": 0.3009999990463257,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.234606657470529,
+          "gi_star_permutation_p": 0.26100000739097595,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.2860755244336466,
+          "local_moran_z_score": 0.7940769481603057,
+          "permutation_p": 0.2290000021457672,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1333986610833475,
+          "gi_star_permutation_p": 0.23000000417232513,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5994761277677031,
+          "local_moran_z_score": 1.3669244928515019,
+          "permutation_p": 0.061000000685453415,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.6485120574182337,
+          "gi_star_permutation_p": 0.05999999865889549,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6675944890345545,
+          "local_moran_z_score": 1.5867319814006662,
+          "permutation_p": 0.02500000037252903,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.8345800679848452,
+          "gi_star_permutation_p": 0.023000000044703484,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.752778620700114,
+          "local_moran_z_score": 3.1531358818128243,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.5249188593277663,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.26359397003751844,
+          "local_moran_z_score": 1.021117494379043,
+          "permutation_p": 0.16699999570846558,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.2147372243740213,
+          "gi_star_permutation_p": 0.1679999977350235,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.5488404647030606,
+          "local_moran_z_score": -1.5052954931387172,
+          "permutation_p": 0.06800000369548798,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.1873426378625844,
+          "gi_star_permutation_p": 0.06800000369548798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5789657640455983,
+          "local_moran_z_score": 1.4884497753940726,
+          "permutation_p": 0.07500000298023224,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.8096887018569994,
+          "gi_star_permutation_p": 0.07500000298023224,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.4637484215599534,
+          "local_moran_z_score": 3.133175419137309,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.581164853435745,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.17991193556912857,
+          "local_moran_z_score": 1.5496574561378742,
+          "permutation_p": 0.07000000029802322,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.6316037977300375,
+          "gi_star_permutation_p": 0.07000000029802322,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.3605054386244755,
+          "local_moran_z_score": 1.8298831801033817,
+          "permutation_p": 0.05700000002980232,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 2.3971020100274183,
+          "gi_star_permutation_p": 0.05700000002980232,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.21097690252049545,
+          "local_moran_z_score": 2.206439378683556,
+          "permutation_p": 0.020999999716877937,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.2167412800124944,
+          "gi_star_permutation_p": 0.020999999716877937,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.13032602956325381,
+          "local_moran_z_score": -1.2318014218215418,
+          "permutation_p": 0.11400000005960464,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.1254677544218261,
+          "gi_star_permutation_p": 0.11400000005960464,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.27493663367337434,
+          "local_moran_z_score": 0.838040041704637,
+          "permutation_p": 0.21899999678134918,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.0684176715340832,
+          "gi_star_permutation_p": 0.2160000056028366,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.004107446974107275,
+          "local_moran_z_score": -0.1895130997527268,
+          "permutation_p": 0.4869999885559082,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.15996797288532447,
+          "gi_star_permutation_p": 0.4869999885559082,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.01148741595328559,
+          "local_moran_z_score": 0.9421694154123677,
+          "permutation_p": 0.17100000381469727,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9784300482753029,
+          "gi_star_permutation_p": 0.17100000381469727,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.06659966153869148,
+          "local_moran_z_score": 0.45721876534419686,
+          "permutation_p": 0.3930000066757202,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.5539943482028606,
+          "gi_star_permutation_p": 0.38999998569488525,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.34185938878245936,
+          "local_moran_z_score": 0.7889138588808836,
+          "permutation_p": 0.24400000274181366,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.123143556994856,
+          "gi_star_permutation_p": 0.2409999966621399,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.2863412608979328,
+          "local_moran_z_score": 3.173802582984172,
+          "permutation_p": 0.003000000026077032,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.599910632817533,
+          "gi_star_permutation_p": 0.003000000026077032,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.06875955005413523,
+          "local_moran_z_score": 1.3713071034641997,
+          "permutation_p": 0.0689999982714653,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.370433239173236,
+          "gi_star_permutation_p": 0.06700000166893005,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "CDC PLACES modeled crude adult high blood pressure prevalence (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "depression_pct": {
+      "global_moran_i": 0.32651339704299714,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 2.4988671519425867,
+      "global_moran_permutation_p": 0.011,
+      "local_results": [
+        {
+          "local_moran_i": 0.1482614026666543,
+          "local_moran_z_score": 0.2548952485405549,
+          "permutation_p": 0.48500001430511475,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.6349763396214437,
+          "gi_star_permutation_p": 0.4020000100135803,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.14353593963345368,
+          "local_moran_z_score": -0.20511002840519296,
+          "permutation_p": 0.4440000057220459,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.27160837648547015,
+          "gi_star_permutation_p": 0.4440000057220459,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6757598668911701,
+          "local_moran_z_score": 1.0719787716159568,
+          "permutation_p": 0.17000000178813934,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2552711453788041,
+          "gi_star_permutation_p": 0.08299999684095383,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6002320451057899,
+          "local_moran_z_score": 1.9686708633306043,
+          "permutation_p": 0.01899999938905239,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.2006439027252203,
+          "gi_star_permutation_p": 0.019999999552965164,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.3074970714564634,
+          "local_moran_z_score": 1.354748582307141,
+          "permutation_p": 0.08299999684095383,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.5367365649832183,
+          "gi_star_permutation_p": 0.08500000089406967,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.29448339497161047,
+          "local_moran_z_score": 1.2690246766609912,
+          "permutation_p": 0.08500000089406967,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4281793093653892,
+          "gi_star_permutation_p": 0.09799999743700027,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.0788717086528211,
+          "local_moran_z_score": -0.07451781249693325,
+          "permutation_p": 0.45399999618530273,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.4624683167185073,
+          "gi_star_permutation_p": 0.45399999618530273,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6477602548765556,
+          "local_moran_z_score": 1.5570488162043534,
+          "permutation_p": 0.05700000002980232,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.8988678401152304,
+          "gi_star_permutation_p": 0.05700000002980232,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.3687664303106133,
+          "local_moran_z_score": 0.7583199542089365,
+          "permutation_p": 0.24400000274181366,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1493613240708247,
+          "gi_star_permutation_p": 0.2409999966621399,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.025399363803450977,
+          "local_moran_z_score": 0.41991940056998217,
+          "permutation_p": 0.367000013589859,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.44456428572550855,
+          "gi_star_permutation_p": 0.3490000069141388,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6421344667812366,
+          "local_moran_z_score": 1.7623166546582079,
+          "permutation_p": 0.03400000184774399,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.0759962391561624,
+          "gi_star_permutation_p": 0.032999999821186066,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.9243049216941002,
+          "local_moran_z_score": 2.1442960271958813,
+          "permutation_p": 0.017000000923871994,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.798040262918299,
+          "gi_star_permutation_p": 0.017000000923871994,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.03268297223808275,
+          "local_moran_z_score": -0.18371975416741304,
+          "permutation_p": 0.42800000309944153,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.06145380958193678,
+          "gi_star_permutation_p": 0.4350000023841858,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.48622403171531736,
+          "local_moran_z_score": -0.9789005311801238,
+          "permutation_p": 0.1599999964237213,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.5455182670257654,
+          "gi_star_permutation_p": 0.16200000047683716,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.05272000139276792,
+          "local_moran_z_score": 0.8316461831303575,
+          "permutation_p": 0.19300000369548798,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.8774719358967576,
+          "gi_star_permutation_p": 0.19699999690055847,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.47429845527100284,
+          "local_moran_z_score": 1.0134936316584013,
+          "permutation_p": 0.14900000393390656,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.4508464548557578,
+          "gi_star_permutation_p": 0.14900000393390656,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.7949876516189673,
+          "local_moran_z_score": -0.8527440802990769,
+          "permutation_p": 0.17499999701976776,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.05583672365025353,
+          "gi_star_permutation_p": 0.18000000715255737,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.4287344215162752,
+          "local_moran_z_score": 2.7822292356900786,
+          "permutation_p": 0.003000000026077032,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.0883912258996165,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.30872569184509313,
+          "local_moran_z_score": 0.6609937788159919,
+          "permutation_p": 0.23000000417232513,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.179247998506759,
+          "gi_star_permutation_p": 0.23999999463558197,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.7566440424761073,
+          "local_moran_z_score": 1.3505769287916765,
+          "permutation_p": 0.10899999737739563,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.740306533144971,
+          "gi_star_permutation_p": 0.11100000143051147,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.03603165562815058,
+          "local_moran_z_score": -0.24773357921855738,
+          "permutation_p": 0.3970000147819519,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.11927334495074571,
+          "gi_star_permutation_p": 0.40299999713897705,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.11059448812043562,
+          "local_moran_z_score": 1.341876075586156,
+          "permutation_p": 0.08799999952316284,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4514740133418864,
+          "gi_star_permutation_p": 0.08900000154972076,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.1844899525878546,
+          "local_moran_z_score": -1.3391602066831165,
+          "permutation_p": 0.10499999672174454,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.1412290505514544,
+          "gi_star_permutation_p": 0.1120000034570694,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.0923591749838988,
+          "local_moran_z_score": 1.4213570272677147,
+          "permutation_p": 0.052000001072883606,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.9951177700852027,
+          "gi_star_permutation_p": 0.052000001072883606,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.05611487351925167,
+          "local_moran_z_score": 0.5818214760549622,
+          "permutation_p": 0.28600001335144043,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.6615859834142284,
+          "gi_star_permutation_p": 0.27900001406669617,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.004868470467099291,
+          "local_moran_z_score": 0.06475381858502673,
+          "permutation_p": 0.4519999921321869,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.15262037797735106,
+          "gi_star_permutation_p": 0.45899999141693115,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "CDC PLACES modeled crude adult depression prevalence (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "foodinsecu_pct": {
+      "global_moran_i": 0.7044088082371928,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 5.344113807398611,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.45369533649576055,
+          "local_moran_z_score": 0.6349111978207143,
+          "permutation_p": 0.3529999852180481,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9945297961215762,
+          "gi_star_permutation_p": 0.3199999928474426,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.39278615190596833,
+          "local_moran_z_score": 0.6291773317682856,
+          "permutation_p": 0.3199999928474426,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9225359918547706,
+          "gi_star_permutation_p": 0.3199999928474426,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.8454237915329644,
+          "local_moran_z_score": 0.9713219710655847,
+          "permutation_p": 0.11500000208616257,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.3544988174556034,
+          "gi_star_permutation_p": 0.07800000160932541,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.4665304290188361,
+          "local_moran_z_score": 1.8860283401998883,
+          "permutation_p": 0.014000000432133675,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.072913539759398,
+          "gi_star_permutation_p": 0.014000000432133675,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.4775100302691613,
+          "local_moran_z_score": 1.4752593172834658,
+          "permutation_p": 0.05999999865889549,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.739005754700999,
+          "gi_star_permutation_p": 0.05999999865889549,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.7351089570898119,
+          "local_moran_z_score": 1.801181590191384,
+          "permutation_p": 0.008999999612569809,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.0846731148944135,
+          "gi_star_permutation_p": 0.008999999612569809,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.4752558383923487,
+          "local_moran_z_score": 0.883933274848224,
+          "permutation_p": 0.11500000208616257,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.0485251493216803,
+          "gi_star_permutation_p": 0.11500000208616257,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6082971184216603,
+          "local_moran_z_score": 1.6222163891383174,
+          "permutation_p": 0.03700000047683716,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.9249316804721528,
+          "gi_star_permutation_p": 0.03500000014901161,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.8510311577208631,
+          "local_moran_z_score": 1.6121452354831696,
+          "permutation_p": 0.009999999776482582,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.9475563993933869,
+          "gi_star_permutation_p": 0.009999999776482582,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7151202556515457,
+          "local_moran_z_score": 1.4843494533316604,
+          "permutation_p": 0.029999999329447746,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.792474466995069,
+          "gi_star_permutation_p": 0.028999999165534973,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 2.4388716480367316,
+          "local_moran_z_score": 3.7237573286155228,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 4.070248842766331,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.7379151959568643,
+          "local_moran_z_score": 1.4455748935115154,
+          "permutation_p": 0.08799999952316284,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.8419136951387092,
+          "gi_star_permutation_p": 0.08799999952316284,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.04812043300759462,
+          "local_moran_z_score": 1.2875040552508434,
+          "permutation_p": 0.10300000011920929,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.3367617133703527,
+          "gi_star_permutation_p": 0.10300000011920929,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.9077907891006862,
+          "local_moran_z_score": 2.2850408594631197,
+          "permutation_p": 0.014999999664723873,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.579029011167844,
+          "gi_star_permutation_p": 0.014999999664723873,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 2.3587236258370825,
+          "local_moran_z_score": 2.9595500717946392,
+          "permutation_p": 0.004999999888241291,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.432770507055796,
+          "gi_star_permutation_p": 0.004999999888241291,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.7714055355434589,
+          "local_moran_z_score": 1.9169322487623612,
+          "permutation_p": 0.03099999949336052,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.229943599515881,
+          "gi_star_permutation_p": 0.03099999949336052,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.1597020984580053,
+          "local_moran_z_score": 2.3405828354688083,
+          "permutation_p": 0.017999999225139618,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.6613047443398354,
+          "gi_star_permutation_p": 0.017999999225139618,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.1376701586548446,
+          "local_moran_z_score": 2.997829716058708,
+          "permutation_p": 0.003000000026077032,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.941195746294676,
+          "gi_star_permutation_p": 0.003000000026077032,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.1842534682706037,
+          "local_moran_z_score": 1.6607470621824725,
+          "permutation_p": 0.0560000017285347,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.7366707352250639,
+          "gi_star_permutation_p": 0.0560000017285347,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.007651591474406477,
+          "local_moran_z_score": 0.0890232590926028,
+          "permutation_p": 0.4869999885559082,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.1663296329898451,
+          "gi_star_permutation_p": 0.4880000054836273,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.0027589242983257476,
+          "local_moran_z_score": 0.0009251362841831401,
+          "permutation_p": 0.4749999940395355,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.1264514218017062,
+          "gi_star_permutation_p": 0.4819999933242798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.039229588035449056,
+          "local_moran_z_score": 0.821195600659408,
+          "permutation_p": 0.20900000631809235,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8867286418985524,
+          "gi_star_permutation_p": 0.20900000631809235,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.04086641872050173,
+          "local_moran_z_score": 0.16052281812075275,
+          "permutation_p": 0.4569999873638153,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.4454771113068186,
+          "gi_star_permutation_p": 0.45500001311302185,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5825437855572262,
+          "local_moran_z_score": 1.103747628401832,
+          "permutation_p": 0.14000000059604645,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4911724269069073,
+          "gi_star_permutation_p": 0.14000000059604645,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.02560824883397,
+          "local_moran_z_score": 3.426424684743777,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.7818559187077594,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.15186747824179925,
+          "local_moran_z_score": 0.6610061650371315,
+          "permutation_p": 0.289000004529953,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8474737584273653,
+          "gi_star_permutation_p": 0.289000004529953,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "CDC PLACES modeled adult food insecurity prevalence (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "poverty_rate_pct": {
+      "global_moran_i": 0.6499205551738458,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 4.965050163402625,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.5022491737979644,
+          "local_moran_z_score": 0.7699831798685777,
+          "permutation_p": 0.31299999356269836,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.0463617160042822,
+          "gi_star_permutation_p": 0.2800000011920929,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6509150961802128,
+          "local_moran_z_score": 0.7826672138673968,
+          "permutation_p": 0.23800000548362732,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1891395954946367,
+          "gi_star_permutation_p": 0.23800000548362732,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.0312070727955394,
+          "local_moran_z_score": 0.9160418693659095,
+          "permutation_p": 0.11500000208616257,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.5111417975875372,
+          "gi_star_permutation_p": 0.07800000160932541,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.41324319066371196,
+          "local_moran_z_score": 1.7957713719633857,
+          "permutation_p": 0.014999999664723873,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.9703159417981462,
+          "gi_star_permutation_p": 0.014999999664723873,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.44131587957983576,
+          "local_moran_z_score": 1.4149730023063807,
+          "permutation_p": 0.05700000002980232,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.6704677509855528,
+          "gi_star_permutation_p": 0.05700000002980232,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6130491291102013,
+          "local_moran_z_score": 1.6384920386498798,
+          "permutation_p": 0.023000000044703484,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.9024565765231574,
+          "gi_star_permutation_p": 0.023000000044703484,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": -0.028954065091057975,
+          "local_moran_z_score": -0.6200009208328905,
+          "permutation_p": 0.4059999883174896,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.442957236795896,
+          "gi_star_permutation_p": 0.3659999966621399,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5766294248367057,
+          "local_moran_z_score": 1.6632443804899812,
+          "permutation_p": 0.027000000700354576,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.9399809505502026,
+          "gi_star_permutation_p": 0.027000000700354576,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7577395164406054,
+          "local_moran_z_score": 1.4077749986581805,
+          "permutation_p": 0.0430000014603138,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.772075854760507,
+          "gi_star_permutation_p": 0.0430000014603138,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.38387224388052377,
+          "local_moran_z_score": 1.0889422809779838,
+          "permutation_p": 0.13899999856948853,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.3195232637367733,
+          "gi_star_permutation_p": 0.13899999856948853,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.794566031996724,
+          "local_moran_z_score": 3.7146409289017264,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 4.0234569040818435,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.8345605097312443,
+          "local_moran_z_score": 1.5172047234866055,
+          "permutation_p": 0.06800000369548798,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.9434447363061065,
+          "gi_star_permutation_p": 0.06800000369548798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.07722297183899866,
+          "local_moran_z_score": -1.1631476887158652,
+          "permutation_p": 0.1289999932050705,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.119228885609008,
+          "gi_star_permutation_p": 0.1289999932050705,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.8236521893458437,
+          "local_moran_z_score": 2.266441674658206,
+          "permutation_p": 0.01899999938905239,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.5353548708936198,
+          "gi_star_permutation_p": 0.01899999938905239,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 2.02341835598694,
+          "local_moran_z_score": 2.9286172296479944,
+          "permutation_p": 0.004999999888241291,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.367569310411397,
+          "gi_star_permutation_p": 0.004999999888241291,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.6842444253141249,
+          "local_moran_z_score": 2.1428144686935915,
+          "permutation_p": 0.01899999938905239,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.3813151446313676,
+          "gi_star_permutation_p": 0.01899999938905239,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.8613698789158734,
+          "local_moran_z_score": 1.8832135030831365,
+          "permutation_p": 0.03999999910593033,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.2024870937945322,
+          "gi_star_permutation_p": 0.03999999910593033,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.07402845980710249,
+          "local_moran_z_score": 2.992137201731344,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.917923695322187,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.04550931975902076,
+          "local_moran_z_score": 1.2197920279917114,
+          "permutation_p": 0.11299999803304672,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.2377758651907098,
+          "gi_star_permutation_p": 0.11299999803304672,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.029572302615958532,
+          "local_moran_z_score": 0.28269380936723787,
+          "permutation_p": 0.42100000381469727,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.3559075277856772,
+          "gi_star_permutation_p": 0.42100000381469727,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.013259556443153565,
+          "local_moran_z_score": 0.1563069798944281,
+          "permutation_p": 0.45899999141693115,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.22228611091642342,
+          "gi_star_permutation_p": 0.45899999141693115,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.06117381193039439,
+          "local_moran_z_score": 0.8932386447704366,
+          "permutation_p": 0.1850000023841858,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9798166772063138,
+          "gi_star_permutation_p": 0.1850000023841858,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.06162842106353947,
+          "local_moran_z_score": 0.19777438797539598,
+          "permutation_p": 0.44999998807907104,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.5476837318584844,
+          "gi_star_permutation_p": 0.4490000009536743,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5290475874383104,
+          "local_moran_z_score": 1.0685052396063557,
+          "permutation_p": 0.1459999978542328,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.429485149974525,
+          "gi_star_permutation_p": 0.1459999978542328,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.011732653848436,
+          "local_moran_z_score": 3.2571193313427247,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.6358655191736395,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.13620668479423592,
+          "local_moran_z_score": 0.8098541917168309,
+          "permutation_p": 0.24400000274181366,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9314930840518391,
+          "gi_star_permutation_p": 0.24400000274181366,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "ACS population below poverty level (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "median_household_income_usd": {
+      "global_moran_i": 0.6283312818813171,
+      "global_moran_expected_i": -0.041666666666666664,
+      "global_moran_z_score": 4.870875582778744,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.2989257058346679,
+          "local_moran_z_score": 0.34655481373322555,
+          "permutation_p": 0.3569999933242798,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.9360545058460501,
+          "gi_star_permutation_p": 0.3569999933242798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.010570277432745091,
+          "local_moran_z_score": -0.298287854930589,
+          "permutation_p": 0.39899998903274536,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.20517923598359405,
+          "gi_star_permutation_p": 0.39899998903274536,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.4443553090749494,
+          "local_moran_z_score": 0.9326321902446837,
+          "permutation_p": 0.20499999821186066,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.0438521879533817,
+          "gi_star_permutation_p": 0.20499999821186066,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.64135690062788,
+          "local_moran_z_score": 2.634655071524029,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.809444543938055,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.3013664634405859,
+          "local_moran_z_score": 1.7504534035463852,
+          "permutation_p": 0.035999998450279236,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 1.8822114345956353,
+          "gi_star_permutation_p": 0.035999998450279236,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.9174635634054809,
+          "local_moran_z_score": 2.0629427821088346,
+          "permutation_p": 0.01899999938905239,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.770715596095793,
+          "gi_star_permutation_p": 0.01899999938905239,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.4311515180306734,
+          "local_moran_z_score": 1.1964104790841879,
+          "permutation_p": 0.11900000274181366,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.509856542607488,
+          "gi_star_permutation_p": 0.11900000274181366,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.3621796050674184,
+          "local_moran_z_score": 2.3995131965782623,
+          "permutation_p": 0.014000000432133675,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.6994964930339362,
+          "gi_star_permutation_p": 0.014000000432133675,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.4847743223084668,
+          "local_moran_z_score": 2.6770400461077,
+          "permutation_p": 0.00800000037997961,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.78789395054513,
+          "gi_star_permutation_p": 0.00800000037997961,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.3509007580247328,
+          "local_moran_z_score": 2.7777567302795343,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -3.1396682442174804,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.5487042010098439,
+          "local_moran_z_score": 1.286639805909557,
+          "permutation_p": 0.09000000357627869,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.621867346542111,
+          "gi_star_permutation_p": 0.09000000357627869,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.18904400943642094,
+          "local_moran_z_score": 1.933056163169902,
+          "permutation_p": 0.01600000075995922,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.048149766318649,
+          "gi_star_permutation_p": 0.01600000075995922,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7943968788628208,
+          "local_moran_z_score": 2.1485538335591645,
+          "permutation_p": 0.009999999776482582,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.4313866136841416,
+          "gi_star_permutation_p": 0.009999999776482582,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.099937715093605,
+          "local_moran_z_score": 2.3948372246605723,
+          "permutation_p": 0.004999999888241291,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.7341957598639044,
+          "gi_star_permutation_p": 0.004999999888241291,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.6438193899133352,
+          "local_moran_z_score": 2.030605299717581,
+          "permutation_p": 0.012000000104308128,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.2757080245026393,
+          "gi_star_permutation_p": 0.012000000104308128,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7761992407459319,
+          "local_moran_z_score": 1.877522505047365,
+          "permutation_p": 0.017000000923871994,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.165545996387295,
+          "gi_star_permutation_p": 0.017000000923871994,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.3699270590392559,
+          "local_moran_z_score": 2.17839425396269,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.257204158227513,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.33537495867696226,
+          "local_moran_z_score": 1.4606090689432507,
+          "permutation_p": 0.06700000166893005,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.6464684523695763,
+          "gi_star_permutation_p": 0.06700000166893005,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.06970915315010177,
+          "local_moran_z_score": 0.5983846403350215,
+          "permutation_p": 0.2759999930858612,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.6611455507578666,
+          "gi_star_permutation_p": 0.2759999930858612,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.09121814626741492,
+          "local_moran_z_score": 0.44741763936061085,
+          "permutation_p": 0.3409999907016754,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.5999827078232218,
+          "gi_star_permutation_p": 0.3400000035762787,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.04314440867831728,
+          "local_moran_z_score": -0.3913015777180594,
+          "permutation_p": 0.3370000123977661,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.31587385486589403,
+          "gi_star_permutation_p": 0.3370000123977661,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.003970016407524829,
+          "local_moran_z_score": 0.001451343811560457,
+          "permutation_p": 0.4659999907016754,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.149493968326215,
+          "gi_star_permutation_p": 0.46700000762939453,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6763883439662457,
+          "local_moran_z_score": 0.8774082713011653,
+          "permutation_p": 0.1809999942779541,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.5787402276955962,
+          "gi_star_permutation_p": 0.1809999942779541,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.3137900358930217,
+          "local_moran_z_score": 2.4961359450890175,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.8760408923824516,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": -0.003347810199616968,
+          "local_moran_z_score": -0.0370944702598964,
+          "permutation_p": 0.46000000834465027,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.021500234679151572,
+          "gi_star_permutation_p": 0.46000000834465027,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "ACS median household income estimate (2023 USD)",
+      "available_count": 25,
+      "missing_zctas": [
+        "43547"
+      ],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "no_vehicle_household_rate_pct": {
+      "global_moran_i": 0.4694456784991058,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 3.9298270288767547,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.3118954528034816,
+          "local_moran_z_score": 0.39737342318793684,
+          "permutation_p": 0.38999998569488525,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8905325530774221,
+          "gi_star_permutation_p": 0.3569999933242798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.46034081010749744,
+          "local_moran_z_score": -0.3188765112972588,
+          "permutation_p": 0.4320000112056732,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.6358714469403799,
+          "gi_star_permutation_p": 0.39899998903274536,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.5615674918481148,
+          "local_moran_z_score": 0.6717782053331006,
+          "permutation_p": 0.3089999854564667,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1137703270974764,
+          "gi_star_permutation_p": 0.2720000147819519,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.3716658437565846,
+          "local_moran_z_score": 1.718706465494407,
+          "permutation_p": 0.014000000432133675,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.8832195425949063,
+          "gi_star_permutation_p": 0.014000000432133675,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.4150567926792756,
+          "local_moran_z_score": 1.3616451375910006,
+          "permutation_p": 0.06400000303983688,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.6127395783344565,
+          "gi_star_permutation_p": 0.06400000303983688,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6713796663014379,
+          "local_moran_z_score": 1.5855616053413788,
+          "permutation_p": 0.013000000268220901,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.894725013592885,
+          "gi_star_permutation_p": 0.013000000268220901,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.7401082642845314,
+          "local_moran_z_score": 0.8135940128214114,
+          "permutation_p": 0.20000000298023224,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2706910446463096,
+          "gi_star_permutation_p": 0.1599999964237213,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.363983654685784,
+          "local_moran_z_score": 1.3911836803632545,
+          "permutation_p": 0.06400000303983688,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.602838568458231,
+          "gi_star_permutation_p": 0.06400000303983688,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.6513117203936388,
+          "local_moran_z_score": 1.5238357601432948,
+          "permutation_p": 0.008999999612569809,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.7824953006649435,
+          "gi_star_permutation_p": 0.007000000216066837,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.6999419934438524,
+          "local_moran_z_score": 1.616331915678039,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.871975435783813,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 2.3976300552617715,
+          "local_moran_z_score": 3.08839326506597,
+          "permutation_p": 0.0020000000949949026,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.3906154513362345,
+          "gi_star_permutation_p": 0.0020000000949949026,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.4153060142556016,
+          "local_moran_z_score": 1.7034321131169585,
+          "permutation_p": 0.061000000685453415,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.8547197085256077,
+          "gi_star_permutation_p": 0.061000000685453415,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.03369014463380048,
+          "local_moran_z_score": 0.9028171363492157,
+          "permutation_p": 0.1940000057220459,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.9474452333251963,
+          "gi_star_permutation_p": 0.1940000057220459,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.8176341755592943,
+          "local_moran_z_score": 2.750263968382063,
+          "permutation_p": 0.00800000037997961,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.9556721631924767,
+          "gi_star_permutation_p": 0.00800000037997961,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.866758322341441,
+          "local_moran_z_score": 2.518393877981106,
+          "permutation_p": 0.012000000104308128,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.7647330925754288,
+          "gi_star_permutation_p": 0.012000000104308128,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.4702978989847061,
+          "local_moran_z_score": 1.986674254258231,
+          "permutation_p": 0.03099999949336052,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.1625519065375913,
+          "gi_star_permutation_p": 0.03099999949336052,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.1916602060145709,
+          "local_moran_z_score": 1.4497858260702794,
+          "permutation_p": 0.0820000022649765,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.516221532829294,
+          "gi_star_permutation_p": 0.0820000022649765,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.2987899584551267,
+          "local_moran_z_score": -2.2718934579465437,
+          "permutation_p": 0.027000000700354576,
+          "quadrant": 2,
+          "cluster": "low-high",
+          "gi_star_z_score": 2.085128424823462,
+          "gi_star_permutation_p": 0.027000000700354576,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.031095024475552034,
+          "local_moran_z_score": -0.38242493464822935,
+          "permutation_p": 0.3310000002384186,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.3101477439937153,
+          "gi_star_permutation_p": 0.3310000002384186,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.012773968531046304,
+          "local_moran_z_score": 0.19039833062417452,
+          "permutation_p": 0.48100000619888306,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.2366790279677393,
+          "gi_star_permutation_p": 0.48100000619888306,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.020833396017180757,
+          "local_moran_z_score": 0.3108463770997536,
+          "permutation_p": 0.41200000047683716,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.34838571295404186,
+          "gi_star_permutation_p": 0.41200000047683716,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.0630999990464155,
+          "local_moran_z_score": 0.7278613920093484,
+          "permutation_p": 0.24400000274181366,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8287033774207088,
+          "gi_star_permutation_p": 0.24400000274181366,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.11372016855796634,
+          "local_moran_z_score": -0.5057830380540407,
+          "permutation_p": 0.2879999876022339,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.29564068437777,
+          "gi_star_permutation_p": 0.28999999165534973,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.418380650621185,
+          "local_moran_z_score": 0.9489673451018841,
+          "permutation_p": 0.15399999916553497,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.2723709672102699,
+          "gi_star_permutation_p": 0.15399999916553497,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.085284284672128,
+          "local_moran_z_score": 2.913676043392479,
+          "permutation_p": 0.004999999888241291,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.3649767993106607,
+          "gi_star_permutation_p": 0.004999999888241291,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.05982792793794305,
+          "local_moran_z_score": 0.5310868492918276,
+          "permutation_p": 0.34299999475479126,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.6136465043919508,
+          "gi_star_permutation_p": 0.34299999475479126,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "ACS occupied households with no vehicle (%)",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "network_facility_opportunities_5km": {
+      "global_moran_i": 0.34257156707438474,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 2.728731684638878,
+      "global_moran_permutation_p": 0.013,
+      "local_results": [
+        {
+          "local_moran_i": 0.446387370128508,
+          "local_moran_z_score": 0.6754510068088659,
+          "permutation_p": 0.4659999907016754,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9834493557262793,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.446387370128508,
+          "local_moran_z_score": 0.6754510068088659,
+          "permutation_p": 0.4659999907016754,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9834493557262793,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.446387370128508,
+          "local_moran_z_score": 0.6754510068088659,
+          "permutation_p": 0.4659999907016754,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9834493557262793,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.13807978968858803,
+          "local_moran_z_score": 0.6864193244037844,
+          "permutation_p": 0.25699999928474426,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8641779975587102,
+          "gi_star_permutation_p": 0.22300000488758087,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.13826157481856438,
+          "local_moran_z_score": 0.5580708290139623,
+          "permutation_p": 0.328000009059906,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.7926218576334666,
+          "gi_star_permutation_p": 0.29600000381469727,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.42071022051934603,
+          "local_moran_z_score": 1.3644207624619489,
+          "permutation_p": 0.07100000232458115,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.5858360833126477,
+          "gi_star_permutation_p": 0.041999999433755875,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.446387370128508,
+          "local_moran_z_score": 0.6754510068088659,
+          "permutation_p": 0.4729999899864197,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9834493557262793,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.11771985513123481,
+          "local_moran_z_score": 0.48497486341950063,
+          "permutation_p": 0.36399999260902405,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.7210657177082231,
+          "gi_star_permutation_p": 0.328000009059906,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.44638737012850793,
+          "local_moran_z_score": 1.2219368475560717,
+          "permutation_p": 0.10199999809265137,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4526509699881427,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.44638737012850793,
+          "local_moran_z_score": 1.2219368475560717,
+          "permutation_p": 0.10199999809265137,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4526509699881427,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.897184194948238,
+          "local_moran_z_score": 2.630669959119175,
+          "permutation_p": 0.00800000037997961,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.0978237822307344,
+          "gi_star_permutation_p": 0.00800000037997961,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.5938605568218366,
+          "local_moran_z_score": 1.0717149174568539,
+          "permutation_p": 0.15299999713897705,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.5505298996396388,
+          "gi_star_permutation_p": 0.15299999713897705,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.1946649060810122,
+          "local_moran_z_score": -1.5456100954096328,
+          "permutation_p": 0.06400000303983688,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.452147635628205,
+          "gi_star_permutation_p": 0.06800000369548798,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.06588312614489666,
+          "local_moran_z_score": -2.9110177333399543,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 2,
+          "cluster": "low-high",
+          "gi_star_z_score": 2.8567412785539523,
+          "gi_star_permutation_p": 0.004999999888241291,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.131171954749486,
+          "local_moran_z_score": 2.451247954136381,
+          "permutation_p": 0.017000000923871994,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.7851851386287088,
+          "gi_star_permutation_p": 0.017000000923871994,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.5227371247185827,
+          "local_moran_z_score": 2.2618460711453996,
+          "permutation_p": 0.02800000086426735,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.427404439002492,
+          "gi_star_permutation_p": 0.02800000086426735,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.8335896969781718,
+          "local_moran_z_score": 1.3447718775240374,
+          "permutation_p": 0.1080000028014183,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.8565168248057156,
+          "gi_star_permutation_p": 0.10899999737739563,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.7347615118929424,
+          "local_moran_z_score": -2.2245199018149275,
+          "permutation_p": 0.027000000700354576,
+          "quadrant": 2,
+          "cluster": "low-high",
+          "gi_star_z_score": 1.8565168248057156,
+          "gi_star_permutation_p": 0.02800000086426735,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.21094765986603836,
+          "local_moran_z_score": -0.6845605860918865,
+          "permutation_p": 0.21299999952316284,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.42383252109567293,
+          "gi_star_permutation_p": 0.23000000417232513,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.02464586858333447,
+          "local_moran_z_score": 0.8095469865273474,
+          "permutation_p": 0.328000009059906,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.7841744174272275,
+          "gi_star_permutation_p": 0.2919999957084656,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.2098569490861801,
+          "local_moran_z_score": -0.6761651686647014,
+          "permutation_p": 0.23199999332427979,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.38565954955437404,
+          "gi_star_permutation_p": 0.26899999380111694,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.47980786710108636,
+          "local_moran_z_score": -1.120736192528269,
+          "permutation_p": 0.13899999856948853,
+          "quadrant": 4,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.7722344973435692,
+          "gi_star_permutation_p": 0.11999999731779099,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.0013167769030339204,
+          "local_moran_z_score": 0.05226296690855343,
+          "permutation_p": 0.48899999260902405,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.3663765720766555,
+          "gi_star_permutation_p": 0.44600000977516174,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.0329194225758487,
+          "local_moran_z_score": -0.03771194698740953,
+          "permutation_p": 0.4440000057220459,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.28281700300654117,
+          "gi_star_permutation_p": 0.4740000069141388,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 2.017919818774209,
+          "local_moran_z_score": 2.7331114398422085,
+          "permutation_p": 0.003000000026077032,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.2145219781801697,
+          "gi_star_permutation_p": 0.003000000026077032,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.022391033798050713,
+          "local_moran_z_score": -0.09704929473579937,
+          "permutation_p": 0.39500001072883606,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.05590145748226401,
+          "gi_star_permutation_p": 0.4180000126361847,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "Engine v3 count of HRSA site records within 5 km driving-network path distance",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    },
+    "network_hansen_count_potential_5km": {
+      "global_moran_i": 0.6454347037474673,
+      "global_moran_expected_i": -0.04,
+      "global_moran_z_score": 4.815351965113616,
+      "global_moran_permutation_p": 0.001,
+      "local_results": [
+        {
+          "local_moran_i": 0.969693421132795,
+          "local_moran_z_score": 0.8653457995503672,
+          "permutation_p": 0.25600001215934753,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.4723085501181763,
+          "gi_star_permutation_p": 0.22300000488758087,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.658112735081231,
+          "local_moran_z_score": 0.8361348037020443,
+          "permutation_p": 0.26499998569488525,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.1942790235605916,
+          "gi_star_permutation_p": 0.26499998569488525,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.8402222382138427,
+          "local_moran_z_score": 0.7809401554686926,
+          "permutation_p": 0.33500000834465027,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -1.379013844322466,
+          "gi_star_permutation_p": 0.2980000078678131,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.10070071012280969,
+          "local_moran_z_score": 0.6326836961029942,
+          "permutation_p": 0.28200000524520874,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.7709746925258929,
+          "gi_star_permutation_p": 0.28200000524520874,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.14848986196080585,
+          "local_moran_z_score": 0.6977058239714038,
+          "permutation_p": 0.2639999985694885,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.8866610395840168,
+          "gi_star_permutation_p": 0.2639999985694885,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.8558540907290606,
+          "local_moran_z_score": 1.8536721179368614,
+          "permutation_p": 0.020999999716877937,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.1783493657071116,
+          "gi_star_permutation_p": 0.020999999716877937,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.5234712561287245,
+          "local_moran_z_score": 1.2622060965420958,
+          "permutation_p": 0.04100000113248825,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -1.8170035285672497,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 0.08562318378234267,
+          "local_moran_z_score": 0.34817301674236756,
+          "permutation_p": 0.38600000739097595,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.6140818618101959,
+          "gi_star_permutation_p": 0.38600000739097595,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.1070259637892925,
+          "local_moran_z_score": 1.7528288621661343,
+          "permutation_p": 0.02500000037252903,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.161430201997931,
+          "gi_star_permutation_p": 0.02500000037252903,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.4055318968879267,
+          "local_moran_z_score": 2.1645886682285327,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 3,
+          "cluster": "low-low",
+          "gi_star_z_score": -2.544672164528767,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "cold_spot"
+        },
+        {
+          "local_moran_i": 1.6834691609814032,
+          "local_moran_z_score": 2.7639844041030295,
+          "permutation_p": 0.006000000052154064,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.184624970171882,
+          "gi_star_permutation_p": 0.006000000052154064,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.4290226993655948,
+          "local_moran_z_score": 0.9308851048920996,
+          "permutation_p": 0.16899999976158142,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.3277365254832967,
+          "gi_star_permutation_p": 0.16899999976158142,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.47480851797825707,
+          "local_moran_z_score": 2.2858605918406,
+          "permutation_p": 0.013000000268220901,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.4868636285572006,
+          "gi_star_permutation_p": 0.013000000268220901,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.068235069877964,
+          "local_moran_z_score": 3.14067557008323,
+          "permutation_p": 0.004000000189989805,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.3659680959715272,
+          "gi_star_permutation_p": 0.004000000189989805,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.0450906505585809,
+          "local_moran_z_score": 2.22363023803896,
+          "permutation_p": 0.014999999664723873,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.5750439404632703,
+          "gi_star_permutation_p": 0.014999999664723873,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 0.9184614081464744,
+          "local_moran_z_score": 2.5247550139217325,
+          "permutation_p": 0.010999999940395355,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.785339436054379,
+          "gi_star_permutation_p": 0.010999999940395355,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": 1.0564060425349984,
+          "local_moran_z_score": 1.9302312912903392,
+          "permutation_p": 0.039000000804662704,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 2.3198858684578303,
+          "gi_star_permutation_p": 0.039000000804662704,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.41179447260864743,
+          "local_moran_z_score": -2.0881830219461848,
+          "permutation_p": 0.027000000700354576,
+          "quadrant": 2,
+          "cluster": "low-high",
+          "gi_star_z_score": 1.8490007991623258,
+          "gi_star_permutation_p": 0.027000000700354576,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.05008890898064595,
+          "local_moran_z_score": -1.433157316730528,
+          "permutation_p": 0.061000000685453415,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 1.3857979085355785,
+          "gi_star_permutation_p": 0.061000000685453415,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.058080510159153546,
+          "local_moran_z_score": 0.2933879063198346,
+          "permutation_p": 0.37400001287460327,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.4556364845543589,
+          "gi_star_permutation_p": 0.37400001287460327,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.014025845593151034,
+          "local_moran_z_score": -0.9483126595850164,
+          "permutation_p": 0.1860000044107437,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.8767617910798134,
+          "gi_star_permutation_p": 0.1860000044107437,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.04754296414393917,
+          "local_moran_z_score": 0.33090071426983275,
+          "permutation_p": 0.3619999885559082,
+          "quadrant": 1,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.6511251898209234,
+          "gi_star_permutation_p": 0.3619999885559082,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 0.24522842975976905,
+          "local_moran_z_score": 0.5852104403530946,
+          "permutation_p": 0.2980000078678131,
+          "quadrant": 3,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.9331555055819506,
+          "gi_star_permutation_p": 0.2980000078678131,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": -0.010363861767314107,
+          "local_moran_z_score": -0.0630008374217482,
+          "permutation_p": 0.47099998593330383,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": -0.04905801847114405,
+          "gi_star_permutation_p": 0.47099998593330383,
+          "gi_star_cluster": "not_significant_at_0.05"
+        },
+        {
+          "local_moran_i": 1.9394285755599654,
+          "local_moran_z_score": 3.0887929314443703,
+          "permutation_p": 0.0010000000474974513,
+          "quadrant": 1,
+          "cluster": "high-high",
+          "gi_star_z_score": 3.4847734977707083,
+          "gi_star_permutation_p": 0.0010000000474974513,
+          "gi_star_cluster": "hot_spot"
+        },
+        {
+          "local_moran_i": -0.03835870425849125,
+          "local_moran_z_score": -0.7918224540045556,
+          "permutation_p": 0.21699999272823334,
+          "quadrant": 2,
+          "cluster": "not_significant_at_0.05",
+          "gi_star_z_score": 0.7255922997710086,
+          "gi_star_permutation_p": 0.21699999272823334,
+          "gi_star_cluster": "not_significant_at_0.05"
+        }
+      ],
+      "status": "estimated_exploratory",
+      "description": "Engine v3 count-based exponential-decay potential, 5 km decay scale",
+      "available_count": 26,
+      "missing_zctas": [],
+      "permutations": 999,
+      "weights": "Queen contiguity, row-standardized",
+      "gi_star_weights": "Queen contiguity, binary weights; Getis-Ord Gi* includes self (star=true)",
+      "multiple_testing_note": "Local permutation p-values are unadjusted across locations and indicators; treat local clusters as exploratory."
+    }
+  },
+  "equity": {
+    "gini_coefficient_facility_opportunities_5km": 0.6548956196500697,
+    "lorenz_curve_facility_opportunities_5km": {
+      "population_share": [
+        0.0,
+        0.009669077072592203,
+        0.00991851055268341,
+        0.012474027150598994,
+        0.08221892258855477,
+        0.09277278257165918,
+        0.0942223205314345,
+        0.17175848250318262,
+        0.19140725192546174,
+        0.20826989643804283,
+        0.2526572901640849,
+        0.31908895597969705,
+        0.36714019808783355,
+        0.38734430997522135,
+        0.4266465551118568,
+        0.4958196360624337,
+        0.5537776229930605,
+        0.6016876763388813,
+        0.6486776495836108,
+        0.7206768589265419,
+        0.768904586987573,
+        0.8022204286020195,
+        0.8597124926170043,
+        0.9557514418902352,
+        0.9652981553688204,
+        0.9771556582573071,
+        1.0
+      ],
+      "cumulative_access_opportunity_share": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.008923195446402861,
+        0.024628275876438694,
+        0.050945879019164406,
+        0.07270090946926167,
+        0.11537538914097013,
+        0.18076229156549134,
+        0.2683594131911777,
+        0.359127896819609,
+        0.5288171343303677,
+        0.8122784494305065,
+        0.8426232976501682,
+        0.8910816663113844,
+        1.0
+      ],
+      "total_population_weighted_access_opportunities": 1871751.0,
+      "interpretation": "Area-level opportunity counts weighted by complete-ZCTA ACS population; not a person-level distribution of realized healthcare access."
+    },
+    "access_by_poverty_quartile": {
+      "group_definition": "Lowest and highest poverty-rate quartiles by ZCTA; 7 ZCTAs per group. Population-weighted complete-ZCTA estimates are used.",
+      "low_poverty_zctas": [
+        "43504",
+        "43566",
+        "43617",
+        "43560",
+        "43434",
+        "43542",
+        "43537"
+      ],
+      "high_poverty_zctas": [
+        "43609",
+        "43607",
+        "43610",
+        "43605",
+        "43620",
+        "43608",
+        "43604"
+      ],
+      "population_weighted_facility_opportunities_within_5km": {
+        "lowest_poverty_quartile": 0.0,
+        "highest_poverty_quartile": 11.064154182591102,
+        "high_minus_low": 11.064154182591102
+      },
+      "interpretation": "Ecological comparison of area-level poverty and driving-network opportunity. This does not identify individual socioeconomic status or establish causal inequity."
+    },
+    "accessibility_gini_interpretation": "Population-weighted Gini across area-level counts of facility records within 5 km. It is not a person-level or capacity-adjusted healthcare-access inequality measure."
+  },
+  "area_level_health_equity_relationships": {
+    "diabetes_and_poverty": {
+      "status": "estimated_exploratory",
+      "x_indicator": "diabetes_pct",
+      "y_indicator": "poverty_rate_pct",
+      "n": 26,
+      "spearman_rho": 0.8717510769727245,
+      "two_sided_p_value": 6.689665546333567e-09,
+      "interpretation": "Descriptive ecological association; no causal or individual-level interpretation."
+    },
+    "diabetes_and_network_opportunities": {
+      "status": "estimated_exploratory",
+      "x_indicator": "diabetes_pct",
+      "y_indicator": "network_facility_opportunities_5km",
+      "n": 26,
+      "spearman_rho": 0.7831354717984499,
+      "two_sided_p_value": 2.2487886022657273e-06,
+      "interpretation": "Descriptive ecological association; no causal or individual-level interpretation."
+    },
+    "food_insecurity_and_poverty": {
+      "status": "estimated_exploratory",
+      "x_indicator": "foodinsecu_pct",
+      "y_indicator": "poverty_rate_pct",
+      "n": 26,
+      "spearman_rho": 0.9534884278540429,
+      "two_sided_p_value": 5.330940489857969e-14,
+      "interpretation": "Descriptive ecological association; no causal or individual-level interpretation."
+    }
+  },
+  "spatial_regression": {
+    "status": "exploratory_ecological_cross_section",
+    "outcome": "diabetes_pct",
+    "predictors_standardized": [
+      "poverty_rate_pct",
+      "network_facility_opportunities_5km"
+    ],
+    "sample_size": 26,
+    "ols": {
+      "terms": [
+        {
+          "term": "CONSTANT",
+          "estimate": 14.450000000000001,
+          "standard_error": 0.2731166176565718,
+          "z_or_t_statistic": null,
+          "p_value": null
+        },
+        {
+          "term": "poverty_rate_pct (1 SD)",
+          "estimate": 3.14608967757235,
+          "standard_error": 0.5425603509782068,
+          "z_or_t_statistic": null,
+          "p_value": null
+        },
+        {
+          "term": "facility_opportunities_5km (1 SD)",
+          "estimate": 0.6337822170713084,
+          "standard_error": 0.5425603509782068,
+          "z_or_t_statistic": null,
+          "p_value": null
+        }
+      ],
+      "r_squared_or_pseudo_r_squared": 0.8890345989765307,
+      "n": 26
+    },
+    "ols_residual_moran_i": -0.00850852648750278,
+    "spatial_lag": {
+      "terms": [
+        {
+          "term": "CONSTANT",
+          "estimate": 11.256516174605213,
+          "standard_error": 1.9826381185720914,
+          "z_or_t_statistic": 5.67754451463499,
+          "p_value": 1.3664197508827808e-08
+        },
+        {
+          "term": "poverty_rate_pct (1 SD)",
+          "estimate": 2.487051593603947,
+          "standard_error": 0.6450549531054877,
+          "z_or_t_statistic": 3.8555654547423224,
+          "p_value": 0.00011546243064092525
+        },
+        {
+          "term": "facility_opportunities_5km (1 SD)",
+          "estimate": 0.772552295549517,
+          "standard_error": 0.49854833631111106,
+          "z_or_t_statistic": 1.5496035976487907,
+          "p_value": 0.12123668893696704
+        },
+        {
+          "term": "W_diabetes_pct",
+          "estimate": 0.2206072459384317,
+          "standard_error": 0.13449003295742334,
+          "z_or_t_statistic": 1.6403241272776787,
+          "p_value": 0.1009377916046601
+        }
+      ],
+      "r_squared_or_pseudo_r_squared": 0.899481013327746,
+      "n": 26
+    },
+    "spatial_error": {
+      "terms": [
+        {
+          "term": "CONSTANT",
+          "estimate": 14.448273593188679,
+          "standard_error": 0.25161795789691155,
+          "z_or_t_statistic": 57.4214722746783,
+          "p_value": 0.0
+        },
+        {
+          "term": "poverty_rate_pct (1 SD)",
+          "estimate": 3.1422298865747957,
+          "standard_error": 0.5083044715476059,
+          "z_or_t_statistic": 6.181786827504833,
+          "p_value": 6.338007475186079e-10
+        },
+        {
+          "term": "facility_opportunities_5km (1 SD)",
+          "estimate": 0.6442602639181383,
+          "standard_error": 0.5115099590559781,
+          "z_or_t_statistic": 1.2595263347504686,
+          "p_value": 0.20784028433992385
+        },
+        {
+          "term": "lambda",
+          "estimate": -0.02075745361115061,
+          "standard_error": 0.24962254347891705,
+          "z_or_t_statistic": -0.08315536458310213,
+          "p_value": 0.9337280036660397
+        }
+      ],
+      "r_squared_or_pseudo_r_squared": 0.8890331083461614,
+      "n": 26
+    },
+    "interpretation": "Exploratory area-level association only. The cross-sectional 26-ZCTA study is small, ecological, and non-causal; estimates are not individual health risks or policy effects."
+  },
+  "zcta_results": {
+    "43412": {
+      "diabetes_pct": {
+        "local_moran_i": 0.16931601925444953,
+        "local_moran_z_score": 0.4135724067051595,
+        "permutation_p": 0.4490000009536743,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.605682569545556,
+        "gi_star_permutation_p": 0.4490000009536743,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": -0.015179799652556024,
+        "local_moran_z_score": -0.25240600776156924,
+        "permutation_p": 0.4819999933242798,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.15275834912377753,
+        "gi_star_permutation_p": 0.3919999897480011,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.1482614026666543,
+        "local_moran_z_score": 0.2548952485405549,
+        "permutation_p": 0.48500001430511475,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.6349763396214437,
+        "gi_star_permutation_p": 0.4020000100135803,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.45369533649576055,
+        "local_moran_z_score": 0.6349111978207143,
+        "permutation_p": 0.3529999852180481,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9945297961215762,
+        "gi_star_permutation_p": 0.3199999928474426,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 8.517887563884157,
+      "median_household_income_usd": {
+        "local_moran_i": 0.2989257058346679,
+        "local_moran_z_score": 0.34655481373322555,
+        "permutation_p": 0.3569999933242798,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.9360545058460501,
+        "gi_star_permutation_p": 0.3569999933242798,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.3118954528034816,
+        "local_moran_z_score": 0.39737342318793684,
+        "permutation_p": 0.38999998569488525,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8905325530774221,
+        "gi_star_permutation_p": 0.3569999933242798,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.969693421132795,
+        "local_moran_z_score": 0.8653457995503672,
+        "permutation_p": 0.25600001215934753,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.4723085501181763,
+        "gi_star_permutation_p": 0.22300000488758087,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 4109
+    },
+    "43434": {
+      "diabetes_pct": {
+        "local_moran_i": 0.39507071159371576,
+        "local_moran_z_score": 0.44262891382895087,
+        "permutation_p": 0.4819999933242798,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.009470949242594,
+        "gi_star_permutation_p": 0.40700000524520874,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.36349466195039454,
+        "local_moran_z_score": 0.3224654814492888,
+        "permutation_p": 0.3499999940395355,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2049669777897962,
+        "gi_star_permutation_p": 0.3499999940395355,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.14353593963345368,
+        "local_moran_z_score": -0.20511002840519296,
+        "permutation_p": 0.4440000057220459,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.27160837648547015,
+        "gi_star_permutation_p": 0.4440000057220459,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.39278615190596833,
+        "local_moran_z_score": 0.6291773317682856,
+        "permutation_p": 0.3199999928474426,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9225359918547706,
+        "gi_star_permutation_p": 0.3199999928474426,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 5.660377358490566,
+      "median_household_income_usd": {
+        "local_moran_i": -0.010570277432745091,
+        "local_moran_z_score": -0.298287854930589,
+        "permutation_p": 0.39899998903274536,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.20517923598359405,
+        "gi_star_permutation_p": 0.39899998903274536,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": -0.46034081010749744,
+        "local_moran_z_score": -0.3188765112972588,
+        "permutation_p": 0.4320000112056732,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.6358714469403799,
+        "gi_star_permutation_p": 0.39899998903274536,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.658112735081231,
+        "local_moran_z_score": 0.8361348037020443,
+        "permutation_p": 0.26499998569488525,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1942790235605916,
+        "gi_star_permutation_p": 0.26499998569488525,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 106
+    },
+    "43504": {
+      "diabetes_pct": {
+        "local_moran_i": 0.5772914412229311,
+        "local_moran_z_score": 0.9776229429978736,
+        "permutation_p": 0.03799999877810478,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.1563030873142435,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.26215924264819634,
+        "local_moran_z_score": 0.963705434363878,
+        "permutation_p": 0.1379999965429306,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9233900208228325,
+        "gi_star_permutation_p": 0.10100000351667404,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.6757598668911701,
+        "local_moran_z_score": 1.0719787716159568,
+        "permutation_p": 0.17000000178813934,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2552711453788041,
+        "gi_star_permutation_p": 0.08299999684095383,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.8454237915329644,
+        "local_moran_z_score": 0.9713219710655847,
+        "permutation_p": 0.11500000208616257,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.3544988174556034,
+        "gi_star_permutation_p": 0.07800000160932541,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 0.8287292817679558,
+      "median_household_income_usd": {
+        "local_moran_i": 0.4443553090749494,
+        "local_moran_z_score": 0.9326321902446837,
+        "permutation_p": 0.20499999821186066,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.0438521879533817,
+        "gi_star_permutation_p": 0.20499999821186066,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.5615674918481148,
+        "local_moran_z_score": 0.6717782053331006,
+        "permutation_p": 0.3089999854564667,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1137703270974764,
+        "gi_star_permutation_p": 0.2720000147819519,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.8402222382138427,
+        "local_moran_z_score": 0.7809401554686926,
+        "permutation_p": 0.33500000834465027,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.379013844322466,
+        "gi_star_permutation_p": 0.2980000078678131,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 1086
+    },
+    "43528": {
+      "diabetes_pct": {
+        "local_moran_i": 0.2533987586601488,
+        "local_moran_z_score": 1.6905268834141767,
+        "permutation_p": 0.023000000044703484,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.7992554613226077,
+        "gi_star_permutation_p": 0.02199999988079071,
+        "gi_star_cluster": "cold_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.13567242841669955,
+        "local_moran_z_score": 1.5842918454726826,
+        "permutation_p": 0.035999998450279236,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.6395347043915638,
+        "gi_star_permutation_p": 0.035999998450279236,
+        "gi_star_cluster": "cold_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.6002320451057899,
+        "local_moran_z_score": 1.9686708633306043,
+        "permutation_p": 0.01899999938905239,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.2006439027252203,
+        "gi_star_permutation_p": 0.019999999552965164,
+        "gi_star_cluster": "cold_spot"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.4665304290188361,
+        "local_moran_z_score": 1.8860283401998883,
+        "permutation_p": 0.014000000432133675,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.072913539759398,
+        "gi_star_permutation_p": 0.014000000432133675,
+        "gi_star_cluster": "cold_spot"
+      },
+      "poverty_rate_pct": 9.87857709439258,
+      "median_household_income_usd": {
+        "local_moran_i": 0.64135690062788,
+        "local_moran_z_score": 2.634655071524029,
+        "permutation_p": 0.004000000189989805,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.809444543938055,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "hot_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.3716658437565846,
+        "local_moran_z_score": 1.718706465494407,
+        "permutation_p": 0.014000000432133675,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.8832195425949063,
+        "gi_star_permutation_p": 0.014000000432133675,
+        "gi_star_cluster": "cold_spot"
+      },
+      "network_facility_opportunities_5km": 1.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.10070071012280969,
+        "local_moran_z_score": 0.6326836961029942,
+        "permutation_p": 0.28200000524520874,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.7709746925258929,
+        "gi_star_permutation_p": 0.28200000524520874,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 16702
+    },
+    "43537": {
+      "diabetes_pct": {
+        "local_moran_i": 0.31981914748062745,
+        "local_moran_z_score": 1.1771377068556,
+        "permutation_p": 0.11699999868869781,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.404580069806681,
+        "gi_star_permutation_p": 0.11900000274181366,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.21636648714820064,
+        "local_moran_z_score": 0.960902703544961,
+        "permutation_p": 0.17800000309944153,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1521444404651355,
+        "gi_star_permutation_p": 0.17399999499320984,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.3074970714564634,
+        "local_moran_z_score": 1.354748582307141,
+        "permutation_p": 0.08299999684095383,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.5367365649832183,
+        "gi_star_permutation_p": 0.08500000089406967,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.4775100302691613,
+        "local_moran_z_score": 1.4752593172834658,
+        "permutation_p": 0.05999999865889549,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.739005754700999,
+        "gi_star_permutation_p": 0.05999999865889549,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 6.567606702061642,
+      "median_household_income_usd": {
+        "local_moran_i": 0.3013664634405859,
+        "local_moran_z_score": 1.7504534035463852,
+        "permutation_p": 0.035999998450279236,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 1.8822114345956353,
+        "gi_star_permutation_p": 0.035999998450279236,
+        "gi_star_cluster": "hot_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.4150567926792756,
+        "local_moran_z_score": 1.3616451375910006,
+        "permutation_p": 0.06400000303983688,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.6127395783344565,
+        "gi_star_permutation_p": 0.06400000303983688,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.14848986196080585,
+        "local_moran_z_score": 0.6977058239714038,
+        "permutation_p": 0.2639999985694885,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8866610395840168,
+        "gi_star_permutation_p": 0.2639999985694885,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 29639
+    },
+    "43542": {
+      "diabetes_pct": {
+        "local_moran_i": 0.6061326915183401,
+        "local_moran_z_score": 1.5459291001086621,
+        "permutation_p": 0.03200000151991844,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.8304131417765634,
+        "gi_star_permutation_p": 0.032999999821186066,
+        "gi_star_cluster": "cold_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.521938469292706,
+        "local_moran_z_score": 1.3045521459366256,
+        "permutation_p": 0.09200000017881393,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.6109142125264655,
+        "gi_star_permutation_p": 0.08900000154972076,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.29448339497161047,
+        "local_moran_z_score": 1.2690246766609912,
+        "permutation_p": 0.08500000089406967,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.4281793093653892,
+        "gi_star_permutation_p": 0.09799999743700027,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.7351089570898119,
+        "local_moran_z_score": 1.801181590191384,
+        "permutation_p": 0.008999999612569809,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.0846731148944135,
+        "gi_star_permutation_p": 0.008999999612569809,
+        "gi_star_cluster": "cold_spot"
+      },
+      "poverty_rate_pct": 6.163293154423471,
+      "median_household_income_usd": {
+        "local_moran_i": 1.9174635634054809,
+        "local_moran_z_score": 2.0629427821088346,
+        "permutation_p": 0.01899999938905239,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.770715596095793,
+        "gi_star_permutation_p": 0.01899999938905239,
+        "gi_star_cluster": "hot_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.6713796663014379,
+        "local_moran_z_score": 1.5855616053413788,
+        "permutation_p": 0.013000000268220901,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.894725013592885,
+        "gi_star_permutation_p": 0.013000000268220901,
+        "gi_star_cluster": "cold_spot"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.8558540907290606,
+        "local_moran_z_score": 1.8536721179368614,
+        "permutation_p": 0.020999999716877937,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.1783493657071116,
+        "gi_star_permutation_p": 0.020999999716877937,
+        "gi_star_cluster": "cold_spot"
+      },
+      "population_estimate_complete_zcta": 4485
+    },
+    "43547": {
+      "diabetes_pct": {
+        "local_moran_i": 0.6146062664029752,
+        "local_moran_z_score": 0.8422604491354133,
+        "permutation_p": 0.21799999475479126,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1563030873142435,
+        "gi_star_permutation_p": 0.21799999475479126,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.698534697082502,
+        "local_moran_z_score": 0.7887752877485873,
+        "permutation_p": 0.3009999990463257,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.234606657470529,
+        "gi_star_permutation_p": 0.26100000739097595,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.0788717086528211,
+        "local_moran_z_score": -0.07451781249693325,
+        "permutation_p": 0.45399999618530273,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.4624683167185073,
+        "gi_star_permutation_p": 0.45399999618530273,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.4752558383923487,
+        "local_moran_z_score": 0.883933274848224,
+        "permutation_p": 0.11500000208616257,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.0485251493216803,
+        "gi_star_permutation_p": 0.11500000208616257,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 18.83116883116883,
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.7401082642845314,
+        "local_moran_z_score": 0.8135940128214114,
+        "permutation_p": 0.20000000298023224,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2706910446463096,
+        "gi_star_permutation_p": 0.1599999964237213,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.5234712561287245,
+        "local_moran_z_score": 1.2622060965420958,
+        "permutation_p": 0.04100000113248825,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.8170035285672497,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "population_estimate_complete_zcta": 616
+    },
+    "43560": {
+      "diabetes_pct": {
+        "local_moran_i": 0.4298978817617571,
+        "local_moran_z_score": 1.1478076925903329,
+        "permutation_p": 0.12600000202655792,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.4742286683094918,
+        "gi_star_permutation_p": 0.125,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.2860755244336466,
+        "local_moran_z_score": 0.7940769481603057,
+        "permutation_p": 0.2290000021457672,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1333986610833475,
+        "gi_star_permutation_p": 0.23000000417232513,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.6477602548765556,
+        "local_moran_z_score": 1.5570488162043534,
+        "permutation_p": 0.05700000002980232,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.8988678401152304,
+        "gi_star_permutation_p": 0.05700000002980232,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.6082971184216603,
+        "local_moran_z_score": 1.6222163891383174,
+        "permutation_p": 0.03700000047683716,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.9249316804721528,
+        "gi_star_permutation_p": 0.03500000014901161,
+        "gi_star_cluster": "cold_spot"
+      },
+      "poverty_rate_pct": 5.271023381798935,
+      "median_household_income_usd": {
+        "local_moran_i": 0.4311515180306734,
+        "local_moran_z_score": 1.1964104790841879,
+        "permutation_p": 0.11900000274181366,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.509856542607488,
+        "gi_star_permutation_p": 0.11900000274181366,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.363983654685784,
+        "local_moran_z_score": 1.3911836803632545,
+        "permutation_p": 0.06400000303983688,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.602838568458231,
+        "gi_star_permutation_p": 0.06400000303983688,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.08562318378234267,
+        "local_moran_z_score": 0.34817301674236756,
+        "permutation_p": 0.38600000739097595,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.6140818618101959,
+        "gi_star_permutation_p": 0.38600000739097595,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 32950
+    },
+    "43566": {
+      "diabetes_pct": {
+        "local_moran_i": 0.7424095426446259,
+        "local_moran_z_score": 1.475686007914064,
+        "permutation_p": 0.024000000208616257,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.8028602331925334,
+        "gi_star_permutation_p": 0.02199999988079071,
+        "gi_star_cluster": "cold_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.5994761277677031,
+        "local_moran_z_score": 1.3669244928515019,
+        "permutation_p": 0.061000000685453415,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.6485120574182337,
+        "gi_star_permutation_p": 0.05999999865889549,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.3687664303106133,
+        "local_moran_z_score": 0.7583199542089365,
+        "permutation_p": 0.24400000274181366,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.1493613240708247,
+        "gi_star_permutation_p": 0.2409999966621399,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.8510311577208631,
+        "local_moran_z_score": 1.6121452354831696,
+        "permutation_p": 0.009999999776482582,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.9475563993933869,
+        "gi_star_permutation_p": 0.009999999776482582,
+        "gi_star_cluster": "cold_spot"
+      },
+      "poverty_rate_pct": 3.2878714076960547,
+      "median_household_income_usd": {
+        "local_moran_i": 1.3621796050674184,
+        "local_moran_z_score": 2.3995131965782623,
+        "permutation_p": 0.014000000432133675,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.6994964930339362,
+        "gi_star_permutation_p": 0.014000000432133675,
+        "gi_star_cluster": "hot_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.6513117203936388,
+        "local_moran_z_score": 1.5238357601432948,
+        "permutation_p": 0.008999999612569809,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.7824953006649435,
+        "gi_star_permutation_p": 0.007000000216066837,
+        "gi_star_cluster": "cold_spot"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.1070259637892925,
+        "local_moran_z_score": 1.7528288621661343,
+        "permutation_p": 0.02500000037252903,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.161430201997931,
+        "gi_star_permutation_p": 0.02500000037252903,
+        "gi_star_cluster": "cold_spot"
+      },
+      "population_estimate_complete_zcta": 8350
+    },
+    "43571": {
+      "diabetes_pct": {
+        "local_moran_i": 0.7048874128802484,
+        "local_moran_z_score": 1.5508134835756882,
+        "permutation_p": 0.01600000075995922,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.829970913390917,
+        "gi_star_permutation_p": 0.014999999664723873,
+        "gi_star_cluster": "cold_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.6675944890345545,
+        "local_moran_z_score": 1.5867319814006662,
+        "permutation_p": 0.02500000037252903,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.8345800679848452,
+        "gi_star_permutation_p": 0.023000000044703484,
+        "gi_star_cluster": "cold_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.025399363803450977,
+        "local_moran_z_score": 0.41991940056998217,
+        "permutation_p": 0.367000013589859,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.44456428572550855,
+        "gi_star_permutation_p": 0.3490000069141388,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.7151202556515457,
+        "local_moran_z_score": 1.4843494533316604,
+        "permutation_p": 0.029999999329447746,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.792474466995069,
+        "gi_star_permutation_p": 0.028999999165534973,
+        "gi_star_cluster": "cold_spot"
+      },
+      "poverty_rate_pct": 8.646883430356382,
+      "median_household_income_usd": {
+        "local_moran_i": 1.4847743223084668,
+        "local_moran_z_score": 2.6770400461077,
+        "permutation_p": 0.00800000037997961,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.78789395054513,
+        "gi_star_permutation_p": 0.00800000037997961,
+        "gi_star_cluster": "hot_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.6999419934438524,
+        "local_moran_z_score": 1.616331915678039,
+        "permutation_p": 0.0010000000474974513,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -1.871975435783813,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.4055318968879267,
+        "local_moran_z_score": 2.1645886682285327,
+        "permutation_p": 0.0010000000474974513,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.544672164528767,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "population_estimate_complete_zcta": 7166
+    },
+    "43604": {
+      "diabetes_pct": {
+        "local_moran_i": 2.154464718832792,
+        "local_moran_z_score": 3.538107191261523,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.8977623124543617,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 1.752778620700114,
+        "local_moran_z_score": 3.1531358818128243,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.5249188593277663,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.6421344667812366,
+        "local_moran_z_score": 1.7623166546582079,
+        "permutation_p": 0.03400000184774399,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.0759962391561624,
+        "gi_star_permutation_p": 0.032999999821186066,
+        "gi_star_cluster": "hot_spot"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 2.4388716480367316,
+        "local_moran_z_score": 3.7237573286155228,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 4.070248842766331,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 55.972806733570735,
+      "median_household_income_usd": {
+        "local_moran_i": 1.3509007580247328,
+        "local_moran_z_score": 2.7777567302795343,
+        "permutation_p": 0.0010000000474974513,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -3.1396682442174804,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 2.3976300552617715,
+        "local_moran_z_score": 3.08839326506597,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.3906154513362345,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 21.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.6834691609814032,
+        "local_moran_z_score": 2.7639844041030295,
+        "permutation_p": 0.006000000052154064,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.184624970171882,
+        "gi_star_permutation_p": 0.006000000052154064,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 9708
+    },
+    "43605": {
+      "diabetes_pct": {
+        "local_moran_i": 0.46666853240792566,
+        "local_moran_z_score": 1.2074257667739936,
+        "permutation_p": 0.12300000339746475,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.5077640455989998,
+        "gi_star_permutation_p": 0.12300000339746475,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.26359397003751844,
+        "local_moran_z_score": 1.021117494379043,
+        "permutation_p": 0.16699999570846558,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.2147372243740213,
+        "gi_star_permutation_p": 0.1679999977350235,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 1.9243049216941002,
+        "local_moran_z_score": 2.1442960271958813,
+        "permutation_p": 0.017000000923871994,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.798040262918299,
+        "gi_star_permutation_p": 0.017000000923871994,
+        "gi_star_cluster": "hot_spot"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.7379151959568643,
+        "local_moran_z_score": 1.4455748935115154,
+        "permutation_p": 0.08799999952316284,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.8419136951387092,
+        "gi_star_permutation_p": 0.08799999952316284,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 36.78293456327472,
+      "median_household_income_usd": {
+        "local_moran_i": 0.5487042010098439,
+        "local_moran_z_score": 1.286639805909557,
+        "permutation_p": 0.09000000357627869,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.621867346542111,
+        "gi_star_permutation_p": 0.09000000357627869,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.4153060142556016,
+        "local_moran_z_score": 1.7034321131169585,
+        "permutation_p": 0.061000000685453415,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.8547197085256077,
+        "gi_star_permutation_p": 0.061000000685453415,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 13.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.4290226993655948,
+        "local_moran_z_score": 0.9308851048920996,
+        "permutation_p": 0.16899999976158142,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.3277365254832967,
+        "gi_star_permutation_p": 0.16899999976158142,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 24432
+    },
+    "43606": {
+      "diabetes_pct": {
+        "local_moran_i": -0.3709493424594734,
+        "local_moran_z_score": -1.4617545488677606,
+        "permutation_p": 0.07400000095367432,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.2504102230099927,
+        "gi_star_permutation_p": 0.0729999989271164,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": -0.5488404647030606,
+        "local_moran_z_score": -1.5052954931387172,
+        "permutation_p": 0.06800000369548798,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.1873426378625844,
+        "gi_star_permutation_p": 0.06800000369548798,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.03268297223808275,
+        "local_moran_z_score": -0.18371975416741304,
+        "permutation_p": 0.42800000309944153,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.06145380958193678,
+        "gi_star_permutation_p": 0.4350000023841858,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.04812043300759462,
+        "local_moran_z_score": 1.2875040552508434,
+        "permutation_p": 0.10300000011920929,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.3367617133703527,
+        "gi_star_permutation_p": 0.10300000011920929,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 15.353434141009291,
+      "median_household_income_usd": {
+        "local_moran_i": 0.18904400943642094,
+        "local_moran_z_score": 1.933056163169902,
+        "permutation_p": 0.01600000075995922,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.048149766318649,
+        "gi_star_permutation_p": 0.01600000075995922,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.03369014463380048,
+        "local_moran_z_score": 0.9028171363492157,
+        "permutation_p": 0.1940000057220459,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.9474452333251963,
+        "gi_star_permutation_p": 0.1940000057220459,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 2.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.47480851797825707,
+        "local_moran_z_score": 2.2858605918406,
+        "permutation_p": 0.013000000268220901,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.4868636285572006,
+        "gi_star_permutation_p": 0.013000000268220901,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 24630
+    },
+    "43607": {
+      "diabetes_pct": {
+        "local_moran_i": 0.7585793002226453,
+        "local_moran_z_score": 1.8329199024095233,
+        "permutation_p": 0.03799999877810478,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.1591065535871303,
+        "gi_star_permutation_p": 0.03799999877810478,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.5789657640455983,
+        "local_moran_z_score": 1.4884497753940726,
+        "permutation_p": 0.07500000298023224,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.8096887018569994,
+        "gi_star_permutation_p": 0.07500000298023224,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.48622403171531736,
+        "local_moran_z_score": -0.9789005311801238,
+        "permutation_p": 0.1599999964237213,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.5455182670257654,
+        "gi_star_permutation_p": 0.16200000047683716,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.9077907891006862,
+        "local_moran_z_score": 2.2850408594631197,
+        "permutation_p": 0.014999999664723873,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.579029011167844,
+        "gi_star_permutation_p": 0.014999999664723873,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 31.534061893575732,
+      "median_household_income_usd": {
+        "local_moran_i": 0.7943968788628208,
+        "local_moran_z_score": 2.1485538335591645,
+        "permutation_p": 0.009999999776482582,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.4313866136841416,
+        "gi_star_permutation_p": 0.009999999776482582,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.8176341755592943,
+        "local_moran_z_score": 2.750263968382063,
+        "permutation_p": 0.00800000037997961,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.9556721631924767,
+        "gi_star_permutation_p": 0.00800000037997961,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 4.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.068235069877964,
+        "local_moran_z_score": 3.14067557008323,
+        "permutation_p": 0.004000000189989805,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.3659680959715272,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 19969
+    },
+    "43608": {
+      "diabetes_pct": {
+        "local_moran_i": 2.5447777902160533,
+        "local_moran_z_score": 3.163621085724376,
+        "permutation_p": 0.004000000189989805,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.6101190223956854,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 2.4637484215599534,
+        "local_moran_z_score": 3.133175419137309,
+        "permutation_p": 0.004000000189989805,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.581164853435745,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "hot_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.05272000139276792,
+        "local_moran_z_score": 0.8316461831303575,
+        "permutation_p": 0.19300000369548798,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.8774719358967576,
+        "gi_star_permutation_p": 0.19699999690055847,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 2.3587236258370825,
+        "local_moran_z_score": 2.9595500717946392,
+        "permutation_p": 0.004999999888241291,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.432770507055796,
+        "gi_star_permutation_p": 0.004999999888241291,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 46.07733986491502,
+      "median_household_income_usd": {
+        "local_moran_i": 1.099937715093605,
+        "local_moran_z_score": 2.3948372246605723,
+        "permutation_p": 0.004999999888241291,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.7341957598639044,
+        "gi_star_permutation_p": 0.004999999888241291,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.866758322341441,
+        "local_moran_z_score": 2.518393877981106,
+        "permutation_p": 0.012000000104308128,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.7647330925754288,
+        "gi_star_permutation_p": 0.012000000104308128,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 12.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.0450906505585809,
+        "local_moran_z_score": 2.22363023803896,
+        "permutation_p": 0.014999999664723873,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.5750439404632703,
+        "gi_star_permutation_p": 0.014999999664723873,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 14158
+    },
+    "43609": {
+      "diabetes_pct": {
+        "local_moran_i": 0.40439941788872724,
+        "local_moran_z_score": 1.7640497989850668,
+        "permutation_p": 0.0430000014603138,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 1.9385526583282273,
+        "gi_star_permutation_p": 0.0430000014603138,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.17991193556912857,
+        "local_moran_z_score": 1.5496574561378742,
+        "permutation_p": 0.07000000029802322,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.6316037977300375,
+        "gi_star_permutation_p": 0.07000000029802322,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.47429845527100284,
+        "local_moran_z_score": 1.0134936316584013,
+        "permutation_p": 0.14900000393390656,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.4508464548557578,
+        "gi_star_permutation_p": 0.14900000393390656,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.7714055355434589,
+        "local_moran_z_score": 1.9169322487623612,
+        "permutation_p": 0.03099999949336052,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.229943599515881,
+        "gi_star_permutation_p": 0.03099999949336052,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 29.823784209490057,
+      "median_household_income_usd": {
+        "local_moran_i": 0.6438193899133352,
+        "local_moran_z_score": 2.030605299717581,
+        "permutation_p": 0.012000000104308128,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.2757080245026393,
+        "gi_star_permutation_p": 0.012000000104308128,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.4702978989847061,
+        "local_moran_z_score": 1.986674254258231,
+        "permutation_p": 0.03099999949336052,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.1625519065375913,
+        "gi_star_permutation_p": 0.03099999949336052,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 8.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.9184614081464744,
+        "local_moran_z_score": 2.5247550139217325,
+        "permutation_p": 0.010999999940395355,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.785339436054379,
+        "gi_star_permutation_p": 0.010999999940395355,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 20495
+    },
+    "43610": {
+      "diabetes_pct": {
+        "local_moran_i": 1.3386693533340805,
+        "local_moran_z_score": 2.0273377895935005,
+        "permutation_p": 0.032999999821186066,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.5005304953761183,
+        "gi_star_permutation_p": 0.03400000184774399,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 1.3605054386244755,
+        "local_moran_z_score": 1.8298831801033817,
+        "permutation_p": 0.05700000002980232,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 2.3971020100274183,
+        "gi_star_permutation_p": 0.05700000002980232,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.7949876516189673,
+        "local_moran_z_score": -0.8527440802990769,
+        "permutation_p": 0.17499999701976776,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.05583672365025353,
+        "gi_star_permutation_p": 0.18000000715255737,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 1.1597020984580053,
+        "local_moran_z_score": 2.3405828354688083,
+        "permutation_p": 0.017999999225139618,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.6613047443398354,
+        "gi_star_permutation_p": 0.017999999225139618,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 33.019335647000496,
+      "median_household_income_usd": {
+        "local_moran_i": 0.7761992407459319,
+        "local_moran_z_score": 1.877522505047365,
+        "permutation_p": 0.017000000923871994,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.165545996387295,
+        "gi_star_permutation_p": 0.017000000923871994,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.1916602060145709,
+        "local_moran_z_score": 1.4497858260702794,
+        "permutation_p": 0.0820000022649765,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.516221532829294,
+        "gi_star_permutation_p": 0.0820000022649765,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 14.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.0564060425349984,
+        "local_moran_z_score": 1.9302312912903392,
+        "permutation_p": 0.039000000804662704,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.3198858684578303,
+        "gi_star_permutation_p": 0.039000000804662704,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 4057
+    },
+    "43611": {
+      "diabetes_pct": {
+        "local_moran_i": 0.2011113598766124,
+        "local_moran_z_score": 2.5659155509088425,
+        "permutation_p": 0.010999999940395355,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.550168817864975,
+        "gi_star_permutation_p": 0.010999999940395355,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.21097690252049545,
+        "local_moran_z_score": 2.206439378683556,
+        "permutation_p": 0.020999999716877937,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.2167412800124944,
+        "gi_star_permutation_p": 0.020999999716877937,
+        "gi_star_cluster": "hot_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 1.4287344215162752,
+        "local_moran_z_score": 2.7822292356900786,
+        "permutation_p": 0.003000000026077032,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.0883912258996165,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "hot_spot"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.1376701586548446,
+        "local_moran_z_score": 2.997829716058708,
+        "permutation_p": 0.003000000026077032,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 2.941195746294676,
+        "gi_star_permutation_p": 0.003000000026077032,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 18.921969045571796,
+      "median_household_income_usd": {
+        "local_moran_i": 0.3699270590392559,
+        "local_moran_z_score": 2.17839425396269,
+        "permutation_p": 0.004000000189989805,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.257204158227513,
+        "gi_star_permutation_p": 0.004000000189989805,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": -0.2987899584551267,
+        "local_moran_z_score": -2.2718934579465437,
+        "permutation_p": 0.027000000700354576,
+        "quadrant": 2,
+        "cluster": "low-high",
+        "gi_star_z_score": 2.085128424823462,
+        "gi_star_permutation_p": 0.027000000700354576,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": -0.41179447260864743,
+        "local_moran_z_score": -2.0881830219461848,
+        "permutation_p": 0.027000000700354576,
+        "quadrant": 2,
+        "cluster": "low-high",
+        "gi_star_z_score": 1.8490007991623258,
+        "gi_star_permutation_p": 0.027000000700354576,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 18863
+    },
+    "43612": {
+      "diabetes_pct": {
+        "local_moran_i": -0.06520765700212687,
+        "local_moran_z_score": -1.3579185494018218,
+        "permutation_p": 0.0949999988079071,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.3001071720524657,
+        "gi_star_permutation_p": 0.0949999988079071,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": -0.13032602956325381,
+        "local_moran_z_score": -1.2318014218215418,
+        "permutation_p": 0.11400000005960464,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.1254677544218261,
+        "gi_star_permutation_p": 0.11400000005960464,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.30872569184509313,
+        "local_moran_z_score": 0.6609937788159919,
+        "permutation_p": 0.23000000417232513,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.179247998506759,
+        "gi_star_permutation_p": 0.23999999463558197,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.1842534682706037,
+        "local_moran_z_score": 1.6607470621824725,
+        "permutation_p": 0.0560000017285347,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.7366707352250639,
+        "gi_star_permutation_p": 0.0560000017285347,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 19.475454415342778,
+      "median_household_income_usd": {
+        "local_moran_i": 0.33537495867696226,
+        "local_moran_z_score": 1.4606090689432507,
+        "permutation_p": 0.06700000166893005,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.6464684523695763,
+        "gi_star_permutation_p": 0.06700000166893005,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": -0.031095024475552034,
+        "local_moran_z_score": -0.38242493464822935,
+        "permutation_p": 0.3310000002384186,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.3101477439937153,
+        "gi_star_permutation_p": 0.3310000002384186,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": -0.05008890898064595,
+        "local_moran_z_score": -1.433157316730528,
+        "permutation_p": 0.061000000685453415,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.3857979085355785,
+        "gi_star_permutation_p": 0.061000000685453415,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 28231
+    },
+    "43613": {
+      "diabetes_pct": {
+        "local_moran_i": 0.15781061482393616,
+        "local_moran_z_score": 0.6632188575331525,
+        "permutation_p": 0.3109999895095825,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8268757460507121,
+        "gi_star_permutation_p": 0.3050000071525574,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.27493663367337434,
+        "local_moran_z_score": 0.838040041704637,
+        "permutation_p": 0.21899999678134918,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.0684176715340832,
+        "gi_star_permutation_p": 0.2160000056028366,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.7566440424761073,
+        "local_moran_z_score": 1.3505769287916765,
+        "permutation_p": 0.10899999737739563,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.740306533144971,
+        "gi_star_permutation_p": 0.11100000143051147,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.007651591474406477,
+        "local_moran_z_score": 0.0890232590926028,
+        "permutation_p": 0.4869999885559082,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.1663296329898451,
+        "gi_star_permutation_p": 0.4880000054836273,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 15.350906095551895,
+      "median_household_income_usd": {
+        "local_moran_i": 0.06970915315010177,
+        "local_moran_z_score": 0.5983846403350215,
+        "permutation_p": 0.2759999930858612,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.6611455507578666,
+        "gi_star_permutation_p": 0.2759999930858612,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.012773968531046304,
+        "local_moran_z_score": 0.19039833062417452,
+        "permutation_p": 0.48100000619888306,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.2366790279677393,
+        "gi_star_permutation_p": 0.48100000619888306,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 4.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.058080510159153546,
+        "local_moran_z_score": 0.2933879063198346,
+        "permutation_p": 0.37400001287460327,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.4556364845543589,
+        "gi_star_permutation_p": 0.37400001287460327,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 30597
+    },
+    "43614": {
+      "diabetes_pct": {
+        "local_moran_i": 0.006167311383923935,
+        "local_moran_z_score": 0.12924574784975715,
+        "permutation_p": 0.492000013589859,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.16266408119030307,
+        "gi_star_permutation_p": 0.49000000953674316,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": -0.004107446974107275,
+        "local_moran_z_score": -0.1895130997527268,
+        "permutation_p": 0.4869999885559082,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.15996797288532447,
+        "gi_star_permutation_p": 0.4869999885559082,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.03603165562815058,
+        "local_moran_z_score": -0.24773357921855738,
+        "permutation_p": 0.3970000147819519,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.11927334495074571,
+        "gi_star_permutation_p": 0.40299999713897705,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": -0.0027589242983257476,
+        "local_moran_z_score": 0.0009251362841831401,
+        "permutation_p": 0.4749999940395355,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.1264514218017062,
+        "gi_star_permutation_p": 0.4819999933242798,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 15.823574249878734,
+      "median_household_income_usd": {
+        "local_moran_i": 0.09121814626741492,
+        "local_moran_z_score": 0.44741763936061085,
+        "permutation_p": 0.3409999907016754,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.5999827078232218,
+        "gi_star_permutation_p": 0.3400000035762787,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.020833396017180757,
+        "local_moran_z_score": 0.3108463770997536,
+        "permutation_p": 0.41200000047683716,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.34838571295404186,
+        "gi_star_permutation_p": 0.41200000047683716,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 1.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": -0.014025845593151034,
+        "local_moran_z_score": -0.9483126595850164,
+        "permutation_p": 0.1860000044107437,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.8767617910798134,
+        "gi_star_permutation_p": 0.1860000044107437,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 29396
+    },
+    "43615": {
+      "diabetes_pct": {
+        "local_moran_i": 0.022855330422776935,
+        "local_moran_z_score": 0.9380750821452574,
+        "permutation_p": 0.17299999296665192,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9851851088098094,
+        "gi_star_permutation_p": 0.1720000058412552,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.01148741595328559,
+        "local_moran_z_score": 0.9421694154123677,
+        "permutation_p": 0.17100000381469727,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9784300482753029,
+        "gi_star_permutation_p": 0.17100000381469727,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.11059448812043562,
+        "local_moran_z_score": 1.341876075586156,
+        "permutation_p": 0.08799999952316284,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.4514740133418864,
+        "gi_star_permutation_p": 0.08900000154972076,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.039229588035449056,
+        "local_moran_z_score": 0.821195600659408,
+        "permutation_p": 0.20900000631809235,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8867286418985524,
+        "gi_star_permutation_p": 0.20900000631809235,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 14.447892040977147,
+      "median_household_income_usd": {
+        "local_moran_i": -0.04314440867831728,
+        "local_moran_z_score": -0.3913015777180594,
+        "permutation_p": 0.3370000123977661,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.31587385486589403,
+        "gi_star_permutation_p": 0.3370000123977661,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.0630999990464155,
+        "local_moran_z_score": 0.7278613920093484,
+        "permutation_p": 0.24400000274181366,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8287033774207088,
+        "gi_star_permutation_p": 0.24400000274181366,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 13.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.04754296414393917,
+        "local_moran_z_score": 0.33090071426983275,
+        "permutation_p": 0.3619999885559082,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.6511251898209234,
+        "gi_star_permutation_p": 0.3619999885559082,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 40813
+    },
+    "43616": {
+      "diabetes_pct": {
+        "local_moran_i": 0.07012077565083263,
+        "local_moran_z_score": 0.3273587753701925,
+        "permutation_p": 0.42899999022483826,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.5015475836701045,
+        "gi_star_permutation_p": 0.42100000381469727,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.06659966153869148,
+        "local_moran_z_score": 0.45721876534419686,
+        "permutation_p": 0.3930000066757202,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.5539943482028606,
+        "gi_star_permutation_p": 0.38999998569488525,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": -0.1844899525878546,
+        "local_moran_z_score": -1.3391602066831165,
+        "permutation_p": 0.10499999672174454,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.1412290505514544,
+        "gi_star_permutation_p": 0.1120000034570694,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.04086641872050173,
+        "local_moran_z_score": 0.16052281812075275,
+        "permutation_p": 0.4569999873638153,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.4454771113068186,
+        "gi_star_permutation_p": 0.45500001311302185,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 6.883823015912605,
+      "median_household_income_usd": {
+        "local_moran_i": -0.003970016407524829,
+        "local_moran_z_score": 0.001451343811560457,
+        "permutation_p": 0.4659999907016754,
+        "quadrant": 4,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.149493968326215,
+        "gi_star_permutation_p": 0.46700000762939453,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": -0.11372016855796634,
+        "local_moran_z_score": -0.5057830380540407,
+        "permutation_p": 0.2879999876022339,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.29564068437777,
+        "gi_star_permutation_p": 0.28999999165534973,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 0.24522842975976905,
+        "local_moran_z_score": 0.5852104403530946,
+        "permutation_p": 0.2980000078678131,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.9331555055819506,
+        "gi_star_permutation_p": 0.2980000078678131,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 20420
+    },
+    "43617": {
+      "diabetes_pct": {
+        "local_moran_i": 0.4231604827709158,
+        "local_moran_z_score": 0.9104734637930414,
+        "permutation_p": 0.20600000023841858,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2606466292248542,
+        "gi_star_permutation_p": 0.20399999618530273,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.34185938878245936,
+        "local_moran_z_score": 0.7889138588808836,
+        "permutation_p": 0.24400000274181366,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.123143556994856,
+        "gi_star_permutation_p": 0.2409999966621399,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 1.0923591749838988,
+        "local_moran_z_score": 1.4213570272677147,
+        "permutation_p": 0.052000001072883606,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.9951177700852027,
+        "gi_star_permutation_p": 0.052000001072883606,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.5825437855572262,
+        "local_moran_z_score": 1.103747628401832,
+        "permutation_p": 0.14000000059604645,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.4911724269069073,
+        "gi_star_permutation_p": 0.14000000059604645,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 4.351906158357771,
+      "median_household_income_usd": {
+        "local_moran_i": 0.6763883439662457,
+        "local_moran_z_score": 0.8774082713011653,
+        "permutation_p": 0.1809999942779541,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 1.5787402276955962,
+        "gi_star_permutation_p": 0.1809999942779541,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.418380650621185,
+        "local_moran_z_score": 0.9489673451018841,
+        "permutation_p": 0.15399999916553497,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2723709672102699,
+        "gi_star_permutation_p": 0.15399999916553497,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 0.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": -0.010363861767314107,
+        "local_moran_z_score": -0.0630008374217482,
+        "permutation_p": 0.47099998593330383,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.04905801847114405,
+        "gi_star_permutation_p": 0.47099998593330383,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 8586
+    },
+    "43620": {
+      "diabetes_pct": {
+        "local_moran_i": 2.387309227956268,
+        "local_moran_z_score": 3.341980746945004,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.749416219401305,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 2.2863412608979328,
+        "local_moran_z_score": 3.173802582984172,
+        "permutation_p": 0.003000000026077032,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.599910632817533,
+        "gi_star_permutation_p": 0.003000000026077032,
+        "gi_star_cluster": "hot_spot"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.05611487351925167,
+        "local_moran_z_score": 0.5818214760549622,
+        "permutation_p": 0.28600001335144043,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.6615859834142284,
+        "gi_star_permutation_p": 0.27900001406669617,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 2.02560824883397,
+        "local_moran_z_score": 3.426424684743777,
+        "permutation_p": 0.0020000000949949026,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.7818559187077594,
+        "gi_star_permutation_p": 0.0020000000949949026,
+        "gi_star_cluster": "hot_spot"
+      },
+      "poverty_rate_pct": 42.12756940029667,
+      "median_household_income_usd": {
+        "local_moran_i": 1.3137900358930217,
+        "local_moran_z_score": 2.4961359450890175,
+        "permutation_p": 0.0010000000474974513,
+        "quadrant": 3,
+        "cluster": "low-low",
+        "gi_star_z_score": -2.8760408923824516,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "cold_spot"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 2.085284284672128,
+        "local_moran_z_score": 2.913676043392479,
+        "permutation_p": 0.004999999888241291,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.3649767993106607,
+        "gi_star_permutation_p": 0.004999999888241291,
+        "gi_star_cluster": "hot_spot"
+      },
+      "network_facility_opportunities_5km": 18.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": 1.9394285755599654,
+        "local_moran_z_score": 3.0887929314443703,
+        "permutation_p": 0.0010000000474974513,
+        "quadrant": 1,
+        "cluster": "high-high",
+        "gi_star_z_score": 3.4847734977707083,
+        "gi_star_permutation_p": 0.0010000000474974513,
+        "gi_star_cluster": "hot_spot"
+      },
+      "population_estimate_complete_zcta": 5039
+    },
+    "43623": {
+      "diabetes_pct": {
+        "local_moran_i": 0.1452946005447963,
+        "local_moran_z_score": 1.164799610340687,
+        "permutation_p": 0.1340000033378601,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.2347532719102927,
+        "gi_star_permutation_p": 0.13099999725818634,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "high_blood_pressure_pct": {
+        "local_moran_i": 0.06875955005413523,
+        "local_moran_z_score": 1.3713071034641997,
+        "permutation_p": 0.0689999982714653,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -1.370433239173236,
+        "gi_star_permutation_p": 0.06700000166893005,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "depression_pct": {
+        "local_moran_i": 0.004868470467099291,
+        "local_moran_z_score": 0.06475381858502673,
+        "permutation_p": 0.4519999921321869,
+        "quadrant": 1,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.15262037797735106,
+        "gi_star_permutation_p": 0.45899999141693115,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "foodinsecu_pct": {
+        "local_moran_i": 0.15186747824179925,
+        "local_moran_z_score": 0.6610061650371315,
+        "permutation_p": 0.289000004529953,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.8474737584273653,
+        "gi_star_permutation_p": 0.289000004529953,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "poverty_rate_pct": 12.862103174603174,
+      "median_household_income_usd": {
+        "local_moran_i": -0.003347810199616968,
+        "local_moran_z_score": -0.0370944702598964,
+        "permutation_p": 0.46000000834465027,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.021500234679151572,
+        "gi_star_permutation_p": 0.46000000834465027,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "no_vehicle_household_rate_pct": {
+        "local_moran_i": 0.05982792793794305,
+        "local_moran_z_score": 0.5310868492918276,
+        "permutation_p": 0.34299999475479126,
+        "quadrant": 3,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": -0.6136465043919508,
+        "gi_star_permutation_p": 0.34299999475479126,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "network_facility_opportunities_5km": 2.0,
+      "network_hansen_count_potential_5km": {
+        "local_moran_i": -0.03835870425849125,
+        "local_moran_z_score": -0.7918224540045556,
+        "permutation_p": 0.21699999272823334,
+        "quadrant": 2,
+        "cluster": "not_significant_at_0.05",
+        "gi_star_z_score": 0.7255922997710086,
+        "gi_star_permutation_p": 0.21699999272823334,
+        "gi_star_cluster": "not_significant_at_0.05"
+      },
+      "population_estimate_complete_zcta": 20360
+    }
+  },
+  "limitations": [
+    "26 assigned ZCTAs are the analytical units; area-level associations cannot be interpreted as individual-level effects.",
+    "CDC PLACES estimates are modeled area-level prevalence, not individual diagnoses or observed service use.",
+    "Engine v3 accessibility is facility-record count and complete-ZCTA population weighting, not provider capacity or realized access.",
+    "The local study polygons are the existing approved research geometry; some differ from official Census boundaries.",
+    "Local Moran and Gi* p-values are unadjusted for multiple comparisons and should not be used as confirmatory findings.",
+    "Queen contiguity is a sensitivity-dependent spatial-weights choice; findings may change under alternate weights."
+  ],
+  "schema_version": 1,
+  "module_version": "1.0.0",
+  "run_id": "lucas-spatial-statistics-v1.0.0-fdca137c2a6f2a8f20fc",
+  "generated_utc": "2026-12-15T21:09:17.066220Z",
+  "study_area": {
+    "name": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "zcta_count": 26,
+    "population_estimate_sum_complete_zctas": 424963,
+    "population_interpretation": "Complete-ZCTA ACS sum, not Lucas County population."
+  },
+  "source_vintages": {
+    "geometry": "2020 Census ZCTAs represented by existing Lucas County research polygons",
+    "acs": "2023 ACS 5-year (2019-2023)",
+    "cdc_places": "2025 release, 2023 BRFSS modeled estimates",
+    "network_accessibility": "lucas-engine-v3.0.0-8442eab708d441ebbc11"
+  },
+  "method_settings": {
+    "permutations": 999,
+    "random_seed": 20261215,
+    "spatial_weights": "Queen contiguity with nearest-neighbor repair for islands",
+    "local_significance_alpha": 0.05,
+    "engine_v3_run_id": "lucas-engine-v3.0.0-8442eab708d441ebbc11"
+  },
+  "source_checksums": {
+    "phase2_study_geometry_and_indicators_sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+    "phase2_manifest_sha256": "f552972aa370039a43e23ebbf221b4b65b0f7f4e31c6e9e8eecdd2bd7dad450f",
+    "engine_v3_results_sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe",
+    "engine_v3_provenance_sha256": "7a1ade1c8659366304588891ec400eb3c63e9eea65aa8f8a56cbb56abdca444e",
+    "method_code_sha256": "cd7f5df800cd16bf6371701a05b4a7b97612b567f25b0510fdba2e3c0fed5c45",
+    "dependency_lock_sha256": "70f0a1bd8d2909dd307d29d8dbf1cec078bd329d26e0859a9df83273ddf81466"
+  }
+}

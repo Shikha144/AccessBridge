@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "run_id": "lucas-network-919dc870fa3d04eb6f6d",
+  "generated_utc": "2026-12-15T17:17:26.649214Z",
+  "study_area": {
+    "name": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "demand_location_count": 26
+  },
+  "source_provenance": {
+    "hrsa_facilities": {
+      "source_url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+      "source_filename": "Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+      "retrieved_started_utc": "2026-12-15T16:47:31.9612256Z",
+      "retrieved_completed_utc": "2026-12-15T16:47:33.0087208Z",
+      "bytes": 13187708,
+      "sha256": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+      "source_record_count": 18434,
+      "selected_record_count": 41,
+      "selected_unique_facility_ids": 41,
+      "selected_unique_coordinate_pairs": 28,
+      "duplicate_coordinate_groups": 2,
+      "excess_records_at_duplicate_coordinates": 13,
+      "coordinate_deduplication": "Do not deduplicate records by coordinates. Preserve all facility records and BPHC identifiers; 13 records are additional records within two shared-coordinate groups.",
+      "selected_location_type_counts": {
+        "Mobile": 14,
+        "Permanent": 17,
+        "Seasonal": 10
+      },
+      "vintage_label": "New prototype-only HRSA source downloaded 2026-12-15; not the 2026-11-11 source snapshot",
+      "classification": {
+        "site_status": "Active",
+        "health_center_type": "Federally Qualified Health Center (FQHC)",
+        "health_center_type_description": "Service Site",
+        "county_fips": "39095"
+      }
+    },
+    "population_demand": {
+      "dataset": "American Community Survey 2023 5-year Detailed Table B01003",
+      "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b01003.dat",
+      "source_filename": "acsdt5y2023-b01003.dat",
+      "retrieved_started_utc": "2026-12-15T16:55:48.7122609+00:00",
+      "retrieved_completed_utc": "2026-12-15T16:55:49.5991434+00:00",
+      "bytes": 18311997,
+      "sha256": "24ae3f523b4c54332ce0a71ba534569685a8a729056f975915d860d1eb943565",
+      "record_count": 616634,
+      "selected_zcta_count": 26,
+      "population_table": "B01003",
+      "population_estimate_field": "B01003_E001",
+      "population_margin_of_error_field": "B01003_M001",
+      "population_estimate_sum": 424963,
+      "demand_locations_filename": "demand_locations_acs_2023.json",
+      "demand_locations_sha256": "5d0f89bc9fb1cd0550c070389d297a59371773dd0dd83c2707b2e6d77b31da23",
+      "coordinate_source": {
+        "path": "frontend/public/ohio-research/study_areas.geojson",
+        "sha256": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50",
+        "fields": [
+          "centroid_lat",
+          "centroid_lon"
+        ]
+      }
+    },
+    "network_graph": {
+      "graph_version": "lucas-county-osm-drive-20261215",
+      "graph_id": "6fad8c9905b71244a7171ceaef761a0bcf2cd2550de6a330d9bd84e01871bdc7",
+      "manifest_sha256": "9e8bd825f8a7ffe334388129d4db1ff5bf8be5e2f206412c0b495fd635385053",
+      "source": {
+        "dataset": "OpenStreetMap",
+        "retrieval_method": "AccessX build_network via OSMnx and the configured Overpass endpoint",
+        "overpass_endpoint": "https://overpass-api.de/api",
+        "retrieved_started_utc": "2026-12-15T17:09:23.260179Z",
+        "retrieved_completed_utc": "2026-12-15T17:13:06.456203Z",
+        "raw_osm_extract_archived": false,
+        "reproduction_note": "The checksummed local AccessX GeoPackage graph is the analysis input; analysis does not issue a live OSM request.",
+        "attribution": "© OpenStreetMap contributors; Open Database License (ODbL) 1.0"
+      },
+      "software": {
+        "accessx_upstream_commit": "c971f081bef01d7e0d329860df6c0fd5bb1bdfc7",
+        "networkx_graph_type": "MultiDiGraph",
+        "graph_crs": "EPSG:26917",
+        "nodes": 19357,
+        "directed_edges": 51577
+      },
+      "files": {
+        "lucas_county_drive_nodes_OSM.gpkg": {
+          "bytes": 2465792,
+          "sha256": "ba2567e1a478e3a41c9397c39eee0ff16f1571f72711bb32ac592b7bf8b8ba3c"
+        },
+        "lucas_county_drive_edges_OSM.gpkg": {
+          "bytes": 15441920,
+          "sha256": "5ed37f93788fbf52a02907bf00c125b43ac4c3d33275a31a9365421ad3dc432e"
+        }
+      }
+    }
+  },
+  "software": {
+    "prototype_version": "0.1.0",
+    "python_version": "3.12.10",
+    "accessx_upstream_commit": "c971f081bef01d7e0d329860df6c0fd5bb1bdfc7",
+    "analysis_code_sha256": "801f9bd22eb21b1490f74d236ae465f5ed3981043228f3b50cfc6fc91cdb6572",
+    "dependency_lock_sha256": "445c16d4a74f9f77348177e29c990510c0421dfa8033e12568d2625af57a9a8c"
+  },
+  "methodology": {
+    "network_metric": "Directed shortest-path edge length in meters, selected by AccessX compute_nearest_poi_cost.",
+    "straight_line_metric": "Haversine distance between the same ZCTA origin and the network-selected facility; Earth radius 6,371,008.8 meters.",
+    "origin_snap_distance_limit_m": 1000,
+    "facility_snap_distance_limit_m": 500,
+    "network_cost_cutoff_m": 100000,
+    "edge_weight": "length",
+    "population_weight": "2023 ACS 5-year B01003 total-population estimate for each complete ZCTA.",
+    "facility_scope": "Active Lucas County FQHC records classified as Service Site; Permanent, Seasonal, and Mobile locations are retained and reported separately.",
+    "two_step_floating_catchment_area": "Not calculated; supply-capacity and demand definitions have not been validated.",
+    "network_distance_note": "AccessX route cost is between snapped graph nodes. Origin and facility snap connector distances are reported separately and also summed for a point-to-point approximation."
+  },
+  "summary": {
+    "origin_count": 26,
+    "reachable_origin_count": 26,
+    "origin_snap_failed_count": 0,
+    "unreachable_within_cost_cutoff_count": 0,
+    "facility_count": 41,
+    "facility_snap_succeeded_count": 41,
+    "facility_snap_failed_count": 0,
+    "total_population_estimate": 424963,
+    "reachable_population_estimate": 424963,
+    "population_reachability_pct": 100.0,
+    "population_weighted_network_path_distance_m": 4680.269734137123,
+    "population_weighted_network_distance_including_snap_connectors_m": 4919.501625111599,
+    "population_weighted_straight_line_same_destination_m": 3919.356925891299,
+    "population_weighted_network_to_straight_line_ratio": 1.2551808161725047
+  },
+  "facility_snap_audit": [
+    {
+      "facility_id": "BPS-H80-042479",
+      "location_type": "Permanent",
+      "snap_distance_m": 52.738642905743724,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-014239",
+      "location_type": "Permanent",
+      "snap_distance_m": 53.35825320525646,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-017798",
+      "location_type": "Permanent",
+      "snap_distance_m": 127.67236936007448,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-034785",
+      "location_type": "Permanent",
+      "snap_distance_m": 50.10582446805693,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039828",
+      "location_type": "Mobile",
+      "snap_distance_m": 148.37887188526088,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-042474",
+      "location_type": "Permanent",
+      "snap_distance_m": 40.412581267554735,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-034905",
+      "location_type": "Seasonal",
+      "snap_distance_m": 226.85423754463312,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041681",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-006865",
+      "location_type": "Permanent",
+      "snap_distance_m": 64.17222869252795,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-027133",
+      "location_type": "Permanent",
+      "snap_distance_m": 32.761060816743736,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041570",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-034904",
+      "location_type": "Seasonal",
+      "snap_distance_m": 179.50503824714238,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-000596",
+      "location_type": "Permanent",
+      "snap_distance_m": 11.23254413059294,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039693",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039690",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039689",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039692",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-040026",
+      "location_type": "Permanent",
+      "snap_distance_m": 41.41430035204506,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-004869",
+      "location_type": "Permanent",
+      "snap_distance_m": 60.32087158740051,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039691",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041703",
+      "location_type": "Seasonal",
+      "snap_distance_m": 29.674195346466345,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041368",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041567",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-027135",
+      "location_type": "Seasonal",
+      "snap_distance_m": 90.66041130642724,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-027944",
+      "location_type": "Permanent",
+      "snap_distance_m": 47.96450670177401,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-033673",
+      "location_type": "Seasonal",
+      "snap_distance_m": 55.7244225768141,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041568",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-033148",
+      "location_type": "Seasonal",
+      "snap_distance_m": 71.65250638384722,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-036881",
+      "location_type": "Seasonal",
+      "snap_distance_m": 130.2441586127562,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-011393",
+      "location_type": "Permanent",
+      "snap_distance_m": 20.29722287262206,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-039688",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-040160",
+      "location_type": "Mobile",
+      "snap_distance_m": 33.06960830525362,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-034782",
+      "location_type": "Permanent",
+      "snap_distance_m": 83.47680677444927,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-041569",
+      "location_type": "Mobile",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-033149",
+      "location_type": "Seasonal",
+      "snap_distance_m": 148.37887188526088,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-030418",
+      "location_type": "Permanent",
+      "snap_distance_m": 48.81195670598072,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-003538",
+      "location_type": "Permanent",
+      "snap_distance_m": 44.09774618393111,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-040909",
+      "location_type": "Seasonal",
+      "snap_distance_m": 149.6991345268107,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-027136",
+      "location_type": "Seasonal",
+      "snap_distance_m": 145.6469440415195,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-027945",
+      "location_type": "Permanent",
+      "snap_distance_m": 39.54870994102247,
+      "snap_status": "snapped"
+    },
+    {
+      "facility_id": "BPS-H80-005400",
+      "location_type": "Permanent",
+      "snap_distance_m": 14.93462491393321,
+      "snap_status": "snapped"
+    }
+  ],
+  "origin_results": [
+    {
+      "zcta5": "43412",
+      "population_estimate": 4109,
+      "population_margin_of_error": 390,
+      "origin_snap_distance_m": 857.2552141390386,
+      "straight_line_nearest_facility_id": "BPS-H80-027945",
+      "straight_line_nearest_facility_distance_m": 15717.863282819859,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-014239",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 53.35825320525646,
+      "network_path_distance_m": 17045.1280265545,
+      "snap_connector_distance_m": 910.613467344295,
+      "network_distance_including_snap_connectors_m": 17955.741493898793,
+      "straight_line_distance_to_same_facility_m": 16023.767326537449,
+      "network_to_straight_line_ratio": 1.120569284862352
+    },
+    {
+      "zcta5": "43434",
+      "population_estimate": 106,
+      "population_margin_of_error": 98,
+      "origin_snap_distance_m": 101.27321833495833,
+      "straight_line_nearest_facility_id": "BPS-H80-040160",
+      "straight_line_nearest_facility_distance_m": 6540.994451430241,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-033148",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 71.65250638384722,
+      "network_path_distance_m": 9185.346344483538,
+      "snap_connector_distance_m": 172.92572471880555,
+      "network_distance_including_snap_connectors_m": 9358.272069202343,
+      "straight_line_distance_to_same_facility_m": 7808.009608327659,
+      "network_to_straight_line_ratio": 1.1985477142883183
+    },
+    {
+      "zcta5": "43504",
+      "population_estimate": 1086,
+      "population_margin_of_error": 225,
+      "origin_snap_distance_m": 604.816498536139,
+      "straight_line_nearest_facility_id": "BPS-H80-017798",
+      "straight_line_nearest_facility_distance_m": 8480.794778470405,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 12244.512718873119,
+      "snap_connector_distance_m": 732.4888678962135,
+      "network_distance_including_snap_connectors_m": 12977.001586769333,
+      "straight_line_distance_to_same_facility_m": 8480.794778470405,
+      "network_to_straight_line_ratio": 1.5301633780495587
+    },
+    {
+      "zcta5": "43528",
+      "population_estimate": 16702,
+      "population_margin_of_error": 1130,
+      "origin_snap_distance_m": 41.3233317679225,
+      "straight_line_nearest_facility_id": "BPS-H80-017798",
+      "straight_line_nearest_facility_distance_m": 2442.401172094647,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 3631.335465309964,
+      "snap_connector_distance_m": 168.995701127997,
+      "network_distance_including_snap_connectors_m": 3800.331166437961,
+      "straight_line_distance_to_same_facility_m": 2442.401172094647,
+      "network_to_straight_line_ratio": 1.5559815520309177
+    },
+    {
+      "zcta5": "43537",
+      "population_estimate": 29639,
+      "population_margin_of_error": 1135,
+      "origin_snap_distance_m": 104.50632494038044,
+      "straight_line_nearest_facility_id": "BPS-H80-040909",
+      "straight_line_nearest_facility_distance_m": 4816.736746927527,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-040909",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 149.6991345268107,
+      "network_path_distance_m": 5779.352027707411,
+      "snap_connector_distance_m": 254.20545946719113,
+      "network_distance_including_snap_connectors_m": 6033.557487174602,
+      "straight_line_distance_to_same_facility_m": 4816.736746927527,
+      "network_to_straight_line_ratio": 1.252623467749873
+    },
+    {
+      "zcta5": "43542",
+      "population_estimate": 4485,
+      "population_margin_of_error": 999,
+      "origin_snap_distance_m": 724.4580449255857,
+      "straight_line_nearest_facility_id": "BPS-H80-040909",
+      "straight_line_nearest_facility_distance_m": 7420.217820642288,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 8163.114527985715,
+      "snap_connector_distance_m": 852.1304142856602,
+      "network_distance_including_snap_connectors_m": 9015.244942271374,
+      "straight_line_distance_to_same_facility_m": 7477.503107780805,
+      "network_to_straight_line_ratio": 1.2056491067038746
+    },
+    {
+      "zcta5": "43547",
+      "population_estimate": 616,
+      "population_margin_of_error": 451,
+      "origin_snap_distance_m": 24.95626114770907,
+      "straight_line_nearest_facility_id": "BPS-H80-017798",
+      "straight_line_nearest_facility_distance_m": 17674.104134926016,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 23144.597203683654,
+      "snap_connector_distance_m": 152.62863050778356,
+      "network_distance_including_snap_connectors_m": 23297.22583419144,
+      "straight_line_distance_to_same_facility_m": 17674.104134926016,
+      "network_to_straight_line_ratio": 1.318155967416391
+    },
+    {
+      "zcta5": "43560",
+      "population_estimate": 32950,
+      "population_margin_of_error": 1049,
+      "origin_snap_distance_m": 386.6897929071499,
+      "straight_line_nearest_facility_id": "BPS-H80-017798",
+      "straight_line_nearest_facility_distance_m": 8180.581197079091,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-041703",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 29.674195346466345,
+      "network_path_distance_m": 10923.257060489259,
+      "snap_connector_distance_m": 416.36398825361624,
+      "network_distance_including_snap_connectors_m": 11339.621048742874,
+      "straight_line_distance_to_same_facility_m": 9145.398573025439,
+      "network_to_straight_line_ratio": 1.2399263912006355
+    },
+    {
+      "zcta5": "43566",
+      "population_estimate": 8350,
+      "population_margin_of_error": 466,
+      "origin_snap_distance_m": 766.3111692637923,
+      "straight_line_nearest_facility_id": "BPS-H80-040909",
+      "straight_line_nearest_facility_distance_m": 14467.168582716246,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 17557.19446396267,
+      "snap_connector_distance_m": 893.9835386238668,
+      "network_distance_including_snap_connectors_m": 18451.178002586537,
+      "straight_line_distance_to_same_facility_m": 15852.667541427081,
+      "network_to_straight_line_ratio": 1.1639162907043172
+    },
+    {
+      "zcta5": "43571",
+      "population_estimate": 7166,
+      "population_margin_of_error": 572,
+      "origin_snap_distance_m": 369.36041998181634,
+      "straight_line_nearest_facility_id": "BPS-H80-017798",
+      "straight_line_nearest_facility_distance_m": 13824.905766483156,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-017798",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 127.67236936007448,
+      "network_path_distance_m": 16393.686885442345,
+      "snap_connector_distance_m": 497.0327893418908,
+      "network_distance_including_snap_connectors_m": 16890.719674784235,
+      "straight_line_distance_to_same_facility_m": 13824.905766483156,
+      "network_to_straight_line_ratio": 1.2217602029327232
+    },
+    {
+      "zcta5": "43604",
+      "population_estimate": 9708,
+      "population_margin_of_error": 844,
+      "origin_snap_distance_m": 96.4883446950666,
+      "straight_line_nearest_facility_id": "BPS-H80-034785",
+      "straight_line_nearest_facility_distance_m": 219.01492118313863,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-034785",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 50.10582446805693,
+      "network_path_distance_m": 429.53920993139775,
+      "snap_connector_distance_m": 146.59416916312352,
+      "network_distance_including_snap_connectors_m": 576.1333790945213,
+      "straight_line_distance_to_same_facility_m": 219.01492118313863,
+      "network_to_straight_line_ratio": 2.630566794180945
+    },
+    {
+      "zcta5": "43605",
+      "population_estimate": 24432,
+      "population_margin_of_error": 1505,
+      "origin_snap_distance_m": 62.07157703876443,
+      "straight_line_nearest_facility_id": "BPS-H80-027945",
+      "straight_line_nearest_facility_distance_m": 552.1772480246441,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-027945",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 39.54870994102247,
+      "network_path_distance_m": 692.4732968957227,
+      "snap_connector_distance_m": 101.6202869797869,
+      "network_distance_including_snap_connectors_m": 794.0935838755096,
+      "straight_line_distance_to_same_facility_m": 552.1772480246441,
+      "network_to_straight_line_ratio": 1.4381135526976088
+    },
+    {
+      "zcta5": "43606",
+      "population_estimate": 24630,
+      "population_margin_of_error": 1238,
+      "origin_snap_distance_m": 24.482510672400203,
+      "straight_line_nearest_facility_id": "BPS-H80-034905",
+      "straight_line_nearest_facility_distance_m": 3332.8281827321616,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-034782",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 83.47680677444927,
+      "network_path_distance_m": 3993.5601797155964,
+      "snap_connector_distance_m": 107.95931744684947,
+      "network_distance_including_snap_connectors_m": 4101.519497162446,
+      "straight_line_distance_to_same_facility_m": 3758.5217509778668,
+      "network_to_straight_line_ratio": 1.0912586833095592
+    },
+    {
+      "zcta5": "43607",
+      "population_estimate": 19969,
+      "population_margin_of_error": 1420,
+      "origin_snap_distance_m": 185.55612119953065,
+      "straight_line_nearest_facility_id": "BPS-H80-034904",
+      "straight_line_nearest_facility_distance_m": 2715.346740436221,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-042474",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 40.412581267554735,
+      "network_path_distance_m": 3403.9240432968427,
+      "snap_connector_distance_m": 225.9687024670854,
+      "network_distance_including_snap_connectors_m": 3629.892745763928,
+      "straight_line_distance_to_same_facility_m": 2922.909070363495,
+      "network_to_straight_line_ratio": 1.241876725680184
+    },
+    {
+      "zcta5": "43608",
+      "population_estimate": 14158,
+      "population_margin_of_error": 1221,
+      "origin_snap_distance_m": 104.53452604359647,
+      "straight_line_nearest_facility_id": "BPS-H80-033149",
+      "straight_line_nearest_facility_distance_m": 97.1883685337442,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-033149",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 148.37887188526088,
+      "network_path_distance_m": 430.63254909657746,
+      "snap_connector_distance_m": 252.91339792885736,
+      "network_distance_including_snap_connectors_m": 683.5459470254348,
+      "straight_line_distance_to_same_facility_m": 97.1883685337442,
+      "network_to_straight_line_ratio": 7.0332073409392075
+    },
+    {
+      "zcta5": "43609",
+      "population_estimate": 20495,
+      "population_margin_of_error": 1311,
+      "origin_snap_distance_m": 98.9586355822875,
+      "straight_line_nearest_facility_id": "BPS-H80-034904",
+      "straight_line_nearest_facility_distance_m": 1495.244080314577,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-000596",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 11.23254413059294,
+      "network_path_distance_m": 1896.106756331506,
+      "snap_connector_distance_m": 110.19117971288044,
+      "network_distance_including_snap_connectors_m": 2006.2979360443865,
+      "straight_line_distance_to_same_facility_m": 1581.8246801302764,
+      "network_to_straight_line_ratio": 1.268344059392948
+    },
+    {
+      "zcta5": "43610",
+      "population_estimate": 4057,
+      "population_margin_of_error": 578,
+      "origin_snap_distance_m": 29.15451153497499,
+      "straight_line_nearest_facility_id": "BPS-H80-027135",
+      "straight_line_nearest_facility_distance_m": 1166.1518843454353,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-027135",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 90.66041130642724,
+      "network_path_distance_m": 1503.4824834482022,
+      "snap_connector_distance_m": 119.81492284140222,
+      "network_distance_including_snap_connectors_m": 1623.2974062896044,
+      "straight_line_distance_to_same_facility_m": 1166.1518843454353,
+      "network_to_straight_line_ratio": 1.3920119909601367
+    },
+    {
+      "zcta5": "43611",
+      "population_estimate": 18863,
+      "population_margin_of_error": 1208,
+      "origin_snap_distance_m": 72.85276939627599,
+      "straight_line_nearest_facility_id": "BPS-H80-040160",
+      "straight_line_nearest_facility_distance_m": 4166.91928527862,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-040160",
+      "network_nearest_facility_location_type": "Mobile",
+      "facility_snap_distance_m": 33.06960830525362,
+      "network_path_distance_m": 5850.5077007871605,
+      "snap_connector_distance_m": 105.9223777015296,
+      "network_distance_including_snap_connectors_m": 5956.43007848869,
+      "straight_line_distance_to_same_facility_m": 4166.91928527862,
+      "network_to_straight_line_ratio": 1.429456553078017
+    },
+    {
+      "zcta5": "43612",
+      "population_estimate": 28231,
+      "population_margin_of_error": 1543,
+      "origin_snap_distance_m": 150.65428342955613,
+      "straight_line_nearest_facility_id": "BPS-H80-034905",
+      "straight_line_nearest_facility_distance_m": 3849.0358535084806,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-036881",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 130.2441586127562,
+      "network_path_distance_m": 5723.575804714348,
+      "snap_connector_distance_m": 280.89844204231235,
+      "network_distance_including_snap_connectors_m": 6004.47424675666,
+      "straight_line_distance_to_same_facility_m": 5010.205039449515,
+      "network_to_straight_line_ratio": 1.1984488058828802
+    },
+    {
+      "zcta5": "43613",
+      "population_estimate": 30597,
+      "population_margin_of_error": 1816,
+      "origin_snap_distance_m": 43.78591410843318,
+      "straight_line_nearest_facility_id": "BPS-H80-034782",
+      "straight_line_nearest_facility_distance_m": 427.29451667837395,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-034782",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 83.47680677444927,
+      "network_path_distance_m": 468.2944728335465,
+      "snap_connector_distance_m": 127.26272088288246,
+      "network_distance_including_snap_connectors_m": 595.557193716429,
+      "straight_line_distance_to_same_facility_m": 427.29451667837395,
+      "network_to_straight_line_ratio": 1.3937861836984604
+    },
+    {
+      "zcta5": "43614",
+      "population_estimate": 29396,
+      "population_margin_of_error": 1885,
+      "origin_snap_distance_m": 111.611251165001,
+      "straight_line_nearest_facility_id": "BPS-H80-034904",
+      "straight_line_nearest_facility_distance_m": 3458.4880831199557,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-034904",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 179.50503824714238,
+      "network_path_distance_m": 4418.234674128917,
+      "snap_connector_distance_m": 291.1162894121434,
+      "network_distance_including_snap_connectors_m": 4709.35096354106,
+      "straight_line_distance_to_same_facility_m": 3458.4880831199557,
+      "network_to_straight_line_ratio": 1.3616791066958605
+    },
+    {
+      "zcta5": "43615",
+      "population_estimate": 40813,
+      "population_margin_of_error": 1819,
+      "origin_snap_distance_m": 85.16385636111607,
+      "straight_line_nearest_facility_id": "BPS-H80-027136",
+      "straight_line_nearest_facility_distance_m": 618.815477362962,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-027136",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 145.6469440415195,
+      "network_path_distance_m": 651.1164363617153,
+      "snap_connector_distance_m": 230.81080040263558,
+      "network_distance_including_snap_connectors_m": 881.9272367643508,
+      "straight_line_distance_to_same_facility_m": 618.815477362962,
+      "network_to_straight_line_ratio": 1.4251861322580694
+    },
+    {
+      "zcta5": "43616",
+      "population_estimate": 20420,
+      "population_margin_of_error": 280,
+      "origin_snap_distance_m": 132.13059803453217,
+      "straight_line_nearest_facility_id": "BPS-H80-027945",
+      "straight_line_nearest_facility_distance_m": 8578.15165121465,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-027945",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 39.54870994102247,
+      "network_path_distance_m": 9439.039681518085,
+      "snap_connector_distance_m": 171.67930797555465,
+      "network_distance_including_snap_connectors_m": 9610.71898949364,
+      "straight_line_distance_to_same_facility_m": 8578.15165121465,
+      "network_to_straight_line_ratio": 1.1203717747438962
+    },
+    {
+      "zcta5": "43617",
+      "population_estimate": 8586,
+      "population_margin_of_error": 1395,
+      "origin_snap_distance_m": 232.99363394393555,
+      "straight_line_nearest_facility_id": "BPS-H80-027136",
+      "straight_line_nearest_facility_distance_m": 5066.233565845635,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-027136",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 145.6469440415195,
+      "network_path_distance_m": 6903.537338576466,
+      "snap_connector_distance_m": 378.640577985455,
+      "network_distance_including_snap_connectors_m": 7282.177916561921,
+      "straight_line_distance_to_same_facility_m": 5066.233565845635,
+      "network_to_straight_line_ratio": 1.4373948263371095
+    },
+    {
+      "zcta5": "43620",
+      "population_estimate": 5039,
+      "population_margin_of_error": 750,
+      "origin_snap_distance_m": 58.48930550610787,
+      "straight_line_nearest_facility_id": "BPS-H80-030418",
+      "straight_line_nearest_facility_distance_m": 14.775882768323843,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-030418",
+      "network_nearest_facility_location_type": "Permanent",
+      "facility_snap_distance_m": 48.81195670598072,
+      "network_path_distance_m": 0.0,
+      "snap_connector_distance_m": 107.30126221208859,
+      "network_distance_including_snap_connectors_m": 107.30126221208859,
+      "straight_line_distance_to_same_facility_m": 14.775882768323843,
+      "network_to_straight_line_ratio": 7.261918891378746
+    },
+    {
+      "zcta5": "43623",
+      "population_estimate": 20360,
+      "population_margin_of_error": 1044,
+      "origin_snap_distance_m": 48.47525160087501,
+      "straight_line_nearest_facility_id": "BPS-H80-041703",
+      "straight_line_nearest_facility_distance_m": 2214.1760819738874,
+      "network_status": "reachable",
+      "network_nearest_facility_id": "BPS-H80-041703",
+      "network_nearest_facility_location_type": "Seasonal",
+      "facility_snap_distance_m": 29.674195346466345,
+      "network_path_distance_m": 3172.746394022004,
+      "snap_connector_distance_m": 78.14944694734136,
+      "network_distance_including_snap_connectors_m": 3250.8958409693455,
+      "straight_line_distance_to_same_facility_m": 2214.1760819738874,
+      "network_to_straight_line_ratio": 1.4682192023640894
+    }
+  ],
+  "limitations": [
+    "This is a drive-network distance prototype, not travel time, transit access, or realized healthcare access.",
+    "HRSA records do not establish operating hours, service availability, appointment capacity, or seasonal/mobile schedules.",
+    "Whole-ZCTA population estimates are weighted at ZCTA internal points; counts are not clipped to Lucas County boundaries.",
+    "ACS margins of error are retained but are not propagated through the network summary.",
+    "The road graph is an archived OpenStreetMap-derived snapshot; it may omit private roads, closures, turn restrictions, and other real-world routing constraints.",
+    "Origins with failed snapping and origins with no route to a snapped facility within the stated cost cutoff are reported separately."
+  ]
+}
