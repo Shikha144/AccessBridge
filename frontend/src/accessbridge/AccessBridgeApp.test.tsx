@@ -68,7 +68,7 @@ describe('independent Ohio application entry', () => {
     render(<AccessBridgeApp />);
 
     const nav = await screen.findByRole('navigation', { name: 'Research sections' });
-    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Network accessibility · Engine v2' }));
 
@@ -82,12 +82,26 @@ describe('independent Ohio application entry', () => {
     render(<AccessBridgeApp />);
 
     const nav = await screen.findByRole('navigation', { name: 'Research sections' });
-    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Spatial statistics & Health equity' }));
 
     expect(await screen.findByRole('heading', { name: 'Spatial statistics and health equity' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Back to Research insights' }));
     expect(await screen.findByRole('heading', { name: 'Research insights · Phase 2 analysis' })).toBeTruthy();
+  });
+
+  it('opens the AI Assistant as a separate section while keeping the map route available', async () => {
+    vi.spyOn(research, 'loadResearchData').mockResolvedValue(publishedResearchData as ResearchLoadedData);
+    render(<AccessBridgeApp />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Research sections' });
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'AI Assistant' }));
+
+    expect(await screen.findByRole('heading', { name: 'AI Research Assistant' })).toBeTruthy();
+    expect(screen.queryByLabelText('map mock')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Explore map' }));
+    expect(await screen.findByLabelText('map mock')).toBeTruthy();
   });
 });

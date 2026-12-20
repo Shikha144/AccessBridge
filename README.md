@@ -194,6 +194,58 @@ The project involves:
 
 Refer to the repository's source files and technical documentation for implementation details.
 
+## AI Research Assistant
+
+The application includes an optional AI assistant backed by a small FastAPI service. It reads the
+same Lucas County indicator bundle and precomputed Engine v2/v3 accessibility results used by the
+web application. Its tools retrieve ZCTA indicators, compare study areas, list nearby HRSA sites,
+rank areas on existing measures, and explain the documented methods. Tool results and source
+references are returned separately from the generated explanation; missing measures stay missing.
+
+### Run locally
+
+1. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` on the backend. `OPENAI_MODEL` and
+   `OPENAI_BASE_URL` can be changed for a compatible model endpoint. The API key is never exposed
+   to Vite because it is not a `VITE_` variable.
+2. Ensure the current research bundles are available under `frontend/public/ohio-research/`,
+   `frontend/public/research-engine-v2/`, and `frontend/public/research-engine-v3/`. The Ohio
+   metrics and manifest are required; Engine v2/v3 results are optional and are reported as
+   unavailable if absent.
+3. If the verified HRSA CSV and `hrsa_source_manifest.json` are available, set
+   `ACCESSBRIDGE_HRSA_INPUT_DIR` to their directory to return site names and straight-line
+   distances. Without those source files, the assistant uses the published Engine v2
+   nearest-facility result when available and clearly marks the missing site metadata.
+4. In one PowerShell terminal, install the small API dependency set and start FastAPI:
+
+   ```powershell
+   python -m pip install -r backend/requirements.txt
+   python -m uvicorn backend.main:app --reload --port 8000
+   ```
+
+5. In another terminal, start the existing React application:
+
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+   Vite proxies `/api` to `http://localhost:8000`. Open the URL printed by Vite and choose
+   **AI Assistant** in the navigation.
+
+For split deployments, deploy `backend.main:app` with
+`python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT`, set the backend's `OPENAI_API_KEY`
+and `ALLOWED_ORIGINS`, and build the frontend with `VITE_API_BASE` set to the API origin. The
+backend must have the generated AccessBridge bundles at their documented paths; mount or provide
+the optional HRSA source files separately if facility names and coordinates are needed. Do not
+place an OpenAI key in any frontend environment variable. For an Nginx-hosted frontend and a
+custom API hostname, add that HTTPS origin to the `connect-src` directive in
+`frontend/nginx.conf` (Render-hosted `*.onrender.com` APIs are already allowed).
+
+The assistant is a research aid, not clinical advice. Its ecological measures do not establish
+individual access, causality, facility capacity, hours, appointments, eligibility, or service
+availability. Straight-line proximity and road-network distance are distinct measures.
+
 ## Publication Status
 
 Associated manuscript:

@@ -1,0 +1,66 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import AIAssistant from './AIAssistant';
+import * as api from '../lib/assistantApi';
+
+vi.mock('../lib/assistantApi', () => ({
+  askResearchAssistant: vi.fn(),
+}));
+
+describe('AI Research Assistant', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('sends a question with selected ZCTA context and renders evidence and the disclaimer', async () => {
+    vi.mocked(api.askResearchAssistant).mockResolvedValue({
+      explanation: 'The available data show different poverty estimates.',
+      supporting_data: [{
+        tool: 'compare_zctas',
+        arguments: { zcta5s: ['43547', '43620'] },
+        data: { areas: [{ zcta5: '43547' }, { zcta5: '43620' }] },
+        source_references: [],
+      }],
+      source_references: [{ label: 'ACS data', url: 'https://data.census.gov' }],
+      zcta_ids: ['43547', '43620'],
+      facility_ids: ['BPS-H80-1'],
+      disclaimer: 'Area-level exploratory data; not clinical advice.',
+    });
+
+    render(<AIAssistant initialZctaIds={['43547']} />);
+    fireEvent.change(screen.getByLabelText('Research question'), {
+      target: { value: 'Compare poverty in these areas.' },
+    });
+    fireEvent.change(screen.getByLabelText('ZCTA context (optional, up to 5)'), {
+      target: { value: '43547, 43620' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
+
+    expect(await screen.findByText('The available data show different poverty estimates.')).toBeTruthy();
+    expect(api.askResearchAssistant).toHaveBeenCalledWith(
+      'Compare poverty in these areas.',
+      ['43547', '43620'],
+    );
+    expect(screen.getByText(/BPS-H80-1/)).toBeTruthy();
+    expect(screen.getByText('Area-level exploratory data; not clinical advice.')).toBeTruthy();
+    expect(screen.getByText('compare zctas')).toBeTruthy();
+  });
+
+  it('surfaces service errors and validates the ZCTA context', async () => {
+    render(<AIAssistant />);
+    fireEvent.change(screen.getByLabelText('Research question'), {
+      target: { value: 'Show area results.' },
+    });
+    fireEvent.change(screen.getByLabelText('ZCTA context (optional, up to 5)'), {
+      target: { value: '12ab3' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
+    expect((await screen.findByRole('alert')).textContent).toContain('up to five comma-separated five-digit ZCTAs');
+    expect(api.askResearchAssistant).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText('ZCTA context (optional, up to 5)'), {
+      target: { value: '' },
+    });
+    vi.mocked(api.askResearchAssistant).mockRejectedValue(new Error('OpenAI API unavailable.'));
+    fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('OpenAI API unavailable.'));
+  });
+});
