@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import AccessBridgeApp from './AccessBridgeApp';
 import { parseResearchBundle, type ResearchLoadedData } from '../lib/researchData';
 import * as research from '../lib/researchData';
+import * as assistantApi from '../lib/assistantApi';
 
 vi.mock('./AccessBridgeMap', () => ({ default: () => <div aria-label="map mock" /> }));
 vi.mock('../components/ResearchDashboard', () => ({
@@ -68,7 +69,7 @@ describe('independent Ohio application entry', () => {
     render(<AccessBridgeApp />);
 
     const nav = await screen.findByRole('navigation', { name: 'Research sections' });
-    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Network accessibility · Engine v2' }));
 
@@ -82,12 +83,51 @@ describe('independent Ohio application entry', () => {
     render(<AccessBridgeApp />);
 
     const nav = await screen.findByRole('navigation', { name: 'Research sections' });
-    expect(nav.querySelectorAll('button')).toHaveLength(3);
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'Research insights' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Spatial statistics & Health equity' }));
 
     expect(await screen.findByRole('heading', { name: 'Spatial statistics and health equity' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Back to Research insights' }));
     expect(await screen.findByRole('heading', { name: 'Research insights · Phase 2 analysis' })).toBeTruthy();
+  });
+
+  it('opens the AI Assistant as a separate section while keeping the map route available', async () => {
+    vi.spyOn(research, 'loadResearchData').mockResolvedValue(publishedResearchData as ResearchLoadedData);
+    render(<AccessBridgeApp />);
+
+    const nav = await screen.findByRole('navigation', { name: 'Research sections' });
+    expect(nav.querySelectorAll('button')).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'AI Assistant' }));
+
+    expect(await screen.findByRole('heading', { name: 'AI Research Assistant' })).toBeTruthy();
+    expect(screen.queryByLabelText('map mock')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Explore map' }));
+    expect(await screen.findByLabelText('map mock')).toBeTruthy();
+  });
+
+  it('selects an assistant ZCTA in the existing Explore map', async () => {
+    vi.spyOn(research, 'loadResearchData').mockResolvedValue(publishedResearchData as ResearchLoadedData);
+    vi.spyOn(assistantApi, 'askResearchAssistant').mockResolvedValue({
+      explanation: 'The computed results compare the two study areas.',
+      supporting_data: [],
+      documented_evidence: [],
+      computed_results: [],
+      ai_interpretation: 'The computed results compare the two study areas.',
+      source_references: [],
+      zcta_ids: ['43620'],
+      facility_ids: [],
+      disclaimer: 'Exploratory area-level results.',
+    });
+    render(<AccessBridgeApp />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'AI Assistant' }));
+    fireEvent.change(await screen.findByLabelText('Research question'), { target: { value: 'Explain results in 43620.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
+    fireEvent.click(await screen.findByRole('button', { name: '43620' }));
+
+    expect(await screen.findByRole('button', { name: 'Explore map' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'ZCTA 43620' })).toBeTruthy();
+    expect(screen.getByLabelText('map mock')).toBeTruthy();
   });
 });

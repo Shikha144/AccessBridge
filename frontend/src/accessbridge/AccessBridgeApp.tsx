@@ -4,9 +4,10 @@ import ResearchDashboard from '../components/ResearchDashboard';
 import { formatResearchValue, indicatorMetadata, loadResearchData, RESEARCH_INDICATORS, researchValue, type ResearchIndicatorKey, type ResearchLoadedData } from '../lib/researchData';
 import { RISK_LEVELS } from '../lib/researchRisk';
 
-type Section = 'overview' | 'explore' | 'insights' | 'network_accessibility' | 'research_methods';
+type Section = 'overview' | 'explore' | 'insights' | 'assistant' | 'network_accessibility' | 'research_methods';
 const EngineV2ResearchView = lazy(() => import('../components/EngineV2ResearchView'));
 const ResearchMethodsView = lazy(() => import('../components/ResearchMethodsView'));
+const AIAssistant = lazy(() => import('../components/AIAssistant'));
 
 export default function AccessBridgeApp() {
   const [data, setData] = useState<ResearchLoadedData | null>(null);
@@ -26,7 +27,7 @@ export default function AccessBridgeApp() {
 
   if (!data) return <main className="load-screen"><section><h1>AccessBridge</h1>{error ? <><p role="alert">Ohio research data could not be loaded: {error}</p><button onClick={load}>Retry</button></> : <p role="status">Loading the published Lucas County research bundle…</p>}</section></main>;
   return <div className="app-shell">
-    <header className="topbar"><div><p className="eyebrow">Ohio research prototype</p><h1>AccessBridge</h1></div><nav aria-label="Research sections">{(['overview','explore','insights'] as const).map((name) => <button key={name} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}>{name === 'overview' ? 'Overview' : name === 'explore' ? 'Explore map' : 'Research insights'}</button>)}</nav></header>
+    <header className="topbar"><div><p className="eyebrow">Ohio research prototype</p><h1>AccessBridge</h1></div><nav aria-label="Research sections">{(['overview','explore','insights','assistant'] as const).map((name) => <button key={name} aria-current={section === name ? 'page' : undefined} onClick={() => setSection(name)}>{name === 'overview' ? 'Overview' : name === 'explore' ? 'Explore map' : name === 'insights' ? 'Research insights' : 'AI Assistant'}</button>)}</nav></header>
     {section === 'network_accessibility'
       ? <Suspense fallback={<main className="load-screen"><p role="status">Loading Engine v2 research view…</p></main>}>
           <EngineV2ResearchView onBack={() => setSection('insights')} backLabel="Back to Research insights" />
@@ -34,6 +35,10 @@ export default function AccessBridgeApp() {
       : section === 'research_methods'
         ? <Suspense fallback={<main className="load-screen"><p role="status">Loading spatial statistics and health equity…</p></main>}>
             <ResearchMethodsView onBack={() => setSection('insights')} />
+          </Suspense>
+      : section === 'assistant'
+        ? <Suspense fallback={<main className="load-screen"><p role="status">Loading the AI Research Assistant…</p></main>}>
+            <AIAssistant initialZctaIds={[...(selected ? [selected] : []), ...compared]} onSelectZcta={(zcta) => { if (!data.areas.has(zcta)) return false; setSelected(zcta); setSection('explore'); return true; }} />
           </Suspense>
       : section !== 'explore'
         ? <ResearchDashboard section={section} data={data} onExplore={() => setSection('explore')} onNetworkAccessibility={() => setSection('network_accessibility')} onResearchMethods={() => setSection('research_methods')} />

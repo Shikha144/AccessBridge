@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "source_vintage": "2023 ACS 5-year estimates",
+  "location_source": "frontend/public/ohio-research/study_areas.geojson; existing ZCTA centroid_lat/centroid_lon fields",
+  "count": 26,
+  "demand_locations": [
+    {
+      "zcta5": "43412",
+      "county_fips": "39095",
+      "latitude": 41.631291,
+      "longitude": -83.321889,
+      "population_estimate": 4109,
+      "population_margin_of_error": 390,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43434",
+      "county_fips": "39095",
+      "latitude": 41.693028,
+      "longitude": -83.444739,
+      "population_estimate": 106,
+      "population_margin_of_error": 98,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43504",
+      "county_fips": "39095",
+      "latitude": 41.695778,
+      "longitude": -83.836757,
+      "population_estimate": 1086,
+      "population_margin_of_error": 225,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43528",
+      "county_fips": "39095",
+      "latitude": 41.628855,
+      "longitude": -83.749575,
+      "population_estimate": 16702,
+      "population_margin_of_error": 1130,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43537",
+      "county_fips": "39095",
+      "latitude": 41.574823,
+      "longitude": -83.686622,
+      "population_estimate": 29639,
+      "population_margin_of_error": 1135,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43542",
+      "county_fips": "39095",
+      "latitude": 41.566706,
+      "longitude": -83.765025,
+      "population_estimate": 4485,
+      "population_margin_of_error": 999,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43547",
+      "county_fips": "39095",
+      "latitude": 41.49216,
+      "longitude": -83.876316,
+      "population_estimate": 616,
+      "population_margin_of_error": 451,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43560",
+      "county_fips": "39095",
+      "latitude": 41.700591,
+      "longitude": -83.738852,
+      "population_estimate": 32950,
+      "population_margin_of_error": 1049,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43566",
+      "county_fips": "39095",
+      "latitude": 41.491623,
+      "longitude": -83.756052,
+      "population_estimate": 8350,
+      "population_margin_of_error": 466,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43571",
+      "county_fips": "39095",
+      "latitude": 41.513388,
+      "longitude": -83.822741,
+      "population_estimate": 7166,
+      "population_margin_of_error": 572,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43604",
+      "county_fips": "39095",
+      "latitude": 41.651526,
+      "longitude": -83.540954,
+      "population_estimate": 9708,
+      "population_margin_of_error": 844,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43605",
+      "county_fips": "39095",
+      "latitude": 41.648026,
+      "longitude": -83.506863,
+      "population_estimate": 24432,
+      "population_margin_of_error": 1505,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43606",
+      "county_fips": "39095",
+      "latitude": 41.673136,
+      "longitude": -83.611414,
+      "population_estimate": 24630,
+      "population_margin_of_error": 1238,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43607",
+      "county_fips": "39095",
+      "latitude": 41.648634,
+      "longitude": -83.604132,
+      "population_estimate": 19969,
+      "population_margin_of_error": 1420,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43608",
+      "county_fips": "39095",
+      "latitude": 41.679872,
+      "longitude": -83.528913,
+      "population_estimate": 14158,
+      "population_margin_of_error": 1221,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43609",
+      "county_fips": "39095",
+      "latitude": 41.626694,
+      "longitude": -83.58088,
+      "population_estimate": 20495,
+      "population_margin_of_error": 1311,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43610",
+      "county_fips": "39095",
+      "latitude": 41.678023,
+      "longitude": -83.561364,
+      "population_estimate": 4057,
+      "population_margin_of_error": 578,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43611",
+      "county_fips": "39095",
+      "latitude": 41.705139,
+      "longitude": -83.48503,
+      "population_estimate": 18863,
+      "population_margin_of_error": 1208,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43612",
+      "county_fips": "39095",
+      "latitude": 41.715635,
+      "longitude": -83.550946,
+      "population_estimate": 28231,
+      "population_margin_of_error": 1543,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43613",
+      "county_fips": "39095",
+      "latitude": 41.706246,
+      "longitude": -83.60373,
+      "population_estimate": 30597,
+      "population_margin_of_error": 1816,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43614",
+      "county_fips": "39095",
+      "latitude": 41.604201,
+      "longitude": -83.630091,
+      "population_estimate": 29396,
+      "population_margin_of_error": 1885,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43615",
+      "county_fips": "39095",
+      "latitude": 41.650277,
+      "longitude": -83.673822,
+      "population_estimate": 40813,
+      "population_margin_of_error": 1819,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43616",
+      "county_fips": "39095",
+      "latitude": 41.658372,
+      "longitude": -83.408909,
+      "population_estimate": 20420,
+      "population_margin_of_error": 280,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43617",
+      "county_fips": "39095",
+      "latitude": 41.664633,
+      "longitude": -83.728267,
+      "population_estimate": 8586,
+      "population_margin_of_error": 1395,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43620",
+      "county_fips": "39095",
+      "latitude": 41.665184,
+      "longitude": -83.554272,
+      "population_estimate": 5039,
+      "population_margin_of_error": 750,
+      "population_universe": "Total resident population (ACS B01003)"
+    },
+    {
+      "zcta5": "43623",
+      "county_fips": "39095",
+      "latitude": 41.702956,
+      "longitude": -83.650077,
+      "population_estimate": 20360,
+      "population_margin_of_error": 1044,
+      "population_universe": "Total resident population (ACS B01003)"
+    }
+  ]
+}

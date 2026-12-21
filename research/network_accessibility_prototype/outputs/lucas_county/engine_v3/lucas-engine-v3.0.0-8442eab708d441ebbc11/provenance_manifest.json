@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "lucas-engine-v3.0.0-8442eab708d441ebbc11",
+  "engine_version": "3.0.0",
+  "generated_utc": "2026-12-15T19:34:50.357332Z",
+  "source_checksums": {
+    "hrsa_source": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+    "hrsa_manifest": "97233e8ee08ca3641e5764b816f132e61bbf4508c52c1503c6765dacc52ec98d",
+    "acs_source": "24ae3f523b4c54332ce0a71ba534569685a8a729056f975915d860d1eb943565",
+    "acs_manifest": "c487c929afa487ed51630aae66810766ce92f6187899c90c3a64fe7a055fee0e",
+    "demand_locations": "5d0f89bc9fb1cd0550c070389d297a59371773dd0dd83c2707b2e6d77b31da23",
+    "network_manifest": "9e8bd825f8a7ffe334388129d4db1ff5bf8be5e2f206412c0b495fd635385053",
+    "network_graph:lucas_county_drive_edges_OSM.gpkg": "5ed37f93788fbf52a02907bf00c125b43ac4c3d33275a31a9365421ad3dc432e",
+    "network_graph:lucas_county_drive_nodes_OSM.gpkg": "ba2567e1a478e3a41c9397c39eee0ff16f1571f72711bb32ac592b7bf8b8ba3c",
+    "analysis_code": "381a51b1648d513fe54c48163c1e239ad63344ac8fcf56239d6fe70392a9eff9",
+    "advanced_methods_code": "391f242f43ec0ba6f3f2c0d96490aa2757016e507aa6a41ba1461efbf3b7451b",
+    "network_pipeline_code": "552a9c2191407fe872aeae6c2faa7e6420eb1fd93603e2807c9351b79445ba31",
+    "scenario_definitions_code": "58ef09e1b8f64c868ed128a2e6a94867129f6426fc44c975ad38d1a8dd8139db",
+    "input_validation_code": "801f9bd22eb21b1490f74d236ae465f5ed3981043228f3b50cfc6fc91cdb6572",
+    "cli_code": "fd7a0772f2c5c2439139ca148f4be7c57c8b2d9421e2e0900576353dd3b9f319",
+    "dependency_lock": "3975f1940461d399b8a980eb4bd0acd163109a0d0c002d21b5cd5177eef6fa32"
+  },
+  "output_checksums": {
+    "advanced_results.json": {
+      "bytes": 250103,
+      "sha256": "57bee13178f74bd562d6b1b9cac739a33bef9485eb3b6eb6dfa0d1da5d2dadfe"
+    },
+    "advanced_report.md": {
+      "bytes": 3307,
+      "sha256": "a221181e481ee06bb451fffd720ec24cbe3158a3f83f77a0b3c71ddf2ffde1eb"
+    }
+  },
+  "preserved_inputs": {
+    "engine_v2_run_id": "lucas-engine-v2.0.0-e02baa2c0932b3123236",
+    "engine_v2_outputs_modified": false,
+    "phase2_outputs_modified": false
+  }
+}

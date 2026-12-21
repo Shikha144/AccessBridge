@@ -80,3 +80,38 @@ Thumbs.db
 !research/manuscript/final_submission/Supplementary_leave_one_ZCTA_out.csv
 !research/manuscript/final_submission/Supplementary_missing_income_sensitivity.csv
 !research/manuscript/final_submission/SUPPLEMENTARY_MATERIALS.md
+
+# Publish the separately versioned network accessibility prototype and its pinned inputs
+!research/network_accessibility_prototype/
+research/network_accessibility_prototype/*
+!research/network_accessibility_prototype/README.md
+!research/network_accessibility_prototype/pyproject.toml
+!research/network_accessibility_prototype/uv.lock
+!research/network_accessibility_prototype/src/
+!research/network_accessibility_prototype/src/**
+!research/network_accessibility_prototype/tests/
+!research/network_accessibility_prototype/tests/**
+!research/network_accessibility_prototype/outputs/
+!research/network_accessibility_prototype/outputs/**
+!research/network_accessibility_prototype/inputs/
+research/network_accessibility_prototype/inputs/*
+!research/network_accessibility_prototype/inputs/lucas_county/
+research/network_accessibility_prototype/inputs/lucas_county/*
+!research/network_accessibility_prototype/inputs/lucas_county/Health_Center_Service_Delivery_and_LookAlike_Sites.csv
+!research/network_accessibility_prototype/inputs/lucas_county/hrsa_source_manifest.json
+!research/network_accessibility_prototype/inputs/lucas_county/acsdt5y2023-b01003.dat
+!research/network_accessibility_prototype/inputs/lucas_county/acs_source_manifest.json
+!research/network_accessibility_prototype/inputs/lucas_county/demand_locations_acs_2023.json
+!research/network_accessibility_prototype/inputs/lucas_county/network/
+!research/network_accessibility_prototype/inputs/lucas_county/network/**
+research/network_accessibility_prototype/src/**/__pycache__/
+research/network_accessibility_prototype/src/**/*.py[cod]
+research/network_accessibility_prototype/src/*.egg-info/
+research/network_accessibility_prototype/tests/__pycache__/
+
+# Keep raw facility records and large generated network geometry out of Git
+research/network_accessibility_prototype/inputs/lucas_county/Health_Center_Service_Delivery_and_LookAlike_Sites.csv
+research/network_accessibility_prototype/outputs/lucas_county/engine_v2/lucas-engine-v2.0.0-e02baa2c0932b3123236/network_edges.geojson
+
+# Raw OpenStreetMap network extracts
+research/network_accessibility_prototype/inputs/lucas_county/network/*.gpkg

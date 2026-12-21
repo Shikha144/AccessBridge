@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "analysis_run_id": "lucas-sensitivity-f3c879d8a3c53991726a",
+  "generated_utc": "2026-12-15T17:33:18.281540Z",
+  "input_checksums": {
+    "acs_manifest": "c487c929afa487ed51630aae66810766ce92f6187899c90c3a64fe7a055fee0e",
+    "acs_source": "24ae3f523b4c54332ce0a71ba534569685a8a729056f975915d860d1eb943565",
+    "analysis_code": "801f9bd22eb21b1490f74d236ae465f5ed3981043228f3b50cfc6fc91cdb6572",
+    "cli_code": "a79a78ea9b529753a1c760a361a584fcf1a31f5c0eb7cd2dfd5a001ab702aa4b",
+    "demand_locations": "5d0f89bc9fb1cd0550c070389d297a59371773dd0dd83c2707b2e6d77b31da23",
+    "dependency_lock": "3975f1940461d399b8a980eb4bd0acd163109a0d0c002d21b5cd5177eef6fa32",
+    "hrsa_manifest": "97233e8ee08ca3641e5764b816f132e61bbf4508c52c1503c6765dacc52ec98d",
+    "hrsa_source": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+    "network_graph:lucas_county_drive_edges_OSM.gpkg": "5ed37f93788fbf52a02907bf00c125b43ac4c3d33275a31a9365421ad3dc432e",
+    "network_graph:lucas_county_drive_nodes_OSM.gpkg": "ba2567e1a478e3a41c9397c39eee0ff16f1571f72711bb32ac592b7bf8b8ba3c",
+    "network_manifest": "9e8bd825f8a7ffe334388129d4db1ff5bf8be5e2f206412c0b495fd635385053",
+    "original_baseline_report": "5c17c0828c9084037b501e1c5b4b410d4915196c8d680b64387f2fbf742d40e2",
+    "original_baseline_results": "53c1f6ffacdc529441f35df9dbb6ddd5accb9908b0317af3e702d4300692c52f",
+    "sensitivity_code": "58ef09e1b8f64c868ed128a2e6a94867129f6426fc44c975ad38d1a8dd8139db",
+    "zcta_coordinate_source": "239c25b4c6f51294c99f1b5a0fb994d0db1959cabea88452db12bcaa04f16d50"
+  },
+  "software": {
+    "prototype_version": "0.1.0",
+    "python_version": "3.12.10",
+    "accessx_version": "0.1.1",
+    "accessx_commit": "c971f081bef01d7e0d329860df6c0fd5bb1bdfc7",
+    "networkx_version": "3.7",
+    "geopandas_version": "1.2.1",
+    "osmnx_version": "2.2.0",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "shapely_version": "2.2.0",
+    "matplotlib_version": "3.11.2",
+    "analysis_code_sha256": "801f9bd22eb21b1490f74d236ae465f5ed3981043228f3b50cfc6fc91cdb6572:58ef09e1b8f64c868ed128a2e6a94867129f6426fc44c975ad38d1a8dd8139db",
+    "dependency_lock_sha256": "3975f1940461d399b8a980eb4bd0acd163109a0d0c002d21b5cd5177eef6fa32"
+  },
+  "scenario_run_ids": {
+    "facility_class": {
+      "all_classes": "d1304b86002544af755c",
+      "without_mobile": "0fda7e6c3a710f9d000e",
+      "permanent_only": "1870cda7e9bb74bfcb3c"
+    },
+    "snapping_threshold": {
+      "origin_250m_facility_fixed_500m": "46d506c4490ded1e8cc7",
+      "origin_500m_facility_fixed_500m": "7ae6ca6cc45a5c0e389e",
+      "origin_1000m_facility_fixed_500m": "6176d0fe7c0f02a86673",
+      "origin_2000m_facility_fixed_500m": "88f51ecc6b6399136f0d",
+      "facility_250m_origin_fixed_1000m": "f9785401c082ad7d75e5",
+      "facility_500m_origin_fixed_1000m": "5c6e912c6431f4f7d4be",
+      "facility_1000m_origin_fixed_1000m": "e00e30a9417f2d51c40e",
+      "facility_2000m_origin_fixed_1000m": "2325c2efcff342d3579d"
+    }
+  },
+  "outputs": {
+    "facility_scenario_comparison.csv": {
+      "bytes": 1703,
+      "sha256": "5d0d72775875851565ac57f99f081814668d0a474296ce12e5b40cc9b1d58914"
+    },
+    "facility_scenario_distances.png": {
+      "bytes": 101933,
+      "sha256": "4abb05db8316900299d06007945ccd7d3b86fc78f67c43d2c6c103f656b568dd"
+    },
+    "scenario_results.json": {
+      "bytes": 364418,
+      "sha256": "df71a5d4ea748c208b19f9b7db0c4d0978a10bf38be76ccb6de0388065475637"
+    },
+    "sensitivity_report.md": {
+      "bytes": 9379,
+      "sha256": "43e56f10c5f6450898734690f55be904a1c15a6d0cfc268a625fa275e1f54d2b"
+    },
+    "snap_threshold_sensitivity.png": {
+      "bytes": 192642,
+      "sha256": "c2e9fcaaa840d4a6b75a988c1a33da27075acf796f3ad82ad9b04bbe9c614d7e"
+    },
+    "snapping_threshold_comparison.csv": {
+      "bytes": 1813,
+      "sha256": "4c5cc9cd0bd97f488fd4fe96a301d880e03a86f6c5f9d6609131eb14010473b7"
+    },
+    "zcta_distance_scatter.png": {
+      "bytes": 132097,
+      "sha256": "efcca3f357610d9485e090324f39a0b33d7052b9ed6e4aa4fb7ae17512936a81"
+    },
+    "zcta_scenario_comparison.csv": {
+      "bytes": 21516,
+      "sha256": "265ee95c72483bcd309bd0ebddd08782d1cd631924b3d65867b1fd73d1bb5c99"
+    }
+  }
+}
