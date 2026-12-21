@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from .assistant_service import ResearchData, ResearchDataError, answer_question, configured_api
+from .assistant_service import AssistantProviderError, ResearchData, ResearchDataError, answer_question, configured_provider
 
 
 class AssistantRequest(BaseModel):
@@ -36,7 +36,12 @@ app.add_middleware(
 
 @app.get("/api/assistant/health")
 def health() -> dict[str, object]:
-    api_key, model, _ = configured_api()
+    try:
+        provider, api_key, model, _ = configured_provider()
+        provider_error = None
+    except RuntimeError as exc:
+        provider, api_key, model = "invalid", None, ""
+        provider_error = str(exc)
     try:
         row_count = len(research_data().areas)
         data_available = True
@@ -46,11 +51,13 @@ def health() -> dict[str, object]:
         data_available = False
         data_error = str(exc)
     return {
-        "status": "ok" if data_available else "degraded",
+        "status": "ok" if data_available and provider_error is None else "degraded",
         "data_available": data_available,
         "zcta_count": row_count,
         "model_configured": bool(api_key),
+        "provider": provider,
         "model": model,
+        "provider_error": provider_error,
         "data_error": data_error,
     }
 
@@ -69,6 +76,15 @@ async def query_assistant(request: AssistantRequest) -> dict[str, object]:
         return await answer_question(data, query, request.zcta_ids)
     except ResearchDataError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except AssistantProviderError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
     except RuntimeError as exc:
-        status = 503 if "OPENAI_API_KEY is not configured" in str(exc) else 502
-        raise HTTPException(status_code=status, detail=str(exc)) from exc
+        try:
+            _, api_key, _, _ = configured_provider()
+        except RuntimeError:
+            api_key = None
+        detail = str(exc)
+        if api_key:
+            detail = detail.replace(api_key, "[redacted]")
+        status = 503 if "API_KEY is not configured" in detail else 502
+        raise HTTPException(status_code=status, detail=detail) from exc

@@ -11,7 +11,7 @@ const STARTERS = [
   'Explain the difference between the straight-line and network measures.',
 ];
 
-export default function AIAssistant({ initialZctaIds = [] }: { initialZctaIds?: string[] }) {
+export default function AIAssistant({ initialZctaIds = [], onSelectZcta }: { initialZctaIds?: string[]; onSelectZcta?: (zcta: string) => boolean }) {
   const [query, setQuery] = useState('');
   const [zctaText, setZctaText] = useState([...new Set(initialZctaIds)].slice(0, 5).join(', '));
   const [answer, setAnswer] = useState<AssistantAnswer | null>(null);
@@ -100,15 +100,17 @@ export default function AIAssistant({ initialZctaIds = [] }: { initialZctaIds?: 
             <p className="assistant-explanation">{answer.explanation}</p>
             {(answer.zcta_ids.length > 0 || answer.facility_ids.length > 0) && (
               <p className="assistant-identifiers">
-                {answer.zcta_ids.length > 0 && <><strong>ZCTAs:</strong> {answer.zcta_ids.join(', ')}</>}
+                {answer.zcta_ids.length > 0 && <><strong>ZCTAs:</strong> {answer.zcta_ids.map((id) => <button type="button" key={id} onClick={() => { if (onSelectZcta && !onSelectZcta(id)) setError(`ZCTA ${id} is not available in the current map.`); }}>{id}</button>)}</>}
                 {answer.zcta_ids.length > 0 && answer.facility_ids.length > 0 && ' · '}
                 {answer.facility_ids.length > 0 && <><strong>Facility IDs:</strong> {answer.facility_ids.join(', ')}</>}
               </p>
             )}
 
-            <h4>Supporting data retrieved</h4>
+            <h4>Documented evidence</h4>
+            {answer.documented_evidence.length ? <ul className="assistant-sources">{answer.documented_evidence.map((item) => <li key={`${item.source}-${item.excerpt}`}><small>{item.source}</small><p>{item.excerpt}</p></li>)}</ul> : <p>No relevant documentation passage was retrieved.</p>}
+            <h4>Computed results</h4>
             <div className="assistant-evidence">
-              {answer.supporting_data.map((evidence, index) => (
+              {answer.computed_results.map((evidence, index) => (
                 <details key={`${evidence.tool}-${index}`}>
                   <summary>{evidence.tool.replace(/_/g, ' ')}</summary>
                   <pre>{JSON.stringify(evidence.data, null, 2)}</pre>

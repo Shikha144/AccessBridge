@@ -3,14 +3,18 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import logging
 import math
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import httpx
 from dotenv import load_dotenv
+
+from . import gemini_provider
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=False)
@@ -24,6 +28,50 @@ _facility_input_dir = Path(os.getenv(
     "research/network_accessibility_prototype/inputs/lucas_county",
 ))
 FACILITY_INPUT_DIR = _facility_input_dir if _facility_input_dir.is_absolute() else ROOT / _facility_input_dir
+_LOGGER = logging.getLogger(__name__)
+
+DOCUMENT_SOURCES = (
+    "docs/methodology.md",
+    "docs/validation.md",
+    "README.md",
+    "research/network_accessibility_prototype/README.md",
+    "frontend/public/research-engine-v2/engine_report.md",
+    "frontend/public/research-engine-v3/advanced_report.md",
+)
+
+
+def retrieve_documentation(query: str, root: Path = ROOT, limit: int = 5) -> list[dict[str, Any]]:
+    """Return deterministic, source-addressable documentation excerpts relevant to a query."""
+    terms = {term for term in re.findall(r"[a-z0-9]{3,}", query.lower()) if term not in {"the", "and", "for", "with", "from", "what", "which", "does", "how", "why", "area", "zcta"}}
+    if not terms:
+        return []
+    matches: list[tuple[int, str, str]] = []
+    for relative in DOCUMENT_SOURCES:
+        path = root / relative
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeError):
+            continue
+        for index, line in enumerate(lines):
+            if not line.strip():
+                continue
+            normalized = line.lower()
+            score = sum(normalized.count(term) for term in terms)
+            if score:
+                excerpt = " ".join(item.strip() for item in lines[max(0, index - 1):min(len(lines), index + 2)] if item.strip())
+                matches.append((score, relative, excerpt[:1200]))
+    matches.sort(key=lambda item: (-item[0], item[1], item[2]))
+    results: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for score, relative, excerpt in matches:
+        key = (relative, excerpt)
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({"source": relative, "excerpt": excerpt, "relevance": score})
+        if len(results) >= limit:
+            break
+    return results
 
 INDICATORS: dict[str, dict[str, str]] = {
     "diabetes_pct": {"label": "Diabetes prevalence estimate", "units": "% of adults"},
@@ -107,6 +155,24 @@ class ResearchDataError(RuntimeError):
     """Raised when a required published research bundle is missing or invalid."""
 
 
+class AssistantProviderError(RuntimeError):
+    """Provider failure with a safe user-facing message and HTTP status."""
+
+    def __init__(self, message: str, status_code: int):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def _redact_provider_detail(detail: str, api_key: str) -> str:
+    sanitized = detail.replace(api_key, "[redacted]") if api_key else detail
+    sanitized = re.sub(r"(?i)\bBearer\s+\S+", "Bearer [redacted]", sanitized)
+    sanitized = re.sub(r"\bsk-[A-Za-z0-9_-]{8,}\b", "[redacted]", sanitized)
+    sanitized = re.sub(r"(?i)\b(api[_ -]?key|token|secret)\s*[:=]\s*[^\s,;]+", r"\1=[redacted]", sanitized)
+    sanitized = re.sub(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", "[redacted email]", sanitized, flags=re.IGNORECASE)
+    sanitized = re.sub(r"(?<!\w)\+?\d[\d\s().-]{7,}\d(?!\w)", "[redacted phone]", sanitized)
+    return sanitized
+
+
 @dataclass(frozen=True)
 class ResearchData:
     areas: dict[str, dict[str, Any]]
@@ -164,7 +230,7 @@ class ResearchData:
             facility_provenance=provenance,
         )
 
-    def source_references(self, *names: str) -> list[dict[str, str]]:
+    def source_references(self, *names: str, zcta5s: list[str] | None = None) -> list[dict[str, str]]:
         references: list[dict[str, str]] = []
         seen: set[tuple[str, str]] = set()
 
@@ -192,12 +258,25 @@ class ResearchData:
                 if not isinstance(source, dict):
                     continue
                 url = source.get("url")
-                if not isinstance(url, str):
-                    responses = source.get("responses")
-                    url = responses[0].get("url") if isinstance(responses, list) and responses else None
                 if isinstance(url, str):
                     add({"label": str(source.get("dataset_name") or source.get("source") or source_key),
                          "url": url})
+                    continue
+                responses = source.get("responses")
+                if source_key == "acs_values" and isinstance(responses, list):
+                    for zcta in zcta5s or []:
+                        matching = next((item for item in responses if isinstance(item, dict) and item.get("zcta5") == zcta), None)
+                        if matching and isinstance(matching.get("url"), str):
+                            add({
+                                "label": f"American Community Survey 2023 five-year estimates — ZCTA {zcta}",
+                                "url": matching["url"],
+                            })
+                    continue
+                if isinstance(responses, list) and responses:
+                    url = responses[0].get("url")
+                    if isinstance(url, str):
+                        add({"label": str(source.get("dataset_name") or source.get("source") or source_key),
+                             "url": url})
         if "hrsa" in names and self.facility_provenance:
             url = self.facility_provenance.get("source_url")
             if isinstance(url, str):
@@ -637,8 +716,32 @@ def configured_api() -> tuple[str | None, str, str]:
     )
 
 
-def _tool_sources(data: ResearchData, names: list[str]) -> list[dict[str, str]]:
-    return data.source_references(*dict.fromkeys(names))
+def configured_provider() -> tuple[str, str | None, str, str]:
+    provider = os.getenv("AI_PROVIDER", "openai").strip().lower()
+    if provider not in {"openai", "gemini"}:
+        raise RuntimeError("AI_PROVIDER must be either 'openai' or 'gemini'.")
+    if provider == "gemini":
+        return provider, os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), ""
+    api_key, model, base_url = configured_api()
+    return provider, api_key, model, base_url
+
+
+async def _gemini_completion(
+    api_key: str,
+    model: str,
+    messages: list[dict[str, Any]],
+    tool_choice: str,
+) -> dict[str, Any]:
+    try:
+        return await gemini_provider.generate(api_key, model, messages, _TOOL_DEFINITIONS, tool_choice)
+    except gemini_provider.GeminiProviderError as exc:
+        raise AssistantProviderError(str(exc), exc.status_code) from exc
+
+
+def _tool_sources(
+    data: ResearchData, names: list[str], zcta5s: list[str] | None = None,
+) -> list[dict[str, str]]:
+    return data.source_references(*dict.fromkeys(names), zcta5s=zcta5s)
 
 
 def _ids_from_evidence(evidence: list[dict[str, Any]], field_names: set[str]) -> list[str]:
@@ -657,6 +760,384 @@ def _ids_from_evidence(evidence: list[dict[str, Any]], field_names: set[str]) ->
     for item in evidence:
         walk(item.get("data"))
     return sorted(values)
+
+
+_LOCAL_MEASURES_DOCUMENT_QUERY = (
+    "HRSA site proximity Haversine straight-line distance internal point network road shortest path "
+    "facility opportunities not capacity"
+)
+
+
+def _local_measures_zcta(query: str) -> str | None:
+    normalized = query.lower()
+    if not all(re.search(pattern, normalized) for pattern in (
+        r"\b(?:what|which)\b", r"\bhealth(?:care)?\s+access\b", r"\b(?:measures?|indicators?)\b", r"\bavailable\b",
+    )):
+        return None
+    identifiers = re.findall(r"\bzcta\s*(\d{5})\b", normalized)
+    return identifiers[0] if len(identifiers) == 1 else None
+
+
+def _local_query_route(query: str) -> tuple[str, list[str]] | None:
+    zcta = _local_measures_zcta(query)
+    if zcta:
+        return "measures", [zcta]
+    identifiers = list(dict.fromkeys(re.findall(r"(?<!\d)\d{5}(?!\d)", query)))
+    normalized = query.lower()
+    if 2 <= len(identifiers) <= 5 and re.search(r"\b(?:compare|comparison|versus|vs\.?|difference between)\b", normalized):
+        return "compare_zctas", identifiers
+    is_nearby_request = (
+        re.search(r"\b(?:nearby|near|nearest|closest|close to)\b", normalized)
+        and re.search(r"\b(?:facilit(?:y|ies)|health centers?|clinics?)\b", normalized)
+    )
+    if is_nearby_request and len(identifiers) == 1:
+        return "get_nearby_facilities", identifiers
+    return None
+
+
+_FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
+    {
+        "answer": "AccessBridge is an exploratory research and mapping project describing healthcare-related, socioeconomic, and geographic variation across 2020 Census ZCTAs assigned to Lucas County, Ohio. Its area-level results are descriptive and are not individual predictions or a validated resource-allocation ranking.",
+        "aliases": ("what is accessbridge", "what is the project about", "what are the research objectives", "project overview"),
+        "phrases": ("research objectives", "project overview"), "keywords": ("accessbridge", "project", "research", "objectives"),
+        "evidence_phrases": ("exploratory ecological analysis", "descriptive geographic variation"),
+        "source_query": "AccessBridge exploratory research mapping objectives ZCTA Lucas County",
+    },
+    {
+        "answer": "A ZCTA is a Census statistical area approximating ZIP Code areas; it is not necessarily the same as a USPS ZIP Code delivery area. This study assigns 2020 Census ZCTAs to Lucas County by greatest land-area intersection and retains whole ZCTA geometries.",
+        "aliases": ("what is a zcta", "define zcta", "what geography does accessbridge cover", "what is the geographic scope"),
+        "phrases": ("geographic scope", "zip code tabulation area"), "keywords": ("zcta", "geography", "scope", "zip", "county"),
+        "evidence_phrases": ("2020 Census ZCTAs", "greatest land-area intersection", "USPS ZIP Code delivery areas"),
+        "source_query": "ZCTA statistical geographic areas USPS ZIP Code Lucas County whole geometries greatest land area",
+    },
+    {
+        "answer": "The documented sources are CDC PLACES 2025 estimates based on 2023 BRFSS, ACS 2023 five-year estimates for 2019–2023, 2020 Census geography, and HRSA health-center site data retrieved November 11, 2026. The HRSA source is mutable, so its retrieval date matters for reproduction.",
+        "aliases": ("what data sources and vintages are used", "which datasets are used", "what are the data vintages", "what data sources does accessbridge use"),
+        "phrases": ("data sources", "data vintages", "source years"), "keywords": ("data", "sources", "vintages", "acs", "cdc", "hrsa"),
+        "evidence_phrases": ("CDC PLACES 2025", "ACS 2023 five-year estimates", "HRSA health-center site data"),
+        "source_query": "CDC PLACES 2025 2023 BRFSS ACS 2019 2023 Census HRSA retrieved November 11 2026",
+    },
+    {
+        "answer": "The documented Haversine measure is straight-line proximity from a ZCTA internal point to an HRSA-listed site. The network prototype instead routes on a directed road graph by shortest accumulated edge length; it is a driving-distance proxy, not travel time. These measures use different distance methods and should not be treated as interchangeable.",
+        "aliases": ("what is the difference between haversine and road network distance", "haversine versus network distance", "straight line versus road distance"),
+        "phrases": ("haversine distance", "road network distance", "network path distance"), "keywords": ("haversine", "road", "network", "distance", "straight", "line"),
+        "evidence_phrases": ("Haversine formula", "straight-line proximity", "directed road graph"),
+        "source_query": "Haversine straight-line distance internal point directed road network shortest path edge length driving proxy",
+    },
+    {
+        "answer": "Documented indicators include modeled health prevalence, socioeconomic and insurance measures, straight-line proximity to HRSA-listed sites, and descriptive percentile scores. The HRSA-distance access-barrier score is a relative distance percentile in this study; it does not directly measure travel time, service availability, capacity, affordability, eligibility, appointments, or realized access.",
+        "aliases": ("what healthcare accessibility indicators are available", "what are the access barrier indicators", "which access measures does the study use"),
+        "phrases": ("accessibility indicators", "access barrier indicators", "healthcare access measures"), "keywords": ("healthcare", "accessibility", "barrier", "indicators", "measures", "hrsa"),
+        "evidence_phrases": ("healthcare access-barrier score", "modeled health prevalence", "distance percentile"),
+        "source_query": "health indicators socioeconomic insurance HRSA distance accessibility access barrier score limitations",
+    },
+    {
+        "answer": "Engine v2 reports directed road-network path distance to a nearest facility record with snapping and connector details. Engine v3 adds nearest network distance, cumulative facility-record opportunities within selected distance thresholds, and count-based Hansen-style potential. Facility-record counts are not capacity; neither engine establishes service availability or travel time.",
+        "aliases": ("what are engine v2 and engine v3", "explain engine v2 and v3", "how do the accessbridge engines differ"),
+        "phrases": ("engine v2", "engine v3", "network engine"), "keywords": ("engine", "v2", "v3", "network", "opportunities", "hansen"),
+        "evidence_phrases": ("Engine v2", "Engine v3", "facility-record opportunities"),
+        "source_query": "Engine v2 directed network path distance Engine v3 facility opportunities Hansen count capacity",
+    },
+    {
+        "answer": "The documented primary association analysis uses pairwise-complete Spearman rank correlations with average ranks for ties and reports no p-values. The separate spatial-statistics prototype documents Moran’s I, Local Moran’s I (LISA), and Getis-Ord Gi* with permutation inference, plus exploratory ecological regression; those analyses are exploratory and non-causal.",
+        "aliases": ("what spatial statistics and analytical methods are used", "which statistical methods are used", "explain the spatial analysis methods"),
+        "phrases": ("spatial statistics", "analytical methods", "statistical methods"), "keywords": ("spatial", "statistics", "moran", "spearman", "methods", "analysis"),
+        "evidence_phrases": ("Spearman rank correlation", "Moran's I", "Getis-Ord Gi*"),
+        "source_query": "Spearman rank correlation pairwise complete no p-values Moran LISA Getis Ord Gi permutation inference spatial statistics",
+    },
+    {
+        "answer": "The documentation records source vintages, geographic selection rules, formulas, validation checks, sensitivity analyses, and provenance manifests/checksums for relevant inputs and runs. Reproduction depends on using the documented source versions and method settings; mutable sources such as HRSA require their retrieval date.",
+        "aliases": ("how is data provenance documented", "is the research reproducible", "how can the analysis be reproduced"),
+        "phrases": ("data provenance", "research reproducibility", "reproduce the analysis"), "keywords": ("provenance", "reproducibility", "reproduce", "sources", "checksums", "validation"),
+        "evidence_phrases": ("source vintages", "provenance manifests", "input checksums"),
+        "source_query": "data provenance reproducibility source vintages formulas validation sensitivity checksums manifests",
+    },
+    {
+        "answer": "The study is ecological and descriptive, uses area-level estimates, and does not establish individual-level relationships, causality, prediction, or a validated allocation index. PLACES uncertainty is not propagated; results do not adjust for spatial dependence, confounding, or multiple comparisons. Composite results depend on selected indicators, weights, and data availability.",
+        "aliases": ("what are the research limitations", "how should results be interpreted", "what uncertainty should be considered"),
+        "phrases": ("research limitations", "interpretation and limitations", "study uncertainty"), "keywords": ("limitations", "uncertainty", "interpretation", "causality", "ecological", "descriptive"),
+        "evidence_phrases": ("ecological and descriptive", "does not establish causality", "PLACES estimates are modeled"),
+        "source_query": "ecological descriptive limitations uncertainty causality spatial dependence confounding multiple comparisons interpretation",
+    },
+    {
+        "answer": "No. Facility records establish that a source dataset contains a listed record under its documented filters. They do not establish that a particular service is offered, currently operating, accepting patients, affordable, eligible for a resident, or available by appointment; record counts are not capacity.",
+        "aliases": ("do facility records establish service availability", "do listed facilities mean services are available", "does a facility record prove healthcare services are available"),
+        "phrases": ("service availability", "facility records", "available appointments"), "keywords": ("facility", "records", "service", "availability", "capacity", "appointments"),
+        "evidence_phrases": ("does not establish that a site offers a particular service", "facility record counts are not capacity"),
+        "source_query": "facility records do not establish service availability capacity appointments affordability eligibility operating",
+    },
+)
+
+_FAQ_MATCH_STOPWORDS = {
+    "a", "an", "and", "are", "can", "could", "does", "for", "how", "i", "is", "it", "me", "of", "on",
+    "or", "please", "the", "this", "to", "what", "which", "with", "would", "you",
+}
+
+
+def _normalize_faq_text(value: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def _match_faq(query: str) -> dict[str, Any] | None:
+    normalized = _normalize_faq_text(query)
+    if not normalized:
+        return None
+    tokens = set(normalized.split())
+    scored: list[tuple[float, dict[str, Any]]] = []
+    for entry in _FAQ_ENTRIES:
+        aliases = {_normalize_faq_text(alias) for alias in entry["aliases"]}
+        phrases = {_normalize_faq_text(phrase) for phrase in entry["phrases"]}
+        if normalized in aliases:
+            return entry
+        if any(f" {phrase} " in f" {normalized} " for phrase in phrases):
+            query_terms = tokens - _FAQ_MATCH_STOPWORDS
+            keyword_overlap = query_terms & set(entry["keywords"])
+            query_relevance = len(keyword_overlap) / max(1, len(query_terms))
+            if len(keyword_overlap) >= 2 and query_relevance >= 0.6:
+                scored.append((0.9, entry))
+                continue
+        keywords = set(entry["keywords"])
+        overlap = len(tokens & keywords)
+        coverage = overlap / len(keywords)
+        query_terms = tokens - _FAQ_MATCH_STOPWORDS
+        query_relevance = overlap / max(1, len(query_terms))
+        if overlap >= 3 and coverage >= 0.6 and query_relevance >= 0.6:
+            scored.append((coverage, entry))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    if not scored or scored[0][0] < 0.75 or (len(scored) > 1 and scored[0][0] - scored[1][0] < 0.15):
+        return None
+    return scored[0][1]
+
+
+def _local_faq_answer(entry: dict[str, Any]) -> dict[str, Any] | None:
+    passages = retrieve_documentation(entry["source_query"])
+    query_terms = {
+        term for term in re.findall(r"[a-z0-9]{3,}", entry["source_query"].casefold())
+        if term not in _FAQ_MATCH_STOPWORDS
+    }
+    passage_terms = {
+        term for passage in passages
+        for term in re.findall(r"[a-z0-9]{3,}", passage.get("excerpt", "").casefold())
+        if term not in _FAQ_MATCH_STOPWORDS
+    }
+    overlap = query_terms & passage_terms
+    has_anchor = any(
+        f" {_normalize_faq_text(phrase)} " in f" {_normalize_faq_text(passage.get('excerpt', ''))} "
+        for passage in passages
+        for phrase in entry["evidence_phrases"]
+    )
+    if not has_anchor or len(overlap) < 2 or len(overlap) / max(1, len(query_terms)) < 0.15:
+        return None
+    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    references = [
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        for item in documented
+    ]
+    evidence = [{
+        "tool": "retrieve_documentation",
+        "arguments": {"query": entry["source_query"]},
+        "data": {"passages": documented},
+        "source_references": references,
+    }]
+    return {
+        "explanation": entry["answer"],
+        "supporting_data": evidence,
+        "documented_evidence": documented,
+        "computed_results": [],
+        "ai_interpretation": "Not applicable; this is a locally generated FAQ answer based on documented facts, not AI-generated interpretation.",
+        "source_references": references,
+        "zcta_ids": [],
+        "facility_ids": [],
+        "disclaimer": _DISCLAIMER,
+    }
+
+
+def _local_tool_answer(
+    data: ResearchData,
+    tool: str,
+    arguments: dict[str, Any],
+    result: dict[str, Any],
+    source_names: list[str],
+    zctas: list[str],
+    explanation: str,
+) -> dict[str, Any]:
+    computed = {
+        "tool": tool,
+        "arguments": arguments,
+        "data": result,
+        "source_references": _tool_sources(data, source_names, zctas),
+    }
+    passages = retrieve_documentation(_LOCAL_MEASURES_DOCUMENT_QUERY)
+    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    doc_references = [
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        for item in documented
+    ]
+    references = []
+    seen: set[tuple[str, str]] = set()
+    for reference in [*doc_references, *computed["source_references"]]:
+        key = (reference.get("path", ""), reference.get("url", ""))
+        if key not in seen:
+            seen.add(key)
+            references.append(reference)
+    evidence = [{
+        "tool": "retrieve_documentation",
+        "arguments": {"query": _LOCAL_MEASURES_DOCUMENT_QUERY},
+        "data": {"passages": documented},
+        "source_references": doc_references,
+    }, computed]
+    return {
+        "explanation": explanation,
+        "supporting_data": evidence,
+        "documented_evidence": documented,
+        "computed_results": [computed],
+        "ai_interpretation": "Not applicable; this answer was generated deterministically from local AccessBridge data and documentation.",
+        "source_references": references,
+        "zcta_ids": sorted(set(_ids_from_evidence([computed], {"zcta5"}) + zctas)),
+        "facility_ids": _ids_from_evidence([computed], {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}),
+        "disclaimer": _DISCLAIMER,
+    }
+
+
+def _local_comparison_answer(data: ResearchData, zctas: list[str]) -> dict[str, Any]:
+    arguments = {"zcta5s": zctas}
+    result, source_names = execute_tool(data, "compare_zctas", arguments)
+    areas = {area["zcta5"]: area for area in result["areas"]}
+    summaries = []
+    for zcta in zctas:
+        area = areas.get(zcta)
+        if area is None:
+            summaries.append(f"ZCTA {zcta}: unavailable in the current study bundle")
+            continue
+        indicators = area["indicators"]
+        distance = indicators["nearest_hrsa_center_km"]["value"]
+        barrier = indicators["healthcare_access_barrier_score"]["value"]
+        network = (area.get("accessibility_measures") or {}).get("engine_v2") or {}
+        distance_text = f"{distance:,.3f} km" if isinstance(distance, (int, float)) else "unavailable"
+        barrier_text = f"{barrier:,.3f}/100" if isinstance(barrier, (int, float)) else "unavailable"
+        network_value = network.get("network_path_distance_m")
+        network_text = f"{network_value:,.3f} m" if isinstance(network_value, (int, float)) else "unavailable"
+        summaries.append(
+            f"ZCTA {zcta}: nearest HRSA site {distance_text} straight-line, access-barrier percentile {barrier_text}, "
+            f"Engine v2 network path {network_text}"
+        )
+    explanation = (
+        "Local computed comparison: " + "; ".join(summaries) + ". "
+        "The HRSA-distance percentile and network path distance are distinct descriptive measures; neither establishes travel time or causality."
+    )
+    return _local_tool_answer(data, "compare_zctas", arguments, result, source_names, zctas, explanation)
+
+
+def _local_facility_answer(data: ResearchData, zcta: str) -> dict[str, Any]:
+    arguments = {"zcta5": zcta}
+    result, source_names = execute_tool(data, "get_nearby_facilities", arguments)
+    facilities = result.get("facilities", [])
+    if not result.get("found"):
+        explanation = f"I cannot establish nearby facilities because ZCTA {zcta} is not in the current Lucas County study bundle."
+    elif result.get("site_metadata_available"):
+        if facilities:
+            details = []
+            for facility in facilities:
+                identity = facility.get("site_name") or facility.get("facility_id") or "Facility name unavailable"
+                distance = facility.get("straight_line_distance_km")
+                distance_text = f"{distance:,.3f} km straight-line" if isinstance(distance, (int, float)) else "distance unavailable"
+                details.append(f"{identity} ({facility.get('facility_id', 'ID unavailable')}): {distance_text}")
+            explanation = f"The local HRSA lookup found {len(facilities)} facility record(s) within {result['radius_km']:g} km of ZCTA {zcta}: " + "; ".join(details) + ". These records do not establish service availability or capacity."
+        else:
+            explanation = f"The local HRSA lookup found no facility records within {result['radius_km']:g} km of ZCTA {zcta}. This does not establish that no healthcare services are available."
+    elif facilities:
+        details = "; ".join(
+            f"{facility.get('facility_id', 'Facility ID unavailable')}: "
+            f"{facility.get('network_path_distance_m', 'distance unavailable')} m network path"
+            for facility in facilities
+        )
+        explanation = (
+            f"The local network results list these nearest facility records for ZCTA {zcta}: {details}. "
+            "Site names and coordinates are unavailable in this result bundle; these are network distances, not straight-line distances."
+        )
+    else:
+        explanation = f"No nearby facility records with a distance result are available for ZCTA {zcta} in the current local bundle."
+    return _local_tool_answer(data, "get_nearby_facilities", arguments, result, source_names, [zcta], explanation)
+
+
+def _local_zcta_measures_answer(data: ResearchData, zcta: str) -> dict[str, Any]:
+    result, source_names = execute_tool(data, "get_zcta_indicators", {"zcta5": zcta})
+    computed = {
+        "tool": "get_zcta_indicators",
+        "arguments": {"zcta5": zcta},
+        "data": result,
+        "source_references": _tool_sources(data, source_names, [zcta]),
+    }
+    passages = retrieve_documentation(_LOCAL_MEASURES_DOCUMENT_QUERY)
+    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    doc_references = [
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        for item in documented
+    ]
+
+    if not result.get("found"):
+        explanation = f"I cannot establish the available measures because ZCTA {zcta} is not in the current Lucas County study bundle."
+    elif not documented:
+        explanation = f"I cannot establish the methodology for ZCTA {zcta} because no relevant documentation passage was retrieved. The computed data result is available below."
+    else:
+        indicators = result["indicators"]
+        access = result.get("accessibility_measures") or {}
+
+        def display(value: Any) -> str:
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                return "unavailable"
+            return f"{value:.3g}" if 0 < abs(value) < 0.001 else f"{value:,.3f}"
+
+        items = [
+            f"nearest HRSA center distance: {display(indicators['nearest_hrsa_center_km']['value'])} km (straight-line)",
+            f"healthcare access-barrier score: {display(indicators['healthcare_access_barrier_score']['value'])}/100",
+        ]
+        v2 = access.get("engine_v2")
+        if v2 and v2.get("network_path_distance_m") is not None:
+            items.append(f"Engine v2 directed network path distance: {display(v2['network_path_distance_m'])} m")
+        v3 = access.get("engine_v3")
+        if v3:
+            opportunities = v3.get("cumulative_facility_opportunities_within_m") or {}
+            if opportunities:
+                counts = ", ".join(f"{int(distance) / 1000:g} km: {count}" for distance, count in sorted(opportunities.items(), key=lambda pair: int(pair[0])))
+                items.append(f"Engine v3 facility-record opportunities: {counts}")
+            potentials = v3.get("hansen_count_potential_by_decay_scale_m") or {}
+            if potentials:
+                values = ", ".join(f"{int(distance) / 1000:g} km decay: {display(value)}" for distance, value in sorted(potentials.items(), key=lambda pair: int(pair[0])))
+                items.append(f"Engine v3 count-based Hansen potential: {values}")
+        for key in ("health_need_score", "social_disadvantage_score", "exploratory_composite_score"):
+            value = indicators[key]["value"]
+            items.append(f"{indicators[key]['label']}: {display(value)} {indicators[key]['units']}")
+        explanation = (
+            f"For ZCTA {zcta}, the local bundle reports: " + "; ".join(items) + ". "
+            "The straight-line HRSA measure differs from the directed network result. These are descriptive area-level measures; "
+            "they do not establish travel time, service availability, or facility capacity. Missing values are reported as unavailable."
+        )
+
+    references = []
+    seen: set[tuple[str, str]] = set()
+    for reference in [*doc_references, *computed["source_references"]]:
+        key = (reference.get("path", ""), reference.get("url", ""))
+        if key not in seen:
+            seen.add(key)
+            references.append(reference)
+    evidence = [{
+        "tool": "retrieve_documentation",
+        "arguments": {"query": _LOCAL_MEASURES_DOCUMENT_QUERY},
+        "data": {"passages": documented},
+        "source_references": doc_references,
+    }, computed]
+    return {
+        "explanation": explanation,
+        "supporting_data": evidence,
+        "documented_evidence": documented,
+        "computed_results": [computed],
+        "ai_interpretation": "Not applicable; this answer was generated deterministically from local AccessBridge data and documentation.",
+        "source_references": references,
+        "zcta_ids": [zcta] if result.get("found") else [],
+        "facility_ids": _ids_from_evidence([computed], {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}),
+        "disclaimer": _DISCLAIMER,
+    }
 
 
 async def _openai_completion(
@@ -686,10 +1167,25 @@ async def _openai_completion(
         raise RuntimeError(f"Could not reach the model provider: {exc}") from exc
     if response.is_error:
         try:
-            detail = response.json().get("error", {}).get("message", "The model provider rejected the request.")
+            error = response.json().get("error", {})
+            detail = str(error.get("message", "The model provider rejected the request."))
+            code = str(error.get("code") or error.get("type") or "").lower()
         except (ValueError, AttributeError):
             detail = "The model provider rejected the request."
-        raise RuntimeError(f"OpenAI API returned HTTP {response.status_code}: {detail}")
+            code = ""
+        safe_detail = _redact_provider_detail(detail, api_key)
+        _LOGGER.warning("OpenAI provider returned HTTP %s: %s", response.status_code, safe_detail)
+        if response.status_code == 429:
+            if code == "insufficient_quota" or re.search(r"quota|insufficient.{0,20}credit|billing", detail, re.IGNORECASE):
+                raise AssistantProviderError(
+                    "AccessBridge AI needs API credits or billing attention. Please contact the service administrator.",
+                    503,
+                )
+            raise AssistantProviderError(
+                "AccessBridge AI is temporarily rate limited. Please wait a moment and try again.",
+                429,
+            )
+        raise AssistantProviderError(f"OpenAI API returned HTTP {response.status_code}: {safe_detail}", 502)
     try:
         return response.json()["choices"][0]["message"]
     except (ValueError, KeyError, IndexError, TypeError) as exc:
@@ -701,22 +1197,51 @@ async def answer_question(
     query: str,
     zcta_context: list[str],
 ) -> dict[str, Any]:
-    api_key, model, base_url = configured_api()
+    local_route = _local_query_route(query)
+    if local_route is not None:
+        intent, zctas = local_route
+        if intent == "measures":
+            return _local_zcta_measures_answer(data, zctas[0])
+        if intent == "compare_zctas":
+            return _local_comparison_answer(data, zctas)
+        if intent == "get_nearby_facilities":
+            return _local_facility_answer(data, zctas[0])
+
+    faq_entry = _match_faq(query)
+    if faq_entry is not None:
+        faq_answer = _local_faq_answer(faq_entry)
+        if faq_answer is not None:
+            return faq_answer
+
+    provider, api_key, model, base_url = configured_provider()
     if not api_key:
-        raise RuntimeError("OPENAI_API_KEY is not configured on the backend.")
+        key_name = "GEMINI_API_KEY" if provider == "gemini" else "OPENAI_API_KEY"
+        raise RuntimeError(f"{key_name} is not configured on the backend.")
     context = ", ".join(zcta_context) if zcta_context else "none"
+    documents = retrieve_documentation(query)
+    documentation_references = [{"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]} for item in documents]
+    documentation_evidence = [{
+        "tool": "retrieve_documentation",
+        "arguments": {"query": query},
+        "data": {"passages": [{"source": item["source"], "excerpt": item["excerpt"]} for item in documents]},
+        "source_references": documentation_references,
+    }]
+    retrieved_context = json.dumps(documentation_evidence[0]["data"], ensure_ascii=False)
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": _SYSTEM_PROMPT},
+        {"role": "system", "content": f"{_SYSTEM_PROMPT}\n\nRetrieved documentation (cite only these excerpts): {retrieved_context}"},
         {"role": "user", "content": f"Selected ZCTA context: {context}\n\nResearch question: {query}"},
     ]
-    evidence: list[dict[str, Any]] = []
+    evidence: list[dict[str, Any]] = list(documentation_evidence)
+    data_tool_count = 0
     tool_count = 0
 
     async with httpx.AsyncClient(timeout=httpx.Timeout(50.0, connect=10.0)) as client:
         for _ in range(_MAX_TOOL_ROUNDS):
-            message = await _openai_completion(
-                client, api_key, base_url, model, messages, "required" if not evidence else "auto"
-            )
+            tool_choice = "required" if not data_tool_count else "auto"
+            if provider == "gemini":
+                message = await _gemini_completion(api_key, model, messages, tool_choice)
+            else:
+                message = await _openai_completion(client, api_key, base_url, model, messages, tool_choice)
             tool_calls = message.get("tool_calls") or []
             if not tool_calls:
                 explanation = message.get("content")
@@ -735,6 +1260,9 @@ async def answer_question(
                 return {
                     "explanation": explanation.strip(),
                     "supporting_data": evidence,
+                    "documented_evidence": documentation_evidence[0]["data"]["passages"],
+                    "computed_results": [item for item in evidence if item["tool"] != "retrieve_documentation"],
+                    "ai_interpretation": explanation.strip(),
                     "source_references": references,
                     "zcta_ids": _ids_from_evidence(evidence, {"zcta5"}),
                     "facility_ids": _ids_from_evidence(
@@ -743,11 +1271,14 @@ async def answer_question(
                     "disclaimer": _DISCLAIMER,
                 }
 
-            messages.append({
+            assistant_message = {
                 "role": "assistant",
                 "content": message.get("content"),
                 "tool_calls": tool_calls,
-            })
+            }
+            if provider == "gemini" and "_gemini_model_content" in message:
+                assistant_message["_gemini_model_content"] = message["_gemini_model_content"]
+            messages.append(assistant_message)
             for call in tool_calls:
                 tool_count += 1
                 if tool_count > _MAX_TOOL_CALLS:
@@ -759,7 +1290,11 @@ async def answer_question(
                     if not isinstance(arguments, dict):
                         raise ValueError("Tool arguments must be a JSON object.")
                     result, source_names = execute_tool(data, name, arguments)
-                    sources = _tool_sources(data, source_names)
+                    data_tool_count += 1
+                    requested_zctas = [arguments["zcta5"]] if isinstance(arguments.get("zcta5"), str) else arguments.get("zcta5s")
+                    if not isinstance(requested_zctas, list):
+                        requested_zctas = [area["zcta5"] for area in result.get("areas", []) if isinstance(area.get("zcta5"), str)]
+                    sources = _tool_sources(data, source_names, requested_zctas if isinstance(requested_zctas, list) else None)
                     evidence.append({
                         "tool": name,
                         "arguments": arguments,

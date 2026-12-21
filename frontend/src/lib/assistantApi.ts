@@ -14,6 +14,9 @@ export interface AssistantEvidence {
 export interface AssistantAnswer {
   explanation: string;
   supporting_data: AssistantEvidence[];
+  documented_evidence: Array<{ source: string; excerpt: string }>;
+  computed_results: AssistantEvidence[];
+  ai_interpretation: string;
   source_references: AssistantSourceReference[];
   zcta_ids: string[];
   facility_ids: string[];
@@ -47,6 +50,9 @@ export async function askResearchAssistant(query: string, zctaIds: string[]): Pr
     if (
       typeof payload.explanation !== 'string'
       || !Array.isArray(payload.supporting_data)
+      || !Array.isArray(payload.documented_evidence)
+      || !Array.isArray(payload.computed_results)
+      || typeof payload.ai_interpretation !== 'string'
       || !Array.isArray(payload.source_references)
       || !Array.isArray(payload.zcta_ids)
       || !Array.isArray(payload.facility_ids)

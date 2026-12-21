@@ -19,13 +19,19 @@ describe('AI Research Assistant', () => {
         data: { areas: [{ zcta5: '43547' }, { zcta5: '43620' }] },
         source_references: [],
       }],
+      documented_evidence: [{ source: 'docs/methodology.md', excerpt: 'Midrank percentiles are used.' }],
+      computed_results: [{
+        tool: 'compare_zctas', arguments: { zcta5s: ['43547', '43620'] }, data: { areas: [] }, source_references: [],
+      }],
+      ai_interpretation: 'The available data show different poverty estimates.',
       source_references: [{ label: 'ACS data', url: 'https://data.census.gov' }],
       zcta_ids: ['43547', '43620'],
       facility_ids: ['BPS-H80-1'],
       disclaimer: 'Area-level exploratory data; not clinical advice.',
     });
 
-    render(<AIAssistant initialZctaIds={['43547']} />);
+    const onSelectZcta = vi.fn(() => true);
+    render(<AIAssistant initialZctaIds={['43547']} onSelectZcta={onSelectZcta} />);
     fireEvent.change(screen.getByLabelText('Research question'), {
       target: { value: 'Compare poverty in these areas.' },
     });
@@ -42,6 +48,9 @@ describe('AI Research Assistant', () => {
     expect(screen.getByText(/BPS-H80-1/)).toBeTruthy();
     expect(screen.getByText('Area-level exploratory data; not clinical advice.')).toBeTruthy();
     expect(screen.getByText('compare zctas')).toBeTruthy();
+    expect(screen.getByText('Midrank percentiles are used.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '43547' }));
+    expect(onSelectZcta).toHaveBeenCalledWith('43547');
   });
 
   it('surfaces service errors and validates the ZCTA context', async () => {

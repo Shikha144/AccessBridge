@@ -38,7 +38,7 @@ export default function AccessBridgeApp() {
           </Suspense>
       : section === 'assistant'
         ? <Suspense fallback={<main className="load-screen"><p role="status">Loading the AI Research Assistant…</p></main>}>
-            <AIAssistant initialZctaIds={[...(selected ? [selected] : []), ...compared]} />
+            <AIAssistant initialZctaIds={[...(selected ? [selected] : []), ...compared]} onSelectZcta={(zcta) => { if (!data.areas.has(zcta)) return false; setSelected(zcta); setSection('explore'); return true; }} />
           </Suspense>
       : section !== 'explore'
         ? <ResearchDashboard section={section} data={data} onExplore={() => setSection('explore')} onNetworkAccessibility={() => setSection('network_accessibility')} onResearchMethods={() => setSection('research_methods')} />
