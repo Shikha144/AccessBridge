@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "manifest_id": "accessbridge-backend-hrsa-2026-12-21",
+  "dataset": "HRSA Health Center Service Delivery and Look-Alike Sites",
+  "publisher": "U.S. Health Resources and Services Administration, Bureau of Primary Health Care",
+  "vintage_label": "Backend facility lookup source with HRSA Data Warehouse Record Create Date 2026-12-21; distinct from the December 15 prototype and November 11 frozen snapshot",
+  "source": {
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "original_filename": "Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "retrieved_date": "2026-12-21",
+    "retrieval_date_note": "The local file LastWriteTimeUtc is 2026-12-21 and all rows report Data Warehouse Record Create Date 12/21/2026. A separate network retrieval timestamp was not captured.",
+    "bytes": 13209510,
+    "sha256": "3cef1a0168777f540293cd3a3bda8d32f873b093bf47a462a5700f7c278994f6",
+    "record_count": 18469,
+    "header_column_count": 56,
+    "record_create_date": "12/21/2026"
+  },
+  "selection": {
+    "study_area": "Lucas County, Ohio",
+    "county_fips": "39095",
+    "criteria": [
+      {"field": "Site State Abbreviation", "operator": "equals", "value": "OH"},
+      {"field": "State and County Federal Information Processing Standard Code", "operator": "equals", "value": "39095"},
+      {"field": "Site Status Description", "operator": "equals", "value": "Active"},
+      {"field": "Health Center Type", "operator": "equals", "value": "Federally Qualified Health Center (FQHC)"},
+      {"field": "Health Center Type Description", "operator": "equals", "value": "Service Site"},
+      {
+        "fields": [
+          "Geocoding Artifact Address Primary X Coordinate",
+          "Geocoding Artifact Address Primary Y Coordinate"
+        ],
+        "operator": "finite longitude/latitude within valid ranges",
+        "longitude_range": [-180, 180],
+        "latitude_range": [-90, 90]
+      }
+    ],
+    "counts": {
+      "source_records": 18469,
+      "lucas_county_records_all_types": 46,
+      "lucas_county_fqhc_service_sites_with_valid_coordinates": 41,
+      "lucas_county_selected_unique_bphc_identifiers": 41
+    },
+    "lucas_county_selected_location_type_counts": {
+      "Permanent": 17,
+      "Seasonal": 10,
+      "Mobile": 14
+    },
+    "validation": {
+      "selected_identifiers_are_nonempty_and_unique": true,
+      "selected_coordinates_are_finite_and_in_range": true,
+      "invalid_or_missing_coordinates_are_excluded": true,
+      "duplicate_coordinate_records_are_preserved": true
+    }
+  },
+  "historical_sources": {
+    "december_15_prototype_manifest": "hrsa_source_manifest.json",
+    "december_15_sha256": "b7f84ba0860a72b9df9961c8c3dc09d506fd501a8a0e4ed3a680909c9c1e6196",
+    "november_11_frozen_snapshot_sha256": "142e198931ff3f23802ddba071eda45abb10778af115d0c7c6841210d9f99f37",
+    "preservation_note": "This manifest is separate from historical manifests and does not revise the frozen November 11 snapshot, December 15 prototype inputs, or artifacts derived from either source."
+  },
+  "attribution": "Source: U.S. Health Resources and Services Administration (HRSA), Bureau of Primary Health Care (BPHC), Health Center Service Delivery and Look-Alike Sites. This is a separately identified backend facility-lookup input, not the December 15 prototype source or November 11 frozen source."
+}

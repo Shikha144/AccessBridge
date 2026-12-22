@@ -28,6 +28,7 @@ _facility_input_dir = Path(os.getenv(
     "research/network_accessibility_prototype/inputs/lucas_county",
 ))
 FACILITY_INPUT_DIR = _facility_input_dir if _facility_input_dir.is_absolute() else ROOT / _facility_input_dir
+FACILITY_MANIFEST_NAME = os.getenv("ACCESSBRIDGE_HRSA_MANIFEST", "hrsa_source_manifest.json")
 _LOGGER = logging.getLogger(__name__)
 
 DOCUMENT_SOURCES = (
@@ -250,7 +251,8 @@ class ResearchData:
             references.append(item)
 
         for name in names:
-            add(dict(_CITATIONS[name]))
+            if name != "hrsa":
+                add(dict(_CITATIONS[name]))
         if "metrics" in names or "manifest" in names:
             sources = self.manifest.get("sources", {})
             for source_key in ("cdc_places_values", "acs_values", "hrsa_health_centers"):
@@ -277,11 +279,20 @@ class ResearchData:
                     if isinstance(url, str):
                         add({"label": str(source.get("dataset_name") or source.get("source") or source_key),
                              "url": url})
-        if "hrsa" in names and self.facility_provenance:
-            url = self.facility_provenance.get("source_url")
-            if isinstance(url, str):
-                add({"label": "HRSA Health Center Service Delivery and Look-Alike Sites",
-                     "url": url})
+        if "hrsa" in names:
+            provenance = self.facility_provenance
+            if provenance:
+                label = "HRSA Health Center Service Delivery and Look-Alike Sites"
+                vintage = provenance.get("vintage_label")
+                if isinstance(vintage, str) and vintage:
+                    label = f"{label} — {vintage}"
+                add({
+                    "label": label,
+                    "path": provenance.get("manifest_name") or _CITATIONS["hrsa"]["path"],
+                    "url": provenance.get("source_url"),
+                })
+            else:
+                add(dict(_CITATIONS["hrsa"]))
         return references
 
 
@@ -311,14 +322,16 @@ def _engine_v3_rows(document: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {row["zcta5"]: row for row in rows if isinstance(row.get("zcta5"), str)}
 
 
-def _load_facilities(input_dir: Path) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+def _load_facilities(
+    input_dir: Path, manifest_name: str = FACILITY_MANIFEST_NAME,
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
     csv_path = input_dir / "Health_Center_Service_Delivery_and_LookAlike_Sites.csv"
-    manifest_path = input_dir / "hrsa_source_manifest.json"
+    manifest_path = input_dir / manifest_name
     if not csv_path.exists() and not manifest_path.exists():
         return None, None
     if not csv_path.is_file() or not manifest_path.is_file():
         raise ResearchDataError(
-            "The HRSA facility CSV and hrsa_source_manifest.json must both be available."
+            f"The HRSA facility CSV and {manifest_name} must both be available."
         )
     try:
         provenance = _read_json(manifest_path)
@@ -328,9 +341,11 @@ def _load_facilities(input_dir: Path) -> tuple[list[dict[str, Any]] | None, dict
             raise ResearchDataError("The HRSA facility CSV does not match its provenance manifest.")
         selected: list[dict[str, Any]] = []
         seen_ids: set[str] = set()
+        source_record_count = 0
         with csv_path.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             for row in reader:
+                source_record_count += 1
                 if (
                     row.get(_FACILITY_COLUMNS["state"], "").strip() != "OH"
                     or row.get(_FACILITY_COLUMNS["county_fips"], "").strip() != "39095"
@@ -360,6 +375,11 @@ def _load_facilities(input_dir: Path) -> tuple[list[dict[str, Any]] | None, dict
                     "latitude": latitude,
                     "longitude": longitude,
                 })
+        expected_source_records = source.get("record_count")
+        if expected_source_records is not None and source_record_count != expected_source_records:
+            raise ResearchDataError(
+                f"HRSA source record-count mismatch: expected {expected_source_records}, found {source_record_count}."
+            )
         expected = provenance["selection"]["counts"]["lucas_county_fqhc_service_sites_with_valid_coordinates"]
         if len(selected) != expected:
             raise ResearchDataError(
@@ -369,6 +389,9 @@ def _load_facilities(input_dir: Path) -> tuple[list[dict[str, Any]] | None, dict
             "source_url": source["url"],
             "vintage_label": provenance.get("vintage_label"),
             "retrieved_completed_utc": source.get("retrieved_completed_utc"),
+            "retrieved_date": source.get("retrieved_date"),
+            "source_record_count": source_record_count,
+            "manifest_name": manifest_name,
         }
     except ResearchDataError:
         raise

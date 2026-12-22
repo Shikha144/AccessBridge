@@ -99,6 +99,7 @@ research/network_accessibility_prototype/inputs/*
 research/network_accessibility_prototype/inputs/lucas_county/*
 !research/network_accessibility_prototype/inputs/lucas_county/Health_Center_Service_Delivery_and_LookAlike_Sites.csv
 !research/network_accessibility_prototype/inputs/lucas_county/hrsa_source_manifest.json
+!research/network_accessibility_prototype/inputs/lucas_county/hrsa_source_manifest_backend_2026-12-21.json
 !research/network_accessibility_prototype/inputs/lucas_county/acsdt5y2023-b01003.dat
 !research/network_accessibility_prototype/inputs/lucas_county/acs_source_manifest.json
 !research/network_accessibility_prototype/inputs/lucas_county/demand_locations_acs_2023.json

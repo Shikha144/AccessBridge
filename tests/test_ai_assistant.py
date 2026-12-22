@@ -1,4 +1,7 @@
 import asyncio
+import csv
+import hashlib
+import json
 import logging
 import sys
 from types import ModuleType, SimpleNamespace
@@ -304,6 +307,152 @@ def test_unknown_zcta_is_returned_as_missing_not_zero():
     }
 
 
+def _write_hrsa_fixture(input_dir, rows):
+    input_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = input_dir / "Health_Center_Service_Delivery_and_LookAlike_Sites.csv"
+    fields = list(assistant_service._FACILITY_COLUMNS.values())
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    raw = csv_path.read_bytes()
+    manifest = {
+        "vintage_label": "Test HRSA vintage 2026-12-21",
+        "source": {
+            "url": "https://data.hrsa.gov/test.csv",
+            "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "record_count": len(rows),
+            "retrieved_date": "2026-12-21",
+        },
+        "selection": {"counts": {"lucas_county_fqhc_service_sites_with_valid_coordinates": 1}},
+    }
+    (input_dir / "test_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return csv_path
+
+
+def _hrsa_row(**changes):
+    row = {column: "" for column in assistant_service._FACILITY_COLUMNS.values()}
+    row.update({
+        "BPHC Assigned Number": "BPHC-1",
+        "Site Name": "Lucas Test Health Center",
+        "Site State Abbreviation": "OH",
+        "State and County Federal Information Processing Standard Code": "39095",
+        "Site Status Description": "Active",
+        "Health Center Type": "Federally Qualified Health Center (FQHC)",
+        "Health Center Type Description": "Service Site",
+        "Geocoding Artifact Address Primary X Coordinate": "-83.55",
+        "Geocoding Artifact Address Primary Y Coordinate": "41.65",
+        "Health Center Location Type Description": "Permanent",
+    })
+    row.update(changes)
+    return row
+
+
+def test_hrsa_loader_validates_size_checksum_selection_coordinates_and_vintage(tmp_path):
+    rows = [
+        _hrsa_row(),
+        _hrsa_row(**{"BPHC Assigned Number": "OUTSIDE", "State and County Federal Information Processing Standard Code": "39099"}),
+        _hrsa_row(**{"BPHC Assigned Number": "BAD-COORD", "Geocoding Artifact Address Primary Y Coordinate": "91"}),
+    ]
+    _write_hrsa_fixture(tmp_path, rows)
+
+    facilities, provenance = assistant_service._load_facilities(tmp_path, "test_manifest.json")
+
+    assert [facility["facility_id"] for facility in facilities] == ["BPHC-1"]
+    assert provenance["vintage_label"] == "Test HRSA vintage 2026-12-21"
+    assert provenance["retrieved_date"] == "2026-12-21"
+    assert provenance["source_record_count"] == 3
+
+
+def test_backend_hrsa_manifest_is_complete_and_vintage_specific():
+    manifest_path = (
+        assistant_service.ROOT
+        / "research/network_accessibility_prototype/inputs/lucas_county/hrsa_source_manifest_backend_2026-12-21.json"
+    )
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source = manifest["source"]
+    counts = manifest["selection"]["counts"]
+
+    assert source["url"].startswith("https://data.hrsa.gov/")
+    assert source["retrieved_date"] == "2026-12-21"
+    assert source["bytes"] == 13_209_510
+    assert len(source["sha256"]) == 64
+    assert source["record_count"] == 18_469 == counts["source_records"]
+    assert counts["lucas_county_fqhc_service_sites_with_valid_coordinates"] == 41
+    assert sum(manifest["selection"]["lucas_county_selected_location_type_counts"].values()) == 41
+    assert "distinct from the December 15 prototype" in manifest["vintage_label"]
+    assert manifest["historical_sources"]["november_11_frozen_snapshot_sha256"] == (
+        "142e198931ff3f23802ddba071eda45abb10778af115d0c7c6841210d9f99f37"
+    )
+
+
+@pytest.mark.parametrize("missing", ["csv", "manifest"])
+def test_hrsa_loader_rejects_missing_csv_or_manifest(tmp_path, missing):
+    csv_path = _write_hrsa_fixture(tmp_path, [_hrsa_row()])
+    if missing == "csv":
+        csv_path.unlink()
+    else:
+        (tmp_path / "test_manifest.json").unlink()
+
+    with pytest.raises(assistant_service.ResearchDataError, match="must both be available"):
+        assistant_service._load_facilities(tmp_path, "test_manifest.json")
+
+
+def test_hrsa_loader_rejects_checksum_mismatch(tmp_path):
+    csv_path = _write_hrsa_fixture(tmp_path, [_hrsa_row()])
+    manifest_path = tmp_path / "test_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["source"]["sha256"] = "0" * 64
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(assistant_service.ResearchDataError, match="does not match its provenance manifest"):
+        assistant_service._load_facilities(tmp_path, "test_manifest.json")
+
+
+def test_hrsa_loader_rejects_file_size_mismatch(tmp_path):
+    _write_hrsa_fixture(tmp_path, [_hrsa_row()])
+    manifest_path = tmp_path / "test_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["source"]["bytes"] += 1
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(assistant_service.ResearchDataError, match="does not match its provenance manifest"):
+        assistant_service._load_facilities(tmp_path, "test_manifest.json")
+
+
+def test_hrsa_loader_rejects_selection_count_mismatch(tmp_path):
+    _write_hrsa_fixture(tmp_path, [_hrsa_row()])
+    manifest_path = tmp_path / "test_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["selection"]["counts"]["lucas_county_fqhc_service_sites_with_valid_coordinates"] = 2
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(assistant_service.ResearchDataError, match="selection mismatch: expected 2, found 1"):
+        assistant_service._load_facilities(tmp_path, "test_manifest.json")
+
+
+def test_health_reports_loaded_facility_source_provenance(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    data = sample_data()
+    data.facility_provenance.update({
+        "vintage_label": "Backend HRSA source 2026-12-21",
+        "retrieved_date": "2026-12-21",
+        "source_record_count": 18469,
+        "manifest_name": "hrsa_source_manifest_backend_2026-12-21.json",
+    })
+    monkeypatch.setattr(main, "research_data", lambda: data)
+
+    result = main.health()
+
+    assert result["facility_source_available"] is True
+    assert result["facility_source_vintage"] == "Backend HRSA source 2026-12-21"
+    assert result["facility_source_retrieved_date"] == "2026-12-21"
+    assert result["facility_source_record_count"] == 18469
+    assert result["facility_source_manifest"] == "hrsa_source_manifest_backend_2026-12-21.json"
+
+
 def test_answer_requires_tool_output_and_returns_structured_evidence(monkeypatch):
     data = sample_data()
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
@@ -417,13 +566,19 @@ def test_nearby_facility_question_uses_local_facility_tool_without_provider(monk
         lambda: (_ for _ in ()).throw(AssertionError("Provider must not be configured for a local facility lookup.")),
     )
 
-    result = asyncio.run(assistant_service.answer_question(
-        sample_data(), "Show nearby HRSA facilities for ZCTA 43547.", [],
-    ))
+    data = sample_data()
+    data.facility_provenance.update({
+        "vintage_label": "Backend HRSA source 2026-12-21",
+        "manifest_name": "hrsa_source_manifest_backend_2026-12-21.json",
+    })
+    result = asyncio.run(assistant_service.answer_question(data, "Show nearby HRSA facilities for ZCTA 43547.", []))
 
     computed = result["computed_results"][0]
     assert computed["tool"] == "get_nearby_facilities"
     assert computed["data"]["site_metadata_available"] is True
+    assert computed["data"]["facility_source_vintage"] == "Backend HRSA source 2026-12-21"
+    hrsa_reference = next(reference for reference in result["source_references"] if "hrsa_source_manifest_backend_2026-12-21.json" in reference.get("path", ""))
+    assert "Backend HRSA source 2026-12-21" in hrsa_reference["label"]
     assert computed["data"]["facilities"][0]["facility_id"] == "BPS-1"
     assert computed["data"]["facilities"][0]["straight_line_distance_km"] == 0
     assert "BPS-1" in result["explanation"]
