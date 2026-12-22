@@ -74,13 +74,16 @@ def health() -> dict[str, object]:
         provider, api_key, model = "invalid", None, ""
         provider_error = str(exc)
     try:
-        row_count = len(research_data().areas)
+        data = research_data()
+        row_count = len(data.areas)
         data_available = True
         data_error = None
+        facility_source = data.facility_provenance or {}
     except ResearchDataError as exc:
         row_count = 0
         data_available = False
         data_error = str(exc)
+        facility_source = {}
     return {
         "status": "ok" if data_available and provider_error is None else "degraded",
         "data_available": data_available,
@@ -90,6 +93,11 @@ def health() -> dict[str, object]:
         "model": model,
         "provider_error": provider_error,
         "data_error": data_error,
+        "facility_source_available": bool(facility_source),
+        "facility_source_vintage": facility_source.get("vintage_label"),
+        "facility_source_retrieved_date": facility_source.get("retrieved_date"),
+        "facility_source_record_count": facility_source.get("source_record_count"),
+        "facility_source_manifest": facility_source.get("manifest_name"),
     }
 
 

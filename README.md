@@ -214,9 +214,13 @@ references are returned separately from the generated explanation; missing measu
    `frontend/public/research-engine-v2/`, and `frontend/public/research-engine-v3/`. The Ohio
    metrics and manifest are required; Engine v2/v3 results are optional and are reported as
    unavailable if absent.
-3. If the verified HRSA CSV and `hrsa_source_manifest.json` are available, set
-   `ACCESSBRIDGE_HRSA_INPUT_DIR` to their directory to return site names and straight-line
-   distances. Without those source files, the assistant uses the published Engine v2
+3. If the verified HRSA CSV is provisioned, set `ACCESSBRIDGE_HRSA_INPUT_DIR` to its directory.
+   Set `ACCESSBRIDGE_HRSA_MANIFEST` to the matching manifest filename in that directory. The
+   December 15 prototype manifest remains `hrsa_source_manifest.json`; the separately identified
+   backend source dated December 21, 2026 uses `hrsa_source_manifest_backend_2026-12-21.json`.
+   Never pair a CSV with a manifest from another source vintage. The HRSA CSV is not committed or
+   redistributed; provision the exact CSV separately and verify its size and SHA-256 against the
+   selected manifest. Without a verified source file, the assistant uses the published Engine v2
    nearest-facility result when available and clearly marks the missing site metadata.
 4. In one PowerShell terminal, install the small API dependency set and start FastAPI:
 
@@ -235,6 +239,45 @@ references are returned separately from the generated explanation; missing measu
 
    Vite proxies `/api` to `http://localhost:8000`. Open the URL printed by Vite and choose
    **AI Assistant** in the navigation.
+
+### Provision the HRSA CSV on Render Free
+
+Render Free has an ephemeral runtime filesystem, so do not copy the HRSA CSV into a running
+instance. For the backend-only December 21, 2026 source, keep the CSV outside ordinary Git history
+and host that exact file at a fixed, versioned HTTPS asset URL (for example, one release asset or
+object-store key for this source version). The versioned manifest remains the provenance record;
+the asset URL is only a deployment transport URL. Do not set the asset URL to the mutable HRSA
+source URL, and do not publish unrelated HRSA data.
+
+In the Render service's Build Command, run provisioning after backend dependency installation:
+
+```text
+pip install -r backend/requirements.txt && python scripts/provision_hrsa_data.py
+```
+
+Set these service environment variables in Render. `ACCESSBRIDGE_HRSA_ASSET_URL` must be the
+actual fixed asset URL you create; it is intentionally not specified in this repository. For a
+public HTTPS asset URL, use a versioned path containing `2026-12-21` and leave the GitHub token
+unset. For a private GitHub Release, set the asset URL to the GitHub API endpoint for that release
+asset (`https://api.github.com/repos/Shikha144/AccessBridge/releases/assets/<asset-id>`) and set
+`ACCESSBRIDGE_GITHUB_TOKEN` to a fine-grained token scoped to this repository with **Contents:
+Read-only** permission. Keep the token out of the URL, source, and Build Command.
+
+```text
+ACCESSBRIDGE_HRSA_ASSET_URL=<fixed versioned HTTPS asset URL>
+ACCESSBRIDGE_HRSA_INPUT_DIR=research/network_accessibility_prototype/inputs/lucas_county
+ACCESSBRIDGE_HRSA_MANIFEST=hrsa_source_manifest_backend_2026-12-21.json
+ACCESSBRIDGE_GITHUB_TOKEN=<fine-grained Contents read-only token; required only for private GitHub API assets>
+```
+
+The build script downloads to a temporary file, checks size, SHA-256, CSV header width, and record
+count against the selected manifest, then atomically places the verified CSV in the build
+filesystem. A missing asset or any mismatch fails the build. Render deploys the built filesystem
+with the service, so the backend can validate the CSV against the same manifest at startup. The
+script never logs the asset URL, token, or provider response body. For private GitHub assets it
+uses the GitHub API's binary download endpoint and sends the token only in an Authorization
+header. GitHub documents that this endpoint accepts an API asset URL and requires Contents
+repository permission for fine-grained tokens. [GitHub release asset API](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
 
 To make one live Gemini request, set `AI_PROVIDER=gemini`, `GEMINI_API_KEY` to your Google AI
 Studio API key, and `GEMINI_MODEL=gemini-2.5-flash` in the root `.env`, then start or restart the
@@ -286,3 +329,4 @@ Research interests: Geospatial computing, graph algorithms, spatial statistics, 
 ## License and Disclaimer
 
 AccessBridge was independently designed and developed by the author. Original project code is distributed under the MIT License. Publicly available datasets from the CDC, U.S. Census Bureau, HRSA, and other sources retain their respective ownership, licensing, and usage terms.
+
