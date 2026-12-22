@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from functools import lru_cache
+from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +14,36 @@ from .assistant_service import AssistantProviderError, ResearchData, ResearchDat
 class AssistantRequest(BaseModel):
     query: str = Field(min_length=3, max_length=2000)
     zcta_ids: list[str] = Field(default_factory=list, max_length=5)
+
+
+class AssistantSourceReference(BaseModel):
+    label: str
+    path: str | None = None
+    url: str | None = None
+
+
+class AssistantEvidence(BaseModel):
+    tool: str
+    arguments: dict[str, Any]
+    data: Any
+    source_references: list[AssistantSourceReference]
+
+
+class AssistantDocumentedEvidence(BaseModel):
+    source: str
+    excerpt: str
+
+
+class AssistantAnswerResponse(BaseModel):
+    explanation: str
+    supporting_data: list[AssistantEvidence]
+    documented_evidence: list[AssistantDocumentedEvidence]
+    computed_results: list[AssistantEvidence]
+    ai_interpretation: str
+    source_references: list[AssistantSourceReference]
+    zcta_ids: list[str]
+    facility_ids: list[str]
+    disclaimer: str
 
 
 @lru_cache(maxsize=1)
@@ -62,7 +93,11 @@ def health() -> dict[str, object]:
     }
 
 
-@app.post("/api/assistant/query")
+@app.post(
+    "/api/assistant/query",
+    response_model=AssistantAnswerResponse,
+    response_model_exclude_none=True,
+)
 async def query_assistant(request: AssistantRequest) -> dict[str, object]:
     query = request.query.strip()
     if len(query) < 3:

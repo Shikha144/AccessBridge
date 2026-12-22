@@ -876,7 +876,19 @@ def test_api_returns_structured_answer_after_tool_use(monkeypatch):
     )
 
     assert response.status_code == 200
+    assert response.headers["content-type"].startswith("application/json")
     body = response.json()
+    assert {
+        "explanation",
+        "supporting_data",
+        "documented_evidence",
+        "computed_results",
+        "ai_interpretation",
+        "source_references",
+        "zcta_ids",
+        "facility_ids",
+        "disclaimer",
+    }.issubset(body)
     assert body["explanation"] == "The published bundle reports a 20% poverty estimate."
     assert body["computed_results"][0]["data"]["indicators"]["poverty_rate_pct"]["value"] == 20.0
     assert body["zcta_ids"] == ["43547"]
