@@ -72,4 +72,35 @@ describe('AI Research Assistant', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('OpenAI API unavailable.'));
   });
+
+  it('labels externally retrieved evidence and its retrieval limitation', async () => {
+    vi.mocked(api.askResearchAssistant).mockResolvedValue({
+      explanation: 'An external estimate is available with different methods and vintage.',
+      supporting_data: [],
+      documented_evidence: [{
+        source: 'CDC PLACES 2025', excerpt: 'Model-based estimate.', origin: 'external',
+        publisher: 'Centers for Disease Control and Prevention', url: 'https://data.cdc.gov/example',
+        dataset_vintage: '2025 release', limitations: 'Not an AccessBridge calculation.',
+      }],
+      computed_results: [],
+      ai_interpretation: 'Not applicable.',
+      source_references: [],
+      zcta_ids: [],
+      facility_ids: [],
+      disclaimer: 'Exploratory only.',
+      answer_mode: 'external',
+      retrieval_notice: 'PubMed retrieval was unavailable.',
+    });
+
+    render(<AIAssistant />);
+    fireEvent.change(screen.getByLabelText('Research question'), { target: { value: 'What is the current health estimate?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ask AccessBridge' }));
+
+    expect(await screen.findByText('External evidence')).toBeTruthy();
+    expect(screen.getByText('External source')).toBeTruthy();
+    expect(screen.getByText('Publisher: Centers for Disease Control and Prevention')).toBeTruthy();
+    expect(screen.getByText('Dataset vintage: 2025 release')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('PubMed retrieval was unavailable.');
+    expect(screen.getByRole('link', { name: 'CDC PLACES 2025' }).getAttribute('href')).toBe('https://data.cdc.gov/example');
+  });
 });

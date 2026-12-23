@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   askResearchAssistant,
   type AssistantAnswer,
@@ -17,9 +17,17 @@ export default function AIAssistant({ initialZctaIds = [], onSelectZcta }: { ini
   const [answer, setAnswer] = useState<AssistantAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const inFlight = useRef(false);
+  const requestId = useRef(0);
+
+  useEffect(() => () => {
+    requestId.current += 1;
+    inFlight.current = false;
+  }, []);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (inFlight.current) return;
     const cleanQuery = query.trim();
     const zctaIds = [...new Set(zctaText.split(',').map((item) => item.trim()).filter(Boolean))];
     if (cleanQuery.length < 3) {
@@ -35,12 +43,20 @@ export default function AIAssistant({ initialZctaIds = [], onSelectZcta }: { ini
     setLoading(true);
     setError(null);
     setAnswer(null);
+    inFlight.current = true;
+    const currentRequest = ++requestId.current;
     try {
-      setAnswer(await askResearchAssistant(cleanQuery, zctaIds));
+      const result = await askResearchAssistant(cleanQuery, zctaIds);
+      if (requestId.current === currentRequest) setAnswer(result);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+      if (requestId.current === currentRequest) {
+        setError(reason instanceof Error ? reason.message : 'The assistant request failed. Please try again.');
+      }
     } finally {
-      setLoading(false);
+      if (requestId.current === currentRequest) {
+        inFlight.current = false;
+        setLoading(false);
+      }
     }
   };
 
@@ -97,7 +113,14 @@ export default function AIAssistant({ initialZctaIds = [], onSelectZcta }: { ini
         {answer && (
           <section aria-label="Assistant response" className="assistant-answer">
             <h3>Research answer</h3>
+            <p className="assistant-evidence-origin">
+              {answer.answer_mode === 'combined' ? 'Combined local and external evidence' :
+                answer.answer_mode === 'external' ? 'External evidence' :
+                  answer.answer_mode === 'ai_synthesized' ? 'AI synthesis from retrieved evidence' :
+                    answer.answer_mode === 'insufficient' ? 'Evidence insufficient' : 'Local AccessBridge evidence'}
+            </p>
             <p className="assistant-explanation">{answer.explanation}</p>
+            {answer.retrieval_notice && <p role="status" className="assistant-retrieval-notice">{answer.retrieval_notice}</p>}
             {(answer.zcta_ids.length > 0 || answer.facility_ids.length > 0) && (
               <p className="assistant-identifiers">
                 {answer.zcta_ids.length > 0 && <><strong>ZCTAs:</strong> {answer.zcta_ids.map((id) => <button type="button" key={id} onClick={() => { if (onSelectZcta && !onSelectZcta(id)) setError(`ZCTA ${id} is not available in the current map.`); }}>{id}</button>)}</>}
@@ -106,8 +129,17 @@ export default function AIAssistant({ initialZctaIds = [], onSelectZcta }: { ini
               </p>
             )}
 
-            <h4>Documented evidence</h4>
-            {answer.documented_evidence.length ? <ul className="assistant-sources">{answer.documented_evidence.map((item) => <li key={`${item.source}-${item.excerpt}`}><small>{item.source}</small><p>{item.excerpt}</p></li>)}</ul> : <p>No relevant documentation passage was retrieved.</p>}
+            <h4>Research evidence</h4>
+            {answer.documented_evidence.length ? <ul className="assistant-sources">{answer.documented_evidence.map((item, index) => <li key={`${item.source}-${index}`}>
+              <small>{item.origin === 'external' ? 'External source' : 'AccessBridge documentation'}</small>
+              <p>{item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.source}</a> : item.source}</p>
+              {item.publisher && <small>Publisher: {item.publisher}</small>}
+              {item.dataset_vintage && <small>Dataset vintage: {item.dataset_vintage}</small>}
+              {item.published_date && <small>Published: {item.published_date}</small>}
+              {item.retrieved_at && <small>Retrieved: {item.retrieved_at}</small>}
+              <p>{item.excerpt}</p>
+              {item.limitations && <small>Limitation: {item.limitations}</small>}
+            </li>)}</ul> : <p>No relevant evidence passage was retrieved.</p>}
             <h4>Computed results</h4>
             <div className="assistant-evidence">
               {answer.computed_results.map((evidence, index) => (

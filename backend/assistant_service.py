@@ -15,6 +15,7 @@ import httpx
 from dotenv import load_dotenv
 
 from . import gemini_provider
+from . import online_retrieval
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=False)
@@ -770,7 +771,10 @@ async def _gemini_completion(
 def _tool_sources(
     data: ResearchData, names: list[str], zcta5s: list[str] | None = None,
 ) -> list[dict[str, str]]:
-    return data.source_references(*dict.fromkeys(names), zcta5s=zcta5s)
+    return [
+        {**reference, "origin": "local"}
+        for reference in data.source_references(*dict.fromkeys(names), zcta5s=zcta5s)
+    ]
 
 
 def _ids_from_evidence(evidence: list[dict[str, Any]], field_names: set[str]) -> list[str]:
@@ -886,11 +890,11 @@ def _local_ranking_answer(
 
     documentation_query = f"{label} indicator source interpretation geographic ranking"
     passages = retrieve_documentation(documentation_query)
-    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    documented = [{"source": item["source"], "excerpt": item["excerpt"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in passages]
     references = []
     seen: set[tuple[str, str]] = set()
     all_sources = _tool_sources(data, list(dict.fromkeys(source_names)), sorted(zctas)) + [
-        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"], "origin": "local", "publisher": "AccessBridge research documentation"}
         for item in documented
     ]
     for reference in all_sources:
@@ -914,6 +918,7 @@ def _local_ranking_answer(
         "zcta_ids": sorted(zctas),
         "facility_ids": [],
         "disclaimer": _DISCLAIMER,
+        "answer_mode": "local",
     }
 
 
@@ -948,7 +953,9 @@ def _local_query_route(query: str) -> tuple[str, list[str]] | None:
     return None
 
 
-def _local_insufficient_answer(data: ResearchData, query: str, zcta_context: list[str]) -> dict[str, Any]:
+def _local_insufficient_answer(
+    data: ResearchData, query: str, zcta_context: list[str], retrieval_notice: str | None = None,
+) -> dict[str, Any]:
     """Return an honest local response when the rules cannot support a question."""
     known_zctas = sorted({zcta for zcta in zcta_context if zcta in data.areas})
     return {
@@ -964,6 +971,8 @@ def _local_insufficient_answer(data: ResearchData, query: str, zcta_context: lis
         "zcta_ids": known_zctas,
         "facility_ids": [],
         "disclaimer": _DISCLAIMER,
+        "answer_mode": "insufficient",
+        "retrieval_notice": retrieval_notice,
     }
 
 
@@ -1100,9 +1109,9 @@ def _local_faq_answer(entry: dict[str, Any]) -> dict[str, Any] | None:
     )
     if not has_anchor or len(overlap) < 2 or len(overlap) / max(1, len(query_terms)) < 0.15:
         return None
-    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    documented = [{"source": item["source"], "excerpt": item["excerpt"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in passages]
     references = [
-        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"], "origin": "local", "publisher": "AccessBridge research documentation"}
         for item in documented
     ]
     evidence = [{
@@ -1121,6 +1130,7 @@ def _local_faq_answer(entry: dict[str, Any]) -> dict[str, Any] | None:
         "zcta_ids": [],
         "facility_ids": [],
         "disclaimer": _DISCLAIMER,
+        "answer_mode": "local",
     }
 
 
@@ -1140,9 +1150,9 @@ def _local_tool_answer(
         "source_references": _tool_sources(data, source_names, zctas),
     }
     passages = retrieve_documentation(_LOCAL_MEASURES_DOCUMENT_QUERY)
-    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    documented = [{"source": item["source"], "excerpt": item["excerpt"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in passages]
     doc_references = [
-        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"], "origin": "local", "publisher": "AccessBridge research documentation"}
         for item in documented
     ]
     references = []
@@ -1168,6 +1178,7 @@ def _local_tool_answer(
         "zcta_ids": sorted(set(_ids_from_evidence([computed], {"zcta5"}) + zctas)),
         "facility_ids": _ids_from_evidence([computed], {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}),
         "disclaimer": _DISCLAIMER,
+        "answer_mode": "local",
     }
 
 
@@ -1241,9 +1252,9 @@ def _local_zcta_measures_answer(data: ResearchData, zcta: str) -> dict[str, Any]
         "source_references": _tool_sources(data, source_names, [zcta]),
     }
     passages = retrieve_documentation(_LOCAL_MEASURES_DOCUMENT_QUERY)
-    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    documented = [{"source": item["source"], "excerpt": item["excerpt"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in passages]
     doc_references = [
-        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"], "origin": "local", "publisher": "AccessBridge research documentation"}
         for item in documented
     ]
 
@@ -1309,6 +1320,7 @@ def _local_zcta_measures_answer(data: ResearchData, zcta: str) -> dict[str, Any]
         "zcta_ids": [zcta] if result.get("found") else [],
         "facility_ids": _ids_from_evidence([computed], {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}),
         "disclaimer": _DISCLAIMER,
+        "answer_mode": "local",
     }
 
 
@@ -1364,44 +1376,235 @@ async def _openai_completion(
         raise RuntimeError("The model provider returned an invalid chat completion.") from exc
 
 
+@dataclass(frozen=True)
+class EvidenceAssessment:
+    status: str
+    reasons: tuple[str, ...]
+
+
+def _requires_current_information(query: str) -> bool:
+    return bool(re.search(
+        r"\b(?:current(?:ly)?|latest|newest|recent|today|as of|updated since|recently published)\b",
+        query.casefold(),
+    ))
+
+
+def _requested_indicator(query: str) -> str | None:
+    normalized = _normalize_faq_text(query)
+    patterns = (
+        ("foodinsecu_pct", r"\bfood insecurity\b"),
+        ("poverty_rate_pct", r"\bpoverty\b"),
+        ("diabetes_pct", r"\bdiabetes\b"),
+        ("high_blood_pressure_pct", r"\b(?:blood pressure|hypertension)\b"),
+        ("depression_pct", r"\bdepression\b"),
+        ("uninsured_population_pct", r"\b(?:uninsured|health insurance)\b"),
+        ("no_vehicle_household_rate_pct", r"\b(?:no vehicle|no car)\b"),
+    )
+    return next((indicator for indicator, pattern in patterns if re.search(pattern, normalized)), None)
+
+
+def assess_evidence_sufficiency(query: str, local_answer: dict[str, Any] | None) -> EvidenceAssessment:
+    """Explicit route-aware sufficiency policy; it does not assign an uncalibrated score."""
+    if _requires_current_information(query):
+        return EvidenceAssessment("external_required", ("The question asks for current or recent information.",))
+    if local_answer is None:
+        return EvidenceAssessment("local_insufficient", ("No deterministic local route or supported FAQ answered the question.",))
+
+    results = local_answer.get("computed_results", [])
+    if any(isinstance(item, dict) and isinstance(item.get("data"), dict) and item["data"].get("found") is False for item in results):
+        return EvidenceAssessment("local_insufficient", ("The requested geography is not present in the local study bundle.",))
+    indicator = _requested_indicator(query)
+    if indicator:
+        for item in results:
+            data = item.get("data", {}) if isinstance(item, dict) else {}
+            if not isinstance(data, dict):
+                continue
+            indicator_record = (data.get("indicators") or {}).get(indicator)
+            if isinstance(indicator_record, dict) and indicator_record.get("value") is None:
+                return EvidenceAssessment("local_partial", (f"The requested local measure {indicator} is unavailable.",))
+            for area in data.get("areas", []) if isinstance(data.get("areas"), list) else []:
+                record = (area.get("indicators") or {}).get(indicator) if isinstance(area, dict) else None
+                if isinstance(record, dict) and record.get("value") is None:
+                    return EvidenceAssessment("local_partial", (f"The requested local measure {indicator} is unavailable for at least one area.",))
+    documented = local_answer.get("documented_evidence") or []
+    if results or documented:
+        explanation = str(local_answer.get("explanation", "")).casefold()
+        if "cannot establish" in explanation:
+            return EvidenceAssessment("local_partial", ("The local response contains an unavailable result or limitation.",))
+        return EvidenceAssessment("local_sufficient", ("A local data result or verified documentation passage supports the question.",))
+    return EvidenceAssessment("local_insufficient", ("The local response contains no supporting evidence.",))
+
+
+def _online_references(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [{
+        "label": item["source"],
+        "url": item["source_url"],
+        "origin": "external",
+        "publisher": item.get("publisher"),
+        "published_date": item.get("published_date"),
+        "retrieved_at": item.get("retrieved_at"),
+        "dataset_vintage": item.get("dataset_vintage"),
+    } for item in items]
+
+
+def _with_retrieval_notice(answer: dict[str, Any], notice: str) -> dict[str, Any]:
+    result = dict(answer)
+    result["retrieval_notice"] = notice
+    return result
+
+
+def _answer_with_online_evidence(
+    local_answer: dict[str, Any] | None,
+    online: online_retrieval.RetrievalOutcome,
+    data: ResearchData,
+    query: str,
+    zctas: list[str],
+) -> dict[str, Any]:
+    answer = dict(local_answer) if local_answer is not None else _local_insufficient_answer(data, query, zctas)
+    external = []
+    for item in online.evidence:
+        external.append({
+            "source": item["source"],
+            "excerpt": item["excerpt"],
+            "origin": "external",
+            "publisher": item.get("publisher"),
+            "url": item.get("source_url"),
+            "published_date": item.get("published_date"),
+            "retrieved_at": item.get("retrieved_at"),
+            "dataset_vintage": item.get("dataset_vintage"),
+            "limitations": item.get("limitations"),
+        })
+    local_documented = list(answer.get("documented_evidence") or [])
+    answer["documented_evidence"] = local_documented + external
+    refs = list(answer.get("source_references") or []) + _online_references(online.evidence)
+    unique: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for reference in refs:
+        key = (str(reference.get("path", "")), str(reference.get("url", "")))
+        if key not in seen:
+            seen.add(key)
+            unique.append(reference)
+    answer["source_references"] = unique
+    online_tool = {
+        "tool": "retrieve_online_evidence",
+        "arguments": {"sources": online.attempted_sources, "query": query, "zcta_ids": zctas},
+        "data": {"evidence": external},
+        "source_references": _online_references(online.evidence),
+    }
+    answer["supporting_data"] = list(answer.get("supporting_data") or []) + [online_tool]
+    has_local = bool(local_answer and (local_answer.get("computed_results") or local_answer.get("documented_evidence")))
+    answer["answer_mode"] = "combined" if has_local else "external"
+    if online.evidence:
+        cdc_count = sum(1 for item in online.evidence if item.get("publisher") == "Centers for Disease Control and Prevention")
+        pubmed_count = sum(1 for item in online.evidence if item.get("publisher") == "U.S. National Library of Medicine, PubMed")
+        notes = []
+        if cdc_count:
+            notes.append(f"CDC PLACES returned {cdc_count} relevant ZCTA estimate(s); these are external model-based estimates with a separate vintage.")
+        if pubmed_count:
+            notes.append(f"PubMed returned {pubmed_count} publication record(s); search results are not a systematic review.")
+        answer["explanation"] = (str(answer.get("explanation") or "No local answer was established.") + " External evidence: " + " ".join(notes)).strip()
+        answer["ai_interpretation"] = "Not applicable; this answer combines local AccessBridge evidence with externally retrieved source records without AI synthesis."
+    if online.failures:
+        answer["retrieval_notice"] = "Some external sources were unavailable: " + " ".join(online.failures)
+    return answer
+
+
+def _provider_failure_fallback(
+    evidence: list[dict[str, Any]], query: str, zcta_context: list[str], notice: str,
+) -> dict[str, Any]:
+    documented = [
+        item for record in evidence if record.get("tool") == "retrieve_documentation"
+        for item in (record.get("data", {}).get("passages", []) if isinstance(record.get("data"), dict) else [])
+    ]
+    references = []
+    seen: set[tuple[str, str]] = set()
+    for record in evidence:
+        for reference in record.get("source_references", []):
+            key = (str(reference.get("path", "")), str(reference.get("url", "")))
+            if key not in seen:
+                seen.add(key)
+                references.append(reference)
+    data_evidence = [record for record in evidence if record.get("tool") != "retrieve_documentation"]
+    return {
+        "explanation": "Optional AI synthesis was unavailable. The retrieved evidence is preserved below; no unsupported conclusion was generated.",
+        "supporting_data": evidence,
+        "documented_evidence": documented,
+        "computed_results": data_evidence,
+        "ai_interpretation": "Not applicable; provider failure prevented AI synthesis.",
+        "source_references": references,
+        "zcta_ids": _ids_from_evidence(evidence, {"zcta5"}) or sorted(set(zcta_context)),
+        "facility_ids": _ids_from_evidence(evidence, {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}),
+        "disclaimer": _DISCLAIMER,
+        "answer_mode": "local" if data_evidence else "insufficient",
+        "retrieval_notice": notice,
+    }
+
+
 async def answer_question(
     data: ResearchData,
     query: str,
     zcta_context: list[str],
 ) -> dict[str, Any]:
+    local_answer: dict[str, Any] | None = None
     local_route = _local_query_route(query)
     if local_route is not None:
         intent, zctas = local_route
         if intent == "measures":
-            return _local_zcta_measures_answer(data, zctas[0])
-        if intent == "compare_zctas":
-            return _local_comparison_answer(data, zctas)
-        if intent == "get_nearby_facilities":
-            return _local_facility_answer(data, zctas[0])
+            local_answer = _local_zcta_measures_answer(data, zctas[0])
+        elif intent == "compare_zctas":
+            local_answer = _local_comparison_answer(data, zctas)
+        elif intent == "get_nearby_facilities":
+            local_answer = _local_facility_answer(data, zctas[0])
 
-    ranking_route = _local_ranking_route(query)
-    if ranking_route is not None:
-        return _local_ranking_answer(data, *ranking_route)
+    if local_answer is None:
+        ranking_route = _local_ranking_route(query)
+        if ranking_route is not None:
+            local_answer = _local_ranking_answer(data, *ranking_route)
 
-    faq_entry = _match_faq(query)
-    if faq_entry is not None:
-        faq_answer = _local_faq_answer(faq_entry)
-        if faq_answer is not None:
-            return faq_answer
+    if local_answer is None:
+        faq_entry = _match_faq(query)
+        if faq_entry is not None:
+            local_answer = _local_faq_answer(faq_entry)
 
-    provider, api_key, model, base_url = configured_provider()
+    assessment = assess_evidence_sufficiency(query, local_answer)
+    if assessment.status == "local_sufficient":
+        return local_answer or _local_insufficient_answer(data, query, zcta_context)
+
+    zctas = sorted(set(re.findall(r"(?<!\d)\d{5}(?!\d)", query)) | set(zcta_context))
+    retrieval_notice: str | None = None
+    if assessment.status in {"external_required", "local_partial", "local_insufficient"} and online_retrieval.is_health_query(query):
+        online = await online_retrieval.retrieve_online_evidence(query, zctas)
+        if online.evidence:
+            return _answer_with_online_evidence(local_answer, online, data, query, zctas)
+        if online.failures:
+            retrieval_notice = "External retrieval was unavailable. " + " ".join(online.failures)
+        elif online.attempted_sources:
+            retrieval_notice = "External retrieval found no relevant records in the configured official sources."
+        if local_answer is not None:
+            return _with_retrieval_notice(local_answer, retrieval_notice or "No external source was needed or available for this question.")
+
+    try:
+        provider, api_key, model, base_url = configured_provider()
+    except RuntimeError:
+        return _local_insufficient_answer(
+            data, query, zcta_context,
+            retrieval_notice or "Optional AI synthesis is not configured; no provider was required for local retrieval.",
+        )
     if provider == "local":
-        return _local_insufficient_answer(data, query, zcta_context)
+        return _local_insufficient_answer(data, query, zcta_context, retrieval_notice)
     if not api_key:
         key_name = "GEMINI_API_KEY" if provider == "gemini" else "OPENAI_API_KEY"
-        raise RuntimeError(f"{key_name} is not configured on the backend.")
+        return _local_insufficient_answer(
+            data, query, zcta_context,
+            retrieval_notice or f"Optional AI synthesis is unavailable because {key_name} is not configured.",
+        )
     context = ", ".join(zcta_context) if zcta_context else "none"
     documents = retrieve_documentation(query)
-    documentation_references = [{"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]} for item in documents]
+    documentation_references = [{"label": f"AccessBridge documentation: {item['source']}", "path": item["source"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in documents]
     documentation_evidence = [{
         "tool": "retrieve_documentation",
         "arguments": {"query": query},
-        "data": {"passages": [{"source": item["source"], "excerpt": item["excerpt"]} for item in documents]},
+        "data": {"passages": [{"source": item["source"], "excerpt": item["excerpt"], "origin": "local", "publisher": "AccessBridge research documentation"} for item in documents]},
         "source_references": documentation_references,
     }]
     retrieved_context = json.dumps(documentation_evidence[0]["data"], ensure_ascii=False)
@@ -1416,17 +1619,28 @@ async def answer_question(
     async with httpx.AsyncClient(timeout=httpx.Timeout(50.0, connect=10.0)) as client:
         for _ in range(_MAX_TOOL_ROUNDS):
             tool_choice = "required" if not data_tool_count else "auto"
-            if provider == "gemini":
-                message = await _gemini_completion(api_key, model, messages, tool_choice)
-            else:
-                message = await _openai_completion(client, api_key, base_url, model, messages, tool_choice)
+            try:
+                if provider == "gemini":
+                    message = await _gemini_completion(api_key, model, messages, tool_choice)
+                else:
+                    message = await _openai_completion(client, api_key, base_url, model, messages, tool_choice)
+            except AssistantProviderError as exc:
+                notice = f"Optional AI synthesis was unavailable: {exc} Retrieved evidence is preserved below."
+                if retrieval_notice:
+                    notice = f"{retrieval_notice} {notice}"
+                return _provider_failure_fallback(evidence, query, zcta_context, notice)
+            except RuntimeError:
+                notice = "Optional AI synthesis was unavailable; any retrieved local evidence is preserved below."
+                if retrieval_notice:
+                    notice = f"{retrieval_notice} {notice}"
+                return _provider_failure_fallback(evidence, query, zcta_context, notice)
             tool_calls = message.get("tool_calls") or []
             if not tool_calls:
                 explanation = message.get("content")
                 if not evidence:
-                    raise RuntimeError("The assistant did not retrieve any AccessBridge data.")
+                    return _provider_failure_fallback([], query, zcta_context, "The assistant did not retrieve any AccessBridge evidence.")
                 if not isinstance(explanation, str) or not explanation.strip():
-                    raise RuntimeError("The assistant returned an empty explanation.")
+                    return _provider_failure_fallback(evidence, query, zcta_context, "The AI provider returned no usable synthesis.")
                 references = []
                 seen: set[tuple[str, str]] = set()
                 for item in evidence:
@@ -1447,6 +1661,8 @@ async def answer_question(
                         evidence, {"facility_id", "nearest_facility_id", "network_nearest_facility_id"}
                     ),
                     "disclaimer": _DISCLAIMER,
+                    "answer_mode": "ai_synthesized",
+                    "retrieval_notice": retrieval_notice,
                 }
 
             assistant_message = {
@@ -1460,7 +1676,7 @@ async def answer_question(
             for call in tool_calls:
                 tool_count += 1
                 if tool_count > _MAX_TOOL_CALLS:
-                    raise RuntimeError("The assistant requested too many data operations.")
+                    return _provider_failure_fallback(evidence, query, zcta_context, "The AI provider exceeded the allowed data-operation limit.")
                 function = call.get("function", {})
                 name = function.get("name")
                 try:
@@ -1487,4 +1703,4 @@ async def answer_question(
                     "tool_call_id": call["id"],
                     "content": json.dumps(tool_content, ensure_ascii=False, allow_nan=False),
                 })
-        raise RuntimeError("The assistant reached its tool-call limit before completing an answer.")
+        return _provider_failure_fallback(evidence, query, zcta_context, "The AI provider did not complete within the allowed tool-call limit.")
