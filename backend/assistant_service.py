@@ -550,11 +550,14 @@ def execute_tool(data: ResearchData, name: str, arguments: dict[str, Any]) -> tu
         if indicator not in RANKABLE_INDICATORS:
             raise ValueError(f"indicator must be one of {sorted(RANKABLE_INDICATORS)}")
         limit = _bounded_int(arguments.get("limit", 5), "limit", 1, 10)
-        direction = "ascending" if indicator in {
+        default_direction = "ascending" if indicator in {
             "facility_opportunities_within_5km",
             "facility_opportunities_within_10km",
             "hansen_count_potential_5km",
         } else "descending"
+        direction = arguments.get("direction", default_direction)
+        if direction not in {"ascending", "descending"}:
+            raise ValueError("direction must be 'ascending' or 'descending'")
         ranked = []
         for zcta, row in data.areas.items():
             value = _rank_value(data, zcta, indicator)
@@ -701,6 +704,7 @@ _TOOL_DEFINITIONS = [
                 "type": "object", "properties": {
                     "indicator": {"type": "string", "enum": sorted(RANKABLE_INDICATORS)},
                     "limit": {"type": "integer", "minimum": 1, "maximum": 10},
+                    "direction": {"type": "string", "enum": ["ascending", "descending"]},
                 }, "required": ["indicator"], "additionalProperties": False,
             },
         },
@@ -740,9 +744,11 @@ def configured_api() -> tuple[str | None, str, str]:
 
 
 def configured_provider() -> tuple[str, str | None, str, str]:
-    provider = os.getenv("AI_PROVIDER", "openai").strip().lower()
+    provider = os.getenv("AI_PROVIDER", "local").strip().lower()
+    if provider == "local":
+        return provider, None, "accessbridge-local-rules-v1", ""
     if provider not in {"openai", "gemini"}:
-        raise RuntimeError("AI_PROVIDER must be either 'openai' or 'gemini'.")
+        raise RuntimeError("AI_PROVIDER must be 'local', 'openai', or 'gemini'.")
     if provider == "gemini":
         return provider, os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), ""
     api_key, model, base_url = configured_api()
@@ -791,6 +797,126 @@ _LOCAL_MEASURES_DOCUMENT_QUERY = (
 )
 
 
+def _local_ranking_route(query: str) -> tuple[str, list[tuple[str, str]], int] | None:
+    normalized = _normalize_faq_text(query)
+    if not normalized:
+        return None
+
+    if re.search(r"\bfood\s+insecurity\b", normalized):
+        indicator = "foodinsecu_pct"
+    elif re.search(r"\bpoverty\b", normalized):
+        indicator = "poverty_rate_pct"
+    elif re.search(r"\bno\s+(?:car|vehicle)\b|\bvehicle\s+access\b", normalized):
+        indicator = "no_vehicle_household_rate_pct"
+    elif re.search(r"\bhansen\b", normalized):
+        indicator = "hansen_count_potential_5km"
+    elif re.search(r"\bopportunities\b|\bfacility\s+counts?\b", normalized):
+        indicator = "facility_opportunities_within_10km" if re.search(r"\b10\s*km\b", normalized) else "facility_opportunities_within_5km"
+    elif re.search(r"\bnetwork\b", normalized) and re.search(r"\b(?:distance|path|access)\b", normalized):
+        indicator = "network_nearest_path_distance_m"
+    elif re.search(r"\b(?:straight\s+line|haversine|hrsa|health\s+center)\b", normalized) and re.search(r"\b(?:distance|proximity|access)\b", normalized):
+        indicator = "nearest_hrsa_center_km"
+    elif re.search(r"\b(?:access|accessibility|barrier)\b", normalized):
+        indicator = "healthcare_access_barrier_score"
+    else:
+        return None
+
+    high = bool(re.search(r"\b(?:highest|greatest|most|worst|farthest|largest|top)\b", normalized))
+    low = bool(re.search(r"\b(?:lowest|least|fewest|best|closest|smallest|bottom)\b", normalized))
+    if not (high or low or re.search(r"\b(?:rank|ranking)\b", normalized)):
+        return None
+
+    directions: list[tuple[str, str]] = []
+    if high and low:
+        if indicator == "healthcare_access_barrier_score":
+            directions = [
+                ("highest relative access (lowest barrier scores)", "ascending"),
+                ("lowest relative access (highest barrier scores)", "descending"),
+            ]
+        else:
+            directions = [("highest", "descending"), ("lowest", "ascending")]
+    elif indicator == "healthcare_access_barrier_score":
+        if high:
+            direction = "ascending" if re.search(r"\b(?:highest|best)\s+(?:access|accessibility)\b", normalized) else "descending"
+            title = "highest relative access" if direction == "ascending" else "highest access barriers"
+        else:
+            direction = "descending" if re.search(r"\b(?:lowest|least)\s+(?:access|accessibility)\b", normalized) else "ascending"
+            title = "lowest relative access" if direction == "descending" else "lowest access barriers"
+        directions = [(title, direction)]
+    else:
+        if high:
+            directions = [("highest", "descending")]
+        elif low:
+            directions = [("lowest", "ascending")]
+        else:
+            natural_direction = "ascending" if indicator in {
+                "facility_opportunities_within_5km",
+                "facility_opportunities_within_10km",
+                "hansen_count_potential_5km",
+            } else "descending"
+            directions = [("highest", natural_direction)]
+
+    match = re.search(r"\b(?:top|bottom|first|last)\s+(\d+)\b", normalized)
+    limit = min(10, int(match.group(1))) if match else 5
+    return indicator, directions, max(1, limit)
+
+
+def _local_ranking_answer(
+    data: ResearchData, indicator: str, directions: list[tuple[str, str]], limit: int,
+) -> dict[str, Any]:
+    label = INDICATORS.get(indicator, {}).get("label", indicator)
+    units = INDICATORS.get(indicator, {}).get("units", _rank_units(indicator))
+    evidence: list[dict[str, Any]] = []
+    explanations: list[str] = []
+    zctas: set[str] = set()
+    source_names: list[str] = []
+    for title, direction in directions:
+        arguments = {"indicator": indicator, "limit": limit, "direction": direction}
+        result, names = execute_tool(data, "identify_areas", arguments)
+        source_names.extend(names)
+        evidence.append({
+            "tool": "identify_areas",
+            "arguments": arguments,
+            "data": result,
+            "source_references": _tool_sources(data, names, [item["zcta5"] for item in result["areas"]]),
+        })
+        zctas.update(item["zcta5"] for item in result["areas"])
+        rows = ", ".join(f"{item['zcta5']} ({item['value']} {units})" for item in result["areas"])
+        explanations.append(f"{title.capitalize()} {label.lower()} values: {rows or 'no computed values available'}")
+
+    documentation_query = f"{label} indicator source interpretation geographic ranking"
+    passages = retrieve_documentation(documentation_query)
+    documented = [{"source": item["source"], "excerpt": item["excerpt"]} for item in passages]
+    references = []
+    seen: set[tuple[str, str]] = set()
+    all_sources = _tool_sources(data, list(dict.fromkeys(source_names)), sorted(zctas)) + [
+        {"label": f"AccessBridge documentation: {item['source']}", "path": item["source"]}
+        for item in documented
+    ]
+    for reference in all_sources:
+        key = (reference.get("path", ""), reference.get("url", ""))
+        if key not in seen:
+            seen.add(key)
+            references.append(reference)
+    evidence.insert(0, {
+        "tool": "retrieve_documentation",
+        "arguments": {"query": documentation_query},
+        "data": {"passages": documented},
+        "source_references": [reference for reference in references if reference.get("path")],
+    })
+    return {
+        "explanation": "Local computed ranking: " + "; ".join(explanations) + ". Rankings are descriptive within the available Lucas County study areas, not validated designations.",
+        "supporting_data": evidence,
+        "documented_evidence": documented,
+        "computed_results": evidence[1:],
+        "ai_interpretation": "Not applicable; this answer was generated deterministically from AccessBridge data and documentation.",
+        "source_references": references,
+        "zcta_ids": sorted(zctas),
+        "facility_ids": [],
+        "disclaimer": _DISCLAIMER,
+    }
+
+
 def _local_measures_zcta(query: str) -> str | None:
     normalized = query.lower()
     if not all(re.search(pattern, normalized) for pattern in (
@@ -813,9 +939,32 @@ def _local_query_route(query: str) -> tuple[str, list[str]] | None:
         re.search(r"\b(?:nearby|near|nearest|closest|close to)\b", normalized)
         and re.search(r"\b(?:facilit(?:y|ies)|health centers?|clinics?)\b", normalized)
     )
-    if is_nearby_request and len(identifiers) == 1:
+    facility_distance_request = (
+        re.search(r"\b(?:distance|proximity|network path|network distance)\b", normalized)
+        and re.search(r"\b(?:facilit(?:y|ies)|health centers?|clinics?|hrsa|network)\b", normalized)
+    )
+    if (is_nearby_request or facility_distance_request) and len(identifiers) == 1:
         return "get_nearby_facilities", identifiers
     return None
+
+
+def _local_insufficient_answer(data: ResearchData, query: str, zcta_context: list[str]) -> dict[str, Any]:
+    """Return an honest local response when the rules cannot support a question."""
+    known_zctas = sorted({zcta for zcta in zcta_context if zcta in data.areas})
+    return {
+        "explanation": (
+            "I could not establish an answer from the available AccessBridge data and documentation. "
+            "No external AI provider is enabled in the default local mode."
+        ),
+        "supporting_data": [],
+        "documented_evidence": [],
+        "computed_results": [],
+        "ai_interpretation": "Not applicable; this response was generated by the local evidence check.",
+        "source_references": [],
+        "zcta_ids": known_zctas,
+        "facility_ids": [],
+        "disclaimer": _DISCLAIMER,
+    }
 
 
 _FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
@@ -823,7 +972,7 @@ _FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
         "answer": "AccessBridge is an exploratory research and mapping project describing healthcare-related, socioeconomic, and geographic variation across 2020 Census ZCTAs assigned to Lucas County, Ohio. Its area-level results are descriptive and are not individual predictions or a validated resource-allocation ranking.",
         "aliases": ("what is accessbridge", "what is the project about", "what are the research objectives", "project overview"),
         "phrases": ("research objectives", "project overview"), "keywords": ("accessbridge", "project", "research", "objectives"),
-        "evidence_phrases": ("exploratory ecological analysis", "descriptive geographic variation"),
+        "evidence_phrases": ("geospatial research framework", "health-related and socioeconomic variation"),
         "source_query": "AccessBridge exploratory research mapping objectives ZCTA Lucas County",
     },
     {
@@ -834,11 +983,11 @@ _FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
         "source_query": "ZCTA statistical geographic areas USPS ZIP Code Lucas County whole geometries greatest land area",
     },
     {
-        "answer": "The documented sources are CDC PLACES 2025 estimates based on 2023 BRFSS, ACS 2023 five-year estimates for 2019–2023, 2020 Census geography, and HRSA health-center site data retrieved November 11, 2026. The HRSA source is mutable, so its retrieval date matters for reproduction.",
+        "answer": "The documented frozen research sources are CDC PLACES 2025 estimates based on 2023 BRFSS, ACS 2023 five-year estimates for 2019–2023, 2020 Census geography, and HRSA health-center site data retrieved November 11, 2026. The backend facility lookup uses a separately versioned December 21, 2026 HRSA source; it is distinct from the frozen research snapshot. HRSA source retrieval dates matter for reproduction.",
         "aliases": ("what data sources and vintages are used", "which datasets are used", "what are the data vintages", "what data sources does accessbridge use"),
         "phrases": ("data sources", "data vintages", "source years"), "keywords": ("data", "sources", "vintages", "acs", "cdc", "hrsa"),
         "evidence_phrases": ("CDC PLACES 2025", "ACS 2023 five-year estimates", "HRSA health-center site data"),
-        "source_query": "CDC PLACES 2025 2023 BRFSS ACS 2019 2023 Census HRSA retrieved November 11 2026",
+        "source_query": "CDC PLACES 2025 2023 BRFSS ACS 2019 2023 Census HRSA retrieved November 11 2026 backend separately versioned December 21 2026 source",
     },
     {
         "answer": "The documented Haversine measure is straight-line proximity from a ZCTA internal point to an HRSA-listed site. The network prototype instead routes on a directed road graph by shortest accumulated edge length; it is a driving-distance proxy, not travel time. These measures use different distance methods and should not be treated as interchangeable.",
@@ -851,7 +1000,7 @@ _FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
         "answer": "Documented indicators include modeled health prevalence, socioeconomic and insurance measures, straight-line proximity to HRSA-listed sites, and descriptive percentile scores. The HRSA-distance access-barrier score is a relative distance percentile in this study; it does not directly measure travel time, service availability, capacity, affordability, eligibility, appointments, or realized access.",
         "aliases": ("what healthcare accessibility indicators are available", "what are the access barrier indicators", "which access measures does the study use"),
         "phrases": ("accessibility indicators", "access barrier indicators", "healthcare access measures"), "keywords": ("healthcare", "accessibility", "barrier", "indicators", "measures", "hrsa"),
-        "evidence_phrases": ("healthcare access-barrier score", "modeled health prevalence", "distance percentile"),
+        "evidence_phrases": ("public health estimates, socioeconomic indicators", "HRSA proximity is straight-line distance"),
         "source_query": "health indicators socioeconomic insurance HRSA distance accessibility access barrier score limitations",
     },
     {
@@ -879,7 +1028,7 @@ _FAQ_ENTRIES: tuple[dict[str, Any], ...] = (
         "answer": "The study is ecological and descriptive, uses area-level estimates, and does not establish individual-level relationships, causality, prediction, or a validated allocation index. PLACES uncertainty is not propagated; results do not adjust for spatial dependence, confounding, or multiple comparisons. Composite results depend on selected indicators, weights, and data availability.",
         "aliases": ("what are the research limitations", "how should results be interpreted", "what uncertainty should be considered"),
         "phrases": ("research limitations", "interpretation and limitations", "study uncertainty"), "keywords": ("limitations", "uncertainty", "interpretation", "causality", "ecological", "descriptive"),
-        "evidence_phrases": ("ecological and descriptive", "does not establish causality", "PLACES estimates are modeled"),
+        "evidence_phrases": ("descriptive associations", "does not adjust for spatial dependence", "modeled estimates"),
         "source_query": "ecological descriptive limitations uncertainty causality spatial dependence confounding multiple comparisons interpretation",
     },
     {
@@ -1230,6 +1379,10 @@ async def answer_question(
         if intent == "get_nearby_facilities":
             return _local_facility_answer(data, zctas[0])
 
+    ranking_route = _local_ranking_route(query)
+    if ranking_route is not None:
+        return _local_ranking_answer(data, *ranking_route)
+
     faq_entry = _match_faq(query)
     if faq_entry is not None:
         faq_answer = _local_faq_answer(faq_entry)
@@ -1237,6 +1390,8 @@ async def answer_question(
             return faq_answer
 
     provider, api_key, model, base_url = configured_provider()
+    if provider == "local":
+        return _local_insufficient_answer(data, query, zcta_context)
     if not api_key:
         key_name = "GEMINI_API_KEY" if provider == "gemini" else "OPENAI_API_KEY"
         raise RuntimeError(f"{key_name} is not configured on the backend.")

@@ -36,7 +36,16 @@ export async function askResearchAssistant(query: string, zctaIds: string[]): Pr
       body: JSON.stringify({ query, zcta_ids: zctaIds }),
       signal: controller.signal,
     });
-    const rawPayload: unknown = await response.json();
+    const responseText = await response.text();
+    if (!responseText.trim()) {
+      throw new Error(`The assistant returned an empty response (HTTP ${response.status}).`);
+    }
+    let rawPayload: unknown;
+    try {
+      rawPayload = JSON.parse(responseText);
+    } catch {
+      throw new Error(`The assistant service returned an invalid or incomplete response (HTTP ${response.status}).`);
+    }
     if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
       throw new Error('The assistant returned an invalid response. Please try again.');
     }
