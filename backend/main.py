@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 import os
+import logging
 from functools import lru_cache
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from starlette.responses import JSONResponse
 
 from .assistant_service import AssistantProviderError, ResearchData, ResearchDataError, answer_question, configured_provider
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class AssistantRequest(BaseModel):
@@ -20,6 +24,11 @@ class AssistantSourceReference(BaseModel):
     label: str
     path: str | None = None
     url: str | None = None
+    origin: str | None = None
+    publisher: str | None = None
+    published_date: str | None = None
+    retrieved_at: str | None = None
+    dataset_vintage: str | None = None
 
 
 class AssistantEvidence(BaseModel):
@@ -32,6 +41,13 @@ class AssistantEvidence(BaseModel):
 class AssistantDocumentedEvidence(BaseModel):
     source: str
     excerpt: str
+    origin: str | None = None
+    publisher: str | None = None
+    url: str | None = None
+    published_date: str | None = None
+    retrieved_at: str | None = None
+    dataset_vintage: str | None = None
+    limitations: str | None = None
 
 
 class AssistantAnswerResponse(BaseModel):
@@ -44,6 +60,8 @@ class AssistantAnswerResponse(BaseModel):
     zcta_ids: list[str]
     facility_ids: list[str]
     disclaimer: str
+    answer_mode: str | None = None
+    retrieval_notice: str | None = None
 
 
 @lru_cache(maxsize=1)
@@ -63,6 +81,15 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["content-type"],
 )
+
+
+@app.exception_handler(Exception)
+async def unexpected_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    _LOGGER.error("Unhandled assistant API error type=%s path=%s", type(exc).__name__, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "The assistant service could not complete the request. Please try again."},
+    )
 
 
 @app.get("/api/assistant/health")

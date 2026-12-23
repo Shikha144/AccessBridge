@@ -54,6 +54,15 @@ describe('assistant API response parsing', () => {
     await expect(askResearchAssistant('Question', [])).resolves.toEqual(validAnswer);
   });
 
+  it('rejects malformed evidence fields before the UI renders them', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(mockResponse(JSON.stringify({
+      ...validAnswer,
+      documented_evidence: [{ source: 42, excerpt: 'Invalid source shape.' }],
+    }))));
+
+    await expect(askResearchAssistant('Question', [])).rejects.toThrow('incomplete response');
+  });
+
   it('turns an interrupted response body into a timeout message', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: true,
@@ -63,6 +72,14 @@ describe('assistant API response parsing', () => {
 
     await expect(askResearchAssistant('Question', [])).rejects.toThrow(
       'The assistant request timed out. Please try again.',
+    );
+  });
+
+  it('distinguishes a network failure before an HTTP response arrives', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+
+    await expect(askResearchAssistant('Question', [])).rejects.toThrow(
+      'Could not reach the assistant service.',
     );
   });
 });

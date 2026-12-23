@@ -204,12 +204,11 @@ references are returned separately from the generated explanation; missing measu
 
 ### Run locally
 
-1. Copy `.env.example` to `.env`. OpenAI is the default provider (`AI_PROVIDER=openai`): set
-   `OPENAI_API_KEY` on the backend; `OPENAI_MODEL` and `OPENAI_BASE_URL` can be changed for a
-   compatible endpoint. To use Gemini instead, set `AI_PROVIDER=gemini`, set `GEMINI_API_KEY`,
-   and optionally choose a `GEMINI_MODEL` (default `gemini-2.5-flash`). Install backend
-   dependencies with `python -m pip install -r backend/requirements.txt`. Provider keys are
-   backend-only and are never exposed to Vite or included in API responses.
+1. Copy `.env.example` to `.env`. The default `AI_PROVIDER=local` needs no paid model credential.
+   OpenAI or Gemini can be selected explicitly for optional synthesis by setting `AI_PROVIDER`
+   and the corresponding backend-only API key. Install backend dependencies with
+   `python -m pip install -r backend/requirements.txt`. Provider keys are never exposed to Vite
+   or included in API responses.
 2. Ensure the current research bundles are available under `frontend/public/ohio-research/`,
    `frontend/public/research-engine-v2/`, and `frontend/public/research-engine-v3/`. The Ohio
    metrics and manifest are required; Engine v2/v3 results are optional and are reported as
@@ -240,6 +239,23 @@ references are returned separately from the generated explanation; missing measu
    Vite proxies `/api` to `http://localhost:8000`. Open the URL printed by Vite and choose
    **AI Assistant** in the navigation.
 
+### Online evidence retrieval
+
+When local evidence is insufficient or a question asks for current/recent health research, the
+backend can independently query the public CDC PLACES 2025 ZCTA dataset and PubMed E-utilities.
+These source-specific HTTPS adapters do not require OpenAI/Gemini and do not replace pinned local
+AccessBridge data. CDC results are identified as external, model-based ZCTA estimates with their
+own vintage; publication results include PubMed links and dates when supplied by the source.
+PubMed search records are discovery results, not a systematic review. External text is treated as
+untrusted and is not allowed to create local calculations or citations.
+
+`ONLINE_RETRIEVAL_ENABLED` defaults to `true`; `ONLINE_RETRIEVAL_TIMEOUT_SECONDS`,
+`ONLINE_RETRIEVAL_CACHE_SECONDS`, and `ONLINE_RETRIEVAL_MAX_RESULTS` bound requests and cache
+use. `NCBI_EMAIL` is an optional contact field. `NCBI_API_KEY` is optional for higher E-utilities
+rates; normal use stays within NCBI's documented public limit. Retrieval failures are surfaced
+alongside supported local results, and the assistant returns an evidence-insufficient answer when
+neither local nor external sources support a response.
+
 ### Provision the HRSA CSV on Render Free
 
 Render Free has an ephemeral runtime filesystem, so do not copy the HRSA CSV into a running
@@ -269,6 +285,11 @@ ACCESSBRIDGE_HRSA_INPUT_DIR=research/network_accessibility_prototype/inputs/luca
 ACCESSBRIDGE_HRSA_MANIFEST=hrsa_source_manifest_backend_2026-12-21.json
 ACCESSBRIDGE_GITHUB_TOKEN=<fine-grained Contents read-only token; required only for private GitHub API assets>
 ```
+
+The assistant's independent online retrieval uses the public CDC and NCBI endpoints when enabled;
+it does not require an OpenAI or Gemini API key. Set `ONLINE_RETRIEVAL_ENABLED=false` to disable
+external requests while preserving local research answers. The optional NCBI key and contact
+email are backend-only.
 
 The build script downloads to a temporary file, checks size, SHA-256, CSV header width, and record
 count against the selected manifest, then atomically places the verified CSV in the build

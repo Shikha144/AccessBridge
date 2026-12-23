@@ -10,8 +10,16 @@ import pytest
 
 from fastapi.testclient import TestClient
 
-from backend import assistant_service, gemini_provider, main
+from backend import assistant_service, gemini_provider, main, online_retrieval
 from backend.assistant_service import ResearchData, execute_tool, retrieve_documentation
+
+
+@pytest.fixture(autouse=True)
+def disable_network_retrieval_by_default(monkeypatch):
+    async def no_online(*args, **kwargs):
+        return online_retrieval.RetrievalOutcome()
+
+    monkeypatch.setattr(online_retrieval, "retrieve_online_evidence", no_online)
 
 
 @pytest.mark.parametrize(
@@ -31,11 +39,13 @@ def test_provider_selection_uses_provider_configuration(monkeypatch, provider, k
     assert (selected, api_key, model) == (provider, "provider-test-key", "provider-test-model")
 
 
-def test_provider_selection_defaults_to_openai_and_rejects_unknown_provider(monkeypatch):
+def test_provider_selection_defaults_to_free_local_mode_and_rejects_unknown_provider(monkeypatch):
     monkeypatch.delenv("AI_PROVIDER", raising=False)
-    assert assistant_service.configured_provider()[0] == "openai"
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    provider, api_key, model, _ = assistant_service.configured_provider()
+    assert (provider, api_key, model) == ("local", None, "accessbridge-local-rules-v1")
     monkeypatch.setenv("AI_PROVIDER", "unsupported")
-    with pytest.raises(RuntimeError, match="AI_PROVIDER must be either"):
+    with pytest.raises(RuntimeError, match="AI_PROVIDER must be 'local'"):
         assistant_service.configured_provider()
 
 
@@ -237,12 +247,13 @@ def test_faq_with_insufficient_documentation_falls_through_to_provider(monkeypat
         raise assistant_service.AssistantProviderError("Fallback invoked after insufficient FAQ evidence.", 502)
 
     monkeypatch.setattr(assistant_service, "_openai_completion", provider_fallback)
-    with pytest.raises(assistant_service.AssistantProviderError, match="insufficient FAQ evidence"):
-        asyncio.run(assistant_service.answer_question(
-            sample_data(), "What data sources and vintages are used?", [],
-        ))
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What data sources and vintages are used?", [],
+    ))
 
     assert calls == [True]
+    assert result["answer_mode"] == "insufficient"
+    assert "Optional AI synthesis was unavailable" in result["retrieval_notice"]
 
 
 def test_compare_and_rank_tools_keep_missing_data_explicit():
@@ -455,6 +466,7 @@ def test_health_reports_loaded_facility_source_provenance(monkeypatch):
 
 def test_answer_requires_tool_output_and_returns_structured_evidence(monkeypatch):
     data = sample_data()
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     responses = iter([
         {
@@ -488,6 +500,7 @@ def test_answer_requires_tool_output_and_returns_structured_evidence(monkeypatch
 
 
 def test_comparative_answer_uses_computed_values_and_cited_methodology(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     responses = iter([
         {"tool_calls": [{"id": "compare-1", "function": {"name": "compare_zctas", "arguments": '{"zcta5s":["43547","43620"]}'}}], "content": None},
@@ -585,6 +598,184 @@ def test_nearby_facility_question_uses_local_facility_tool_without_provider(monk
     assert result["documented_evidence"]
 
 
+def test_network_distance_question_uses_local_facility_data_without_provider(monkeypatch):
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What is the network distance to a facility for ZCTA 43547?", [],
+    ))
+    assert result["computed_results"][0]["tool"] == "get_nearby_facilities"
+    assert result["zcta_ids"] == ["43547"]
+    assert result["source_references"]
+
+
+@pytest.mark.parametrize("question", [
+    "What are the research objectives?",
+    "What is the geographic scope?",
+    "What healthcare accessibility indicators are available?",
+    "What are Engine v2 and Engine v3?",
+    "What spatial statistics and analytical methods are used?",
+    "What data sources and vintages are used?",
+    "What are the research limitations?",
+    "Do facility records establish service availability?",
+    "What is the difference between Haversine and road network distance?",
+])
+def test_documented_query_categories_answer_locally_without_provider(monkeypatch, question):
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    result = asyncio.run(assistant_service.answer_question(sample_data(), question, []))
+    assert result["documented_evidence"]
+    assert result["source_references"]
+    assert result["ai_interpretation"].startswith("Not applicable;")
+
+
+def test_highest_food_insecurity_ranking_is_computed_locally(monkeypatch):
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "Which ZCTAs have the highest food insecurity?", [],
+    ))
+    assert result["computed_results"][0]["tool"] == "identify_areas"
+    assert result["computed_results"][0]["data"]["areas"][0] == {"zcta5": "43547", "value": 18.0}
+    assert "food insecurity" in result["explanation"].lower()
+    assert result["source_references"]
+
+
+def test_highest_and_lowest_access_areas_use_actual_scores(monkeypatch):
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "Show the highest and lowest healthcare access areas.", [],
+    ))
+    rankings = result["computed_results"]
+    assert len(rankings) == 2
+    assert rankings[0]["data"]["direction"] == "ascending"
+    assert rankings[0]["data"]["areas"][0] == {"zcta5": "43620", "value": 15.0}
+    assert rankings[1]["data"]["direction"] == "descending"
+    assert rankings[1]["data"]["areas"][0] == {"zcta5": "43547", "value": 80.0}
+
+
+def test_evidence_sufficiency_distinguishes_current_data_missing_measure_and_local_support():
+    supported = assistant_service._local_zcta_measures_answer(sample_data(), "43547")
+    current = assistant_service.assess_evidence_sufficiency(
+        "What are the current healthcare access measures available for ZCTA 43547?", supported,
+    )
+    missing = assistant_service.assess_evidence_sufficiency(
+        "What is the food insecurity measure for ZCTA 43547?",
+        {**supported, "computed_results": [{"data": {"indicators": {"foodinsecu_pct": {"value": None}}}}]},
+    )
+    sufficient = assistant_service.assess_evidence_sufficiency("What are the research limitations?", {
+        "computed_results": [], "documented_evidence": [{"excerpt": "descriptive limitations"}],
+    })
+
+    assert current.status == "external_required"
+    assert missing.status == "local_partial"
+    assert sufficient.status == "local_sufficient"
+
+
+def test_locally_sufficient_question_never_calls_online_retrieval(monkeypatch):
+    async def unexpected_online(*args, **kwargs):
+        raise AssertionError("Sufficient local questions must not make online requests.")
+
+    monkeypatch.setattr(online_retrieval, "retrieve_online_evidence", unexpected_online)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What healthcare access measures are available for ZCTA 43547?", [],
+    ))
+
+    assert result["answer_mode"] == "local"
+    assert result["computed_results"][0]["tool"] == "get_zcta_indicators"
+    assert result.get("retrieval_notice") is None
+
+
+def test_current_question_combines_local_and_external_evidence(monkeypatch):
+    external = {
+        "origin": "external", "source": "CDC PLACES 2025", "excerpt": "CDC estimate for ZCTA 43547.",
+        "publisher": "Centers for Disease Control and Prevention", "source_url": "https://data.cdc.gov/resource/qnzd-25i4.json",
+        "published_date": None, "retrieved_at": "2026-12-22T12:00:00Z", "dataset_vintage": "2025 release",
+        "limitations": "Model-based external estimate.",
+    }
+
+    async def fake_online(*args, **kwargs):
+        return online_retrieval.RetrievalOutcome(evidence=[external], attempted_sources=["cdc_places"])
+
+    monkeypatch.setattr(online_retrieval, "retrieve_online_evidence", fake_online)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What are the current healthcare access measures available for ZCTA 43547?", [],
+    ))
+
+    assert result["answer_mode"] == "combined"
+    assert result["computed_results"][0]["tool"] == "get_zcta_indicators"
+    assert result["documented_evidence"][-1]["origin"] == "external"
+    assert result["documented_evidence"][-1]["url"] == external["source_url"]
+    assert result["documented_evidence"][-1]["retrieved_at"] == external["retrieved_at"]
+    assert "source_url" not in result["documented_evidence"][-1]
+    assert any(reference.get("url") == external["source_url"] for reference in result["source_references"])
+
+
+def test_external_failure_keeps_supported_local_answer_and_notice(monkeypatch):
+    async def unavailable(*args, **kwargs):
+        return online_retrieval.RetrievalOutcome(
+            attempted_sources=["cdc_places"], failures=["cdc_places retrieval timed out."],
+        )
+
+    monkeypatch.setattr(online_retrieval, "retrieve_online_evidence", unavailable)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What are the current healthcare access measures available for ZCTA 43547?", [],
+    ))
+
+    assert result["answer_mode"] == "local"
+    assert result["computed_results"]
+    assert "timed out" in result["retrieval_notice"]
+
+
+def test_optional_provider_failure_returns_retrieved_evidence(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    async def provider_unavailable(*args, **kwargs):
+        raise assistant_service.AssistantProviderError("safe provider error", 502)
+
+    monkeypatch.setattr(assistant_service, "_openai_completion", provider_unavailable)
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What recent peer-reviewed healthcare access research is relevant?", [],
+    ))
+
+    assert result["answer_mode"] == "insufficient"
+    assert result["documented_evidence"]
+    assert result["source_references"]
+    assert "Optional AI synthesis was unavailable" in result["retrieval_notice"]
+    assert "safe provider error" not in result["explanation"]
+
+
+def test_unsupported_question_returns_evidence_insufficient_locally_without_keys(monkeypatch):
+    monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    response = TestClient(main.app).post(
+        "/api/assistant/query",
+        json={"query": "What will federal healthcare policy require in 2030?", "zcta_ids": ["43547"]},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert "could not establish" in body["explanation"]
+    assert body["computed_results"] == []
+    assert body["source_references"] == []
+    assert body["zcta_ids"] == ["43547"]
+
+
+def test_health_reports_local_assistant_configured_without_api_key(monkeypatch):
+    monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    response = TestClient(main.app).get("/api/assistant/health")
+    assert response.status_code == 200
+    assert response.json()["provider"] == "local"
+    assert response.json()["model_configured"] is False
+    assert response.json()["status"] == "ok"
+
+
 def test_unsupported_question_keeps_configured_ai_fallback(monkeypatch):
     monkeypatch.setenv("AI_PROVIDER", "gemini")
     monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-key")
@@ -595,26 +786,34 @@ def test_unsupported_question_keeps_configured_ai_fallback(monkeypatch):
         raise assistant_service.AssistantProviderError("Fallback invoked for unsupported question.", 502)
 
     monkeypatch.setattr(assistant_service, "_gemini_completion", fake_gemini_completion)
-    with pytest.raises(assistant_service.AssistantProviderError, match="Fallback invoked"):
-        asyncio.run(assistant_service.answer_question(
-            sample_data(), "What will federal healthcare policy require in 2030?", [],
-        ))
+    result = asyncio.run(assistant_service.answer_question(
+        sample_data(), "What will federal healthcare policy require in 2030?", [],
+    ))
 
     assert calls == [True]
+    assert result["answer_mode"] == "insufficient"
+    assert result["computed_results"] == []
+    assert "Optional AI synthesis was unavailable" in result["retrieval_notice"]
 
 
-def test_api_surfaces_provider_failure_without_credentials(monkeypatch):
+def test_api_preserves_local_evidence_when_provider_fails(monkeypatch):
     monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
 
     async def unavailable(*args, **kwargs):
         raise RuntimeError("Provider rejected credential test-key. Please try again.")
 
     monkeypatch.setattr(assistant_service, "_openai_completion", unavailable)
-    response = TestClient(main.app).post("/api/assistant/query", json={"query": "Explain the composite methodology."})
+    response = TestClient(main.app).post(
+        "/api/assistant/query",
+        json={"query": "What recent peer-reviewed community healthcare research is relevant?"},
+    )
 
-    assert response.status_code == 502
-    assert "[redacted]" in response.json()["detail"]
+    assert response.status_code == 200
+    assert response.json()["answer_mode"] == "insufficient"
+    assert response.json()["documented_evidence"]
+    assert response.json()["retrieval_notice"]
     assert "test-key" not in response.text
 
 
@@ -670,8 +869,9 @@ def test_gemini_provider_failure_is_distinct_and_does_not_expose_key(monkeypatch
         "/api/assistant/query", json={"query": "Explain healthcare access."},
     )
 
-    assert response.status_code == 503
-    assert "Gemini authentication failed" in response.json()["detail"]
+    assert response.status_code == 200
+    assert response.json()["answer_mode"] == "insufficient"
+    assert "Optional AI synthesis was unavailable" in response.json()["retrieval_notice"]
     assert "gemini-secret" not in response.text
 
 
@@ -746,8 +946,9 @@ def test_gemini_api_error_logs_sanitized_details_and_keeps_generic_response(monk
             "/api/assistant/query", json={"query": sensitive_query},
         )
 
-    assert response.status_code == 502
-    assert response.json()["detail"] == "Gemini rejected the request. Check GEMINI_MODEL and try again."
+    assert response.status_code == 200
+    assert response.json()["answer_mode"] == "insufficient"
+    assert "Gemini rejected the request" in response.json()["retrieval_notice"]
     assert "FakeAPIError" in caplog.text
     assert "http_status=400" in caplog.text
     assert "Invalid argument" in caplog.text
@@ -946,14 +1147,14 @@ def test_gemini_provider_errors_are_distinct_and_redacted(
 
 
 @pytest.mark.parametrize(
-    ("provider_error", "expected_status", "expected_message"),
+    ("provider_error", "expected_message"),
     [
-        ({"message": "You have no credits; billing needs attention. token=secret-token alice@example.com", "code": "insufficient_quota"}, 503, "API credits or billing attention"),
-        ({"message": "Too many requests; retry shortly.", "code": "rate_limit_exceeded"}, 429, "temporarily rate limited"),
+        ({"message": "You have no credits; billing needs attention. token=secret-token alice@example.com", "code": "insufficient_quota"}, "API credits or billing attention"),
+        ({"message": "Too many requests; retry shortly.", "code": "rate_limit_exceeded"}, "temporarily rate limited"),
     ],
 )
 def test_429_provider_errors_are_distinguished_and_safely_logged(
-    monkeypatch, caplog, provider_error, expected_status, expected_message,
+    monkeypatch, caplog, provider_error, expected_message,
 ):
     class Response:
         is_error = True
@@ -967,6 +1168,7 @@ def test_429_provider_errors_are_distinguished_and_safely_logged(
             return Response()
 
     monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "secret-token")
     real_completion = assistant_service._openai_completion
 
@@ -981,8 +1183,9 @@ def test_429_provider_errors_are_distinguished_and_safely_logged(
             "/api/assistant/query", json={"query": "Explain healthcare access."},
         )
 
-    assert response.status_code == expected_status
-    assert expected_message in response.json()["detail"]
+    assert response.status_code == 200
+    assert expected_message in response.json()["retrieval_notice"]
+    assert response.json()["answer_mode"] == "insufficient"
     assert "secret-token" not in response.text
     assert "secret-token" not in caplog.text
     if "secret-token" in provider_error["message"]:
@@ -1005,6 +1208,7 @@ def test_api_validates_zcta_context_before_calling_model(monkeypatch):
 
 def test_api_returns_structured_answer_after_tool_use(monkeypatch):
     monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     responses = iter([
         {
@@ -1052,18 +1256,22 @@ def test_api_returns_structured_answer_after_tool_use(monkeypatch):
     assert body["disclaimer"]
 
 
-def test_api_reports_missing_model_configuration(monkeypatch):
+def test_api_answers_locally_without_model_configuration(monkeypatch):
     monkeypatch.setattr(main, "research_data", sample_data)
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     client = TestClient(main.app)
 
     response = client.post(
         "/api/assistant/query",
-        json={"query": "Explain the available measures."},
+        json={"query": "What are the research objectives?"},
     )
 
-    assert response.status_code == 503
-    assert response.json()["detail"] == "OPENAI_API_KEY is not configured on the backend."
+    assert response.status_code == 200
+    body = response.json()
+    assert body["documented_evidence"]
+    assert body["source_references"]
+    assert body["ai_interpretation"].startswith("Not applicable;")
 
 
 def test_api_reports_missing_research_bundle(monkeypatch):
@@ -1071,6 +1279,7 @@ def test_api_reports_missing_research_bundle(monkeypatch):
         raise assistant_service.ResearchDataError("The published study bundle is missing.")
 
     monkeypatch.setattr(main, "research_data", missing_data)
+    monkeypatch.setenv("AI_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     client = TestClient(main.app)
 
